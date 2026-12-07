@@ -1,5 +1,6 @@
 import type { Rng } from "../lib/rng";
 import type { AreaCurveSpec } from "../ui/schematics/accumulation-schematic";
+import type { OpAmpSpec } from "../ui/schematics/op-amps-schematic";
 import type { SlopeWaveSpec } from "../ui/schematics/rates-schematic";
 import type { SuperpositionMixSpec } from "../ui/schematics/superposition-schematic";
 
@@ -71,7 +72,12 @@ export type ArtName =
   | "sup-two-sources"
   | "sup-mixed"
   | "sup-transform"
-  | "sup-boss";
+  | "sup-boss"
+  | "oa-golden"
+  | "oa-inverting"
+  | "oa-noninverting"
+  | "oa-summing"
+  | "oa-boss";
 
 export type EmViz = "charges" | "potential" | "wire" | "generator";
 
@@ -119,7 +125,8 @@ export interface SchematicSpec {
     | "scope"
     | "slope-wave"
     | "area-curve"
-    | "superposition-mix";
+    | "superposition-mix"
+    | "opamp";
   volts: number;
   volts2?: number;
   amps?: number;
@@ -131,6 +138,7 @@ export interface SchematicSpec {
   slopeWave?: SlopeWaveSpec;
   areaCurve?: AreaCurveSpec;
   superpositionMix?: SuperpositionMixSpec;
+  opAmp?: OpAmpSpec;
   note?: string;
 }
 

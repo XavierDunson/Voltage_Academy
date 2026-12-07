@@ -1,0 +1,18 @@
+# Chapter 19 art briefs
+
+For Violet. These are the shipping SVGs for Chapter 19 (Shown #19 / Plan #10: Operational Amplifiers, Unit B — DC circuits). Replacing the file at the path below swaps the picture; the lesson code only knows the art key.
+
+Palette is the design-system tokens, not baked-in hex. This chapter belongs to Unit B (DC circuits), so negative-feedback loops, virtual-ground nodes, divider taps, and closed-loop gain badges use `--accent` / `--accent-ink`; input sources and positive supply rails use `--k-pwr`; zero-current indicators, feedback currents, and negative rails use `--k-sig`; rail saturation knees and target markers use `--k-ctl`; paper is `--paper` and `--paper-hi`; and ink is `--ink` / `--ink-3`. The SVG files use those CSS custom properties and are inlined so `<UnitTheme>` sets them. Type is Source Serif 4 (`--serif`) for captions and JetBrains Mono (`--mono`) for node labels, resistor tags, and equations. No copied assets, logos, mascots, course numbers, or school marks. Mood: a calm lab notebook, warm paper, thin ink lines.
+
+Heroes are 640×280 with a small `19` chip in the corner. The badge is 72×72.
+
+| File | Where it shows | Scene |
+|---|---|---|
+| `public/art/chapter-19/golden-rules.svg` | Chapter 19 card (`art: "oa-golden"`), and Lesson 1 (The two golden rules and the buffer) | Left panel: ideal op-amp triangle with `+Vs` / `−Vs` rail stubs, negative feedback loop, `I− = 0` and `I+ = 0` current arrows (`--k-sig`), and `V− ≈ V+` link. Right panel: unity-gain voltage follower (`Vout = Vin · Av = 1`). Caption: With negative feedback, zero current enters and V− tracks V+. |
+| `public/art/chapter-19/inverting-amp.svg` | Lesson 2 (The inverting amplifier and virtual ground) | Inverting topology with `Vin` driving `Rin`, a highlighted virtual-ground node dot (`V− = 0 V`) at the `−` terminal, `+` grounded, `Iin` and `If` arrows across `Rf`, and a right-hand derivation card ending with `Av = −Rf / Rin`. Caption: Virtual ground holds V− at 0 V, forcing all of Iin through Rf. |
+| `public/art/chapter-19/noninverting-amp.svg` | Lesson 3 (The non-inverting amplifier and divider feedback) | Non-inverting topology with `Vin` entering `+` (`I+ = 0`), a voltage-divider feedback path `(Rf, Rg)` returning to `−` (`V− = Vin`), and a right-hand divider card ending with `Av = 1 + Rf / Rg`. Caption: The divider sets V− from Vout, locking gain at 1 + Rf / Rg. |
+| `public/art/chapter-19/summing-diff.svg` | Lesson 4 (Summing, difference, and rail saturation) | Three balanced cards: a dual-input summing junction (`V1/R1 + V2/R2`), a four-resistor difference amplifier (`(Rf/R1)(V2 − V1)`), and an output transfer curve clipping flat at `+Vcc` and `−Vcc` rails. Caption: Resistors sum or subtract inputs until Vout hits the rails. |
+| `public/art/chapter-19/boss-sensor.svg` | Lesson 5 (Boss: condition a sensor for the ADC) | Two-stage front end: a differential sensor bridge (`ΔV`) feeding Stage 1 (differential amplifier `R1, Rf1`) into Stage 2 (non-inverting gain stage `Rg, Rf2`) scaled cleanly inside the `0 V` to `Vref (3.3 V)` ADC rail span. Caption: Differentiate the sensor, then scale its swing to the ADC rails. |
+| `public/art/chapter-19/badge.svg` | Path (once earned), Progress, and the award card on the boss | Circle, paper-hi fill, accent ring, op-amp triangle with negative feedback resistor loop over the top, labeled `OA`. The screen name is "Feedback Crafter". |
+
+Dynamic problem diagrams are drawn in code (`src/ui/schematics/op-amps-schematic.tsx`, `OpAmpSchematic`) on a 640×230 canvas so generated resistor values, input labels, topologies, and optional `±railV` supplies update on every play. They use the same CSS token palette. They are not these files.

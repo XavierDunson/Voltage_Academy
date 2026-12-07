@@ -154,12 +154,12 @@ afterEach(() => cleanup());
 beforeEach(() => progressStore.reset());
 
 describe("chapter 18 metadata, placement, and tone", () => {
-  it("mounts chapter 18 after flip-flops-fsm and directly before efields with Unit B mapping", () => {
+  it("mounts chapter 18 after flip-flops-fsm and before efields with Unit B mapping", () => {
     const ids = CHAPTERS.map((chapter) => chapter.id);
     expect(ids.filter((id) => id === "superposition")).toEqual(["superposition"]);
     expect(ids.indexOf("superposition")).toBeGreaterThan(ids.indexOf("flip-flops-fsm"));
     expect(ids.indexOf("superposition")).toBeGreaterThan(ids.indexOf("accumulation"));
-    expect(ids.indexOf("efields")).toBe(ids.indexOf("superposition") + 1);
+    expect(ids.indexOf("superposition")).toBeLessThan(ids.indexOf("efields"));
 
     expect(superpositionChapter.id).toBe("superposition");
     expect(superpositionChapter.number).toBe(18);
@@ -214,9 +214,10 @@ describe("chapter 18 metadata, placement, and tone", () => {
     expect(corpus).not.toMatch(/\*\*|`/);
   });
 
-  it("gates chapter 18 behind the preceding boss and gates efields behind boss-dual-supply-mixer", () => {
+  it("gates chapter 18 behind the preceding boss and gates the next chapter behind boss-dual-supply-mixer", () => {
+    const ids = CHAPTERS.map((chapter) => chapter.id);
     const first = superpositionChapter.lessons[0]!;
-    const electric = CHAPTERS.find((c) => c.id === "efields")!;
+    const nextChapter = CHAPTERS[ids.indexOf("superposition") + 1]!;
     const prevWithBoss = [...CHAPTERS]
       .reverse()
       .find((c) => c.number < superpositionChapter.number && c.lessons.some((l) => l.boss))!;
@@ -224,8 +225,8 @@ describe("chapter 18 metadata, placement, and tone", () => {
 
     expect(isLessonOpen(superpositionChapter, first, [])).toBe(false);
     expect(isLessonOpen(superpositionChapter, first, [prevBossKey])).toBe(true);
-    expect(isLessonOpen(electric, electric.lessons[0]!, [prevBossKey])).toBe(false);
-    expect(isLessonOpen(electric, electric.lessons[0]!, ["superposition/boss-dual-supply-mixer"])).toBe(true);
+    expect(isLessonOpen(nextChapter, nextChapter.lessons[0]!, [prevBossKey])).toBe(false);
+    expect(isLessonOpen(nextChapter, nextChapter.lessons[0]!, ["superposition/boss-dual-supply-mixer"])).toBe(true);
   });
 });
 

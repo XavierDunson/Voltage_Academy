@@ -1,0 +1,94 @@
+<svg role="img" aria-label="Dual-input summing junction and difference amplifier beside an op-amp output transfer curve clipping at positive and negative supply rails" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 136 H600 M40 202 H600 M120 24 V246 M240 24 V246 M360 24 V246 M480 24 V246"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">19</text>
+  </g>
+
+  <!-- Card 1: Summing junction -->
+  <rect x="34" y="64" width="182" height="160" rx="16" fill="var(--paper-hi)" stroke="var(--rule)" stroke-width="1.4"/>
+  <text x="125" y="79" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">SUMMING JUNCTION</text>
+
+  <text x="53" y="117" text-anchor="end" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-pwr)">V1</text>
+  <path d="M56 113 h8 l3 -6 6 12 6 -12 6 12 3 -6 H102 V127" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="76" y="104" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">R1</text>
+
+  <text x="53" y="149" text-anchor="end" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-sig)">V2</text>
+  <path d="M56 145 h8 l3 -6 6 12 6 -12 6 12 3 -6 H102 V127" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="76" y="163" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">R2</text>
+
+  <line x1="102" y1="127" x2="124" y2="127" stroke="var(--ink)" stroke-width="1.6"/>
+  <circle cx="102" cy="127" r="4" fill="var(--accent)" stroke="var(--paper-hi)" stroke-width="1.2"/>
+
+  <polygon points="124,113 124,163 166,138" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.7" stroke-linejoin="round"/>
+  <line x1="129" y1="127" x2="135" y2="127" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M129 150 H135 M132 147 V153" stroke="var(--accent-ink)" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M124 150 H112 V169" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+  <path d="M105 169 H119 M108 173 H116 M111 177 H113" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round"/>
+
+  <path d="M102 127 V102 H128 l3 -5 6 10 6 -10 6 10 3 -5 H176 V138" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="140" y="94" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--accent-ink)">Rf</text>
+  <line x1="166" y1="138" x2="188" y2="138" stroke="var(--ink)" stroke-width="1.6"/>
+  <circle cx="176" cy="138" r="3" fill="var(--accent)"/>
+  <text x="192" y="142" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--accent-ink)">Vo</text>
+  <text x="125" y="210" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--accent-ink)">Vo = −Rf(V1/R1 + V2/R2)</text>
+
+  <!-- Card 2: Difference amplifier -->
+  <rect x="229" y="64" width="182" height="160" rx="16" fill="var(--paper-hi)" stroke="var(--rule)" stroke-width="1.4"/>
+  <text x="320" y="79" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--k-sig)">DIFFERENCE AMP</text>
+
+  <text x="249" y="126" text-anchor="end" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-pwr)">V1</text>
+  <path d="M252 122 h6 l3 -6 6 12 6 -12 6 12 3 -6 H320" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="270" y="111" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">R1</text>
+
+  <text x="249" y="156" text-anchor="end" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-sig)">V2</text>
+  <path d="M252 152 h6 l3 -6 6 12 6 -12 6 12 3 -6 H320" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="270" y="171" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">R2</text>
+
+  <!-- Ground shunt Rg on + terminal -->
+  <path d="M302 152 v5 l5 3 -10 5 10 5 -10 5 5 3 v6" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M295 184 H309 M298 188 H306 M301 192 H303" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="314" y="179" text-anchor="start" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">Rg</text>
+
+  <polygon points="320,109 320,163 362,136" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.7" stroke-linejoin="round"/>
+  <line x1="325" y1="122" x2="331" y2="122" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M325 152 H331 M328 149 V155" stroke="var(--accent-ink)" stroke-width="1.5" stroke-linecap="round"/>
+
+  <path d="M302 122 V102 H324 l3 -5 6 10 6 -10 6 10 3 -5 H374 V136" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="302" cy="122" r="3" fill="var(--accent)"/>
+  <circle cx="302" cy="152" r="3" fill="var(--k-sig)"/>
+  <text x="336" y="94" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--accent-ink)">Rf</text>
+  <line x1="362" y1="136" x2="384" y2="136" stroke="var(--ink)" stroke-width="1.6"/>
+  <circle cx="374" cy="136" r="3" fill="var(--accent)"/>
+  <text x="388" y="140" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--accent-ink)">Vo</text>
+  <text x="320" y="210" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--k-sig)">Vo = (Rf/R1)(V2 − V1)</text>
+
+  <!-- Card 3: Rail saturation clip curve -->
+  <rect x="424" y="64" width="182" height="160" rx="16" fill="var(--paper-hi)" stroke="var(--rule)" stroke-width="1.4"/>
+  <text x="515" y="79" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--k-pwr)">RAIL SATURATION</text>
+
+  <!-- Axes -->
+  <line x1="444" y1="142" x2="586" y2="142" stroke="var(--ink)" stroke-opacity="0.45" stroke-width="1.3"/>
+  <line x1="515" y1="94" x2="515" y2="190" stroke="var(--ink)" stroke-opacity="0.45" stroke-width="1.3"/>
+  <text x="585" y="153" text-anchor="end" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">Vin</text>
+  <text x="521" y="99" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">Vo</text>
+
+  <!-- Rail limits -->
+  <line x1="444" y1="106" x2="586" y2="106" stroke="var(--k-pwr)" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <text x="448" y="102" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--k-pwr)">+Vcc</text>
+  <line x1="444" y1="178" x2="586" y2="178" stroke="var(--k-sig)" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <text x="582" y="189" text-anchor="end" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--k-sig)">−Vcc</text>
+
+  <!-- Ideal unclipped reference -->
+  <line x1="477" y1="190" x2="553" y2="94" stroke="var(--rule)" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <!-- Clipped output transfer curve -->
+  <path d="M446 178 H486 L544 106 H584" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="486" cy="178" r="3.6" fill="var(--k-ctl)" stroke="var(--paper-hi)" stroke-width="1.2"/>
+  <circle cx="544" cy="106" r="3.6" fill="var(--k-ctl)" stroke="var(--paper-hi)" stroke-width="1.2"/>
+  <text x="515" y="208" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">clips at ±supply rails</text>
+
+  <text x="320" y="256" text-anchor="middle" font-family="var(--serif)" font-size="18" fill="var(--ink)">Resistors sum or subtract inputs until Vout hits the rails.</text>
+</svg>

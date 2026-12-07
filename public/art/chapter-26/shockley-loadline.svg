@@ -1,0 +1,58 @@
+<svg role="img" aria-label="Exponential Shockley diode I-V curve intersected by a straight Vs over R load line at operating Q-point Vd and Id" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M160 24 V256 M320 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">26</text>
+  </g>
+
+  <!-- Left card: Exponential Shockley curve + Load Line -->
+  <rect x="36" y="62" width="348" height="166" rx="16" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="1.6"/>
+  <text x="210" y="81" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">SHOCKLEY CURVE &amp; LOAD LINE</text>
+
+  <!-- Axes -->
+  <line x1="96" y1="192" x2="356" y2="192" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="96" y1="192" x2="96" y2="94" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round"/>
+  <text x="362" y="196" font-family="var(--mono)" font-size="10.5" fill="var(--ink-3)">Vd</text>
+  <text x="88" y="101" text-anchor="end" font-family="var(--mono)" font-size="10.5" fill="var(--ink-3)">Id</text>
+  <text x="88" y="196" text-anchor="end" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">0</text>
+
+  <!-- Load line: from (96, 121) to (332, 192), passing through Q(206, 154) -->
+  <line x1="96" y1="121" x2="332" y2="192" stroke="var(--k-sig)" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="96" cy="121" r="3.4" fill="var(--k-sig)"/>
+  <circle cx="332" cy="192" r="3.4" fill="var(--k-sig)"/>
+  <text x="88" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-sig)">Vs/R</text>
+  <text x="332" y="207" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-sig)">Vs</text>
+  <text x="284" y="168" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--k-sig)">load line</text>
+
+  <!-- Exponential Shockley curve passing smoothly through Q(206, 154) -->
+  <path d="M96 192 C148 192, 182 184, 206 154 C216 140, 224 114, 229 97" fill="none" stroke="var(--accent)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="240" y="107" text-anchor="start" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--accent-ink)">Shockley exp</text>
+
+  <!-- Q-point projections and marker -->
+  <line x1="206" y1="154" x2="206" y2="192" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <line x1="96" y1="154" x2="206" y2="154" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <circle cx="206" cy="154" r="5" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="2.5"/>
+  <circle cx="206" cy="154" r="2" fill="var(--k-pwr)"/>
+  <text x="206" y="207" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--accent-ink)">Vd</text>
+  <text x="88" y="158" text-anchor="end" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--accent-ink)">Id</text>
+  <text x="220" y="145" text-anchor="start" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--k-pwr)">Q = (Vd, Id)</text>
+
+  <text x="210" y="220" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">intersection satisfies both device and loop laws</text>
+
+  <!-- Right card: Shockley Law & KVL Load-Line summary -->
+  <rect x="398" y="62" width="206" height="166" rx="16" fill="var(--paper-hi)" stroke="var(--rule)" stroke-width="1.5"/>
+  <text x="501" y="81" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink-3)">SOLVING FOR Q</text>
+
+  <rect x="412" y="94" width="178" height="54" rx="10" fill="var(--paper)" stroke="var(--rule)"/>
+  <text x="501" y="114" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">Id = Is · (e^(Vd/nVt) − 1)</text>
+  <text x="501" y="135" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">Vt ≈ 25.8 mV at 300 K</text>
+
+  <rect x="412" y="158" width="178" height="56" rx="10" fill="var(--paper)" stroke="var(--rule)"/>
+  <text x="501" y="177" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-sig)">KVL: Id = (Vs − Vd) / R</text>
+  <text x="501" y="197" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">axis hits: (0, Vs/R) &amp; (Vs, 0)</text>
+
+  <text x="320" y="258" text-anchor="middle" font-family="var(--serif)" font-size="17" fill="var(--ink)">The Q-point sits where the Shockley curve meets the load line.</text>
+</svg>

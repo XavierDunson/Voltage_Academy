@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" role="img" aria-label="Diodes and Regulators badge">
+  <circle cx="36" cy="36" r="34" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.6"/>
+  <circle cx="36" cy="36" r="28" fill="none" stroke="var(--accent)" stroke-width="1.4"/>
+  <!-- Diode triangle and cathode bar glyph -->
+  <line x1="16" y1="32" x2="27" y2="32" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="45" y1="32" x2="56" y2="32" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round"/>
+  <polygon points="27,23 27,41 44,32" fill="var(--accent-soft)" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <line x1="45" y1="22" x2="45" y2="42" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="36" y="57" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-size="8" font-weight="600" letter-spacing="0.9">DIO</text>
+</svg>

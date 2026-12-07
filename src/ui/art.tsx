@@ -16,6 +16,7 @@ import {
   isDesignProjectArt,
   type DesignProjectArtName,
 } from "./design-project-art";
+import { DiodesArt, DiodesBadge, isDiodesArt, type DiodesArtName } from "./diodes-art";
 import { EmBadge, emLabel, emScene, isEmArt, type EmArtName } from "./em-art";
 import { isEquivalentsArt, EquivalentsArt, EquivalentsBadge, type EquivalentsArtName } from "./equivalents-art";
 import { isFlipFlopsFsmArt, FlipFlopsFsmArt, FlipFlopsFsmBadge, type FlipFlopsFsmArtName } from "./flip-flops-fsm-art";
@@ -62,6 +63,7 @@ type ClassicArt = Exclude<
   | RlcSecondOrderArtName
   | DesignProjectArtName
   | SemiconductorsArtName
+  | DiodesArtName
 >;
 
 export function Logo({ size = 28 }: { size?: number }) {
@@ -125,6 +127,7 @@ export function Art({ name }: { name: ArtName }) {
   if (isRlcSecondOrderArt(name)) return <RlcSecondOrderArt name={name} />;
   if (isDesignProjectArt(name)) return <DesignProjectArt name={name} />;
   if (isSemiconductorsArt(name)) return <SemiconductorsArt name={name} />;
+  if (isDiodesArt(name)) return <DiodesArt name={name} />;
   if (isEmArt(name)) {
     return (
       <div className="art-frame" data-unit="I" data-art={name}>
@@ -420,6 +423,7 @@ export function Badge({ id, earned = true }: { id: string; earned?: boolean }) {
   if (id === "rlc-second-order") return <RlcSecondOrderBadge earned={earned} />;
   if (id === "design-mini-project") return <DesignProjectBadge earned={earned} />;
   if (id === "semiconductors") return <SemiconductorsBadge earned={earned} />;
+  if (id === "diodes") return <DiodesBadge earned={earned} />;
   if (id === "efields" || id === "bfields" || id === "faraday") return <EmBadge id={id} />;
   const chapter = CHAPTERS.find((item) => item.id === id);
   const numeral = String(chapter?.number ?? "").padStart(2, "0");

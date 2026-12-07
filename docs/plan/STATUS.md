@@ -45,8 +45,8 @@ Against [ROADMAP.md](ROADMAP.md):
 | 9 | Thevenin, Norton & Maximum Power Transfer | Live on main as chapter 7 `equivalents` (merged PR #10, branch `antigravity/ch07-thevenin-norton`). No maximum-power lesson. |
 | 10 | Operational Amplifiers | Not started. Main chapter 11 outline mentions op-amps. Open PR #14 builds that preview, including an op-amp lesson. |
 | 11 | Bits & Number Systems | Not started. |
-| 12 | Boolean Algebra & Gates | Not started. PR #14's preview includes a short digital-logic lesson, not this chapter. |
-| 13 | Karnaugh Maps & Combinational Design | Open PR on branch `antigravity/ch13-kmaps` (branched from PR #16): Chapter 13 `kmaps`, Unit C, 5 playable lessons (minterms/SOP/POS, 3-var Gray-code K-maps, 4-var corner wraps, don't-cares/word problems, 7-segment display driver boss). |
+| 12 | Boolean Algebra & Gates | Built on branch `antigravity/ch12-boolean-gates` (5 playable lessons, `boolean-gates`, Unit C). PR #14's preview only includes a short digital-logic lesson. |
+| 13 | Karnaugh Maps & Combinational Design | Not started. |
 | 14 | Building Blocks & a Taste of HDL | Not started. |
 | 15 | Flip-Flops & Finite-State Machines | Not started. |
 | 16 | Rates of Change | Outline only, inside main chapter 11 `preview`. PR #14 makes a playable rates lesson there. |
@@ -87,6 +87,7 @@ Against [ROADMAP.md](ROADMAP.md):
 | 9 | `ac` | Sine waves and the unit circle | Partial on the path (2 playable, 3 outline). Merged PR #12 file is not mounted. |
 | 10 | `phasors` | Phasors and impedance | Partial on main (3 playable, 3 outline). Open PR #13. |
 | 11 | `preview` | Calculus preview and devices | Outline only. Open PR #14. |
+| 12 | `boolean-gates` | Boolean algebra and gates | Playable on branch `antigravity/ch12-boolean-gates` (Unit C, 5 lessons + Gate Keeper boss). |
 | 35 | `efields` | Electric fields and potential | Live on main. Merged PR #3. Playable. |
 | 36 | `bfields` | Magnetic fields | Live on main. Merged PR #3. Playable. |
 | 37 | `faraday` | Changing fields | Live on main. Merged PR #3. Playable. |

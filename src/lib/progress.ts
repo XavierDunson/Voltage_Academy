@@ -168,9 +168,12 @@ export function revealAllowed(attempts: number): boolean {
   return attempts >= 1;
 }
 
-/** Boss bonus requires at least one boss step earned without opening "Show me". */
-export function bossBonusEligible(earnedStepsWithoutReveal: number): boolean {
-  return earnedStepsWithoutReveal > 0;
+/** Boss bonus requires at least one boss step/problem earned without revealing the solution. */
+export function bossBonusEligible(progress: Progress, bossLessonKey: string): boolean {
+  const prefix = `${bossLessonKey}:`;
+  return Object.entries(progress.steps).some(
+    ([key, entry]) => key.startsWith(prefix) && key !== `${bossLessonKey}:boss-bonus` && entry.xp > 0,
+  );
 }
 
 export function localDay(date = new Date()): string {

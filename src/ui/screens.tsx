@@ -393,6 +393,10 @@ export function LessonView({ chapterId, lessonId }: { chapterId: string; lessonI
     progressStore.completeLesson(lessonKey(chapter.id, lesson.id), lesson.boss ? chapter.id : undefined);
     if (lesson.boss && presentation?.bossBonus && (!needsProblems || bossBonusEligible(earnedBossSteps))) {
       progressStore.award(`${lessonKey(chapter.id, lesson.id)}:boss-bonus`, presentation.bossBonus);
+    const key = lessonKey(chapter.id, lesson.id);
+    progressStore.completeLesson(key, lesson.boss ? chapter.id : undefined);
+    if (lesson.boss && presentation?.bossBonus && bossBonusEligible(progressStore.get(), key)) {
+      progressStore.award(`${key}:boss-bonus`, presentation.bossBonus);
     }
     if (lesson.boss) setBadgeOpen(true);
   }, [problemsDone, earnedBossSteps, benchDone, toolDone, stored, open, chapter, lesson, presentation]);

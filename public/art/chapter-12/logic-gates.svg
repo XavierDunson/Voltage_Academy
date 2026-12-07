@@ -1,0 +1,82 @@
+<svg role="img" aria-label="Six standard logic gate symbols arranged in two rows: NOT, AND, OR on top and NAND, NOR, XOR on the bottom, each with its Boolean expression" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 136 H600 M40 202 H600 M120 24 V246 M240 24 V246 M360 24 V246 M480 24 V246"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">12</text>
+  </g>
+
+  <!-- Row 1: NOT, AND, OR -->
+  <!-- NOT gate (center x=150, y=82) -->
+  <g>
+    <line x1="94" y1="82" x2="122" y2="82" stroke="var(--ink)" stroke-width="1.8"/>
+    <polygon points="122,64 122,100 156,82" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="161" cy="82" r="4.5" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="2.2"/>
+    <line x1="166" y1="82" x2="192" y2="82" stroke="var(--accent)" stroke-width="2"/>
+    <text x="86" y="86" text-anchor="end" font-family="var(--mono)" font-size="11" fill="var(--ink-3)">A</text>
+    <text x="146" y="118" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">NOT · A'</text>
+  </g>
+
+  <!-- AND gate (center x=336, y=82) -->
+  <g>
+    <line x1="276" y1="71" x2="304" y2="71" stroke="var(--ink)" stroke-width="1.8"/>
+    <line x1="276" y1="93" x2="304" y2="93" stroke="var(--ink)" stroke-width="1.8"/>
+    <path d="M304 62 H328 A20 20 0 0 1 328 102 H304 Z" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+    <line x1="348" y1="82" x2="376" y2="82" stroke="var(--accent)" stroke-width="2"/>
+    <text x="268" y="75" text-anchor="end" font-family="var(--mono)" font-size="11" fill="var(--ink-3)">A</text>
+    <text x="268" y="97" text-anchor="end" font-family="var(--mono)" font-size="11" fill="var(--ink-3)">B</text>
+    <text x="328" y="118" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">AND · A·B</text>
+  </g>
+
+  <!-- OR gate (center x=520, y=82) -->
+  <g>
+    <line x1="460" y1="71" x2="493" y2="71" stroke="var(--ink)" stroke-width="1.8"/>
+    <line x1="460" y1="93" x2="493" y2="93" stroke="var(--ink)" stroke-width="1.8"/>
+    <path d="M486 62 Q498 82 486 102 H508 Q528 102 540 82 Q528 62 508 62 Z" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+    <line x1="540" y1="82" x2="568" y2="82" stroke="var(--accent)" stroke-width="2"/>
+    <text x="452" y="75" text-anchor="end" font-family="var(--mono)" font-size="11" fill="var(--ink-3)">A</text>
+    <text x="452" y="97" text-anchor="end" font-family="var(--mono)" font-size="11" fill="var(--ink-3)">B</text>
+    <text x="514" y="118" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">OR · A+B</text>
+  </g>
+
+  <!-- Row 2: NAND, NOR, XOR -->
+  <!-- NAND gate (center x=150, y=174) -->
+  <g>
+    <line x1="94" y1="163" x2="120" y2="163" stroke="var(--ink)" stroke-width="1.8"/>
+    <line x1="94" y1="185" x2="120" y2="185" stroke="var(--ink)" stroke-width="1.8"/>
+    <path d="M120 154 H144 A20 20 0 0 1 144 194 H120 Z" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="169" cy="174" r="4.5" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="2.2"/>
+    <line x1="174" y1="174" x2="196" y2="174" stroke="var(--accent)" stroke-width="2"/>
+    <text x="86" y="167" text-anchor="end" font-family="var(--mono)" font-size="11" fill="var(--ink-3)">A</text>
+    <text x="86" y="189" text-anchor="end" font-family="var(--mono)" font-size="11" fill="var(--ink-3)">B</text>
+    <text x="146" y="212" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--accent-ink)">NAND · (A·B)'</text>
+  </g>
+
+  <!-- NOR gate (center x=336, y=174) -->
+  <g>
+    <line x1="276" y1="163" x2="307" y2="163" stroke="var(--ink)" stroke-width="1.8"/>
+    <line x1="276" y1="185" x2="307" y2="185" stroke="var(--ink)" stroke-width="1.8"/>
+    <path d="M300 154 Q312 174 300 194 H322 Q342 194 354 174 Q342 154 322 154 Z" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="359" cy="174" r="4.5" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="2.2"/>
+    <line x1="364" y1="174" x2="386" y2="174" stroke="var(--accent)" stroke-width="2"/>
+    <text x="268" y="167" text-anchor="end" font-family="var(--mono)" font-size="11" fill="var(--ink-3)">A</text>
+    <text x="268" y="189" text-anchor="end" font-family="var(--mono)" font-size="11" fill="var(--ink-3)">B</text>
+    <text x="328" y="212" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--accent-ink)">NOR · (A+B)'</text>
+  </g>
+
+  <!-- XOR gate (center x=520, y=174) -->
+  <g>
+    <line x1="460" y1="163" x2="492" y2="163" stroke="var(--ink)" stroke-width="1.8"/>
+    <line x1="460" y1="185" x2="492" y2="185" stroke="var(--ink)" stroke-width="1.8"/>
+    <path d="M482 154 Q494 174 482 194" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M490 154 Q502 174 490 194 H512 Q532 194 544 174 Q532 154 512 154 Z" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+    <line x1="544" y1="174" x2="572" y2="174" stroke="var(--accent)" stroke-width="2"/>
+    <text x="452" y="167" text-anchor="end" font-family="var(--mono)" font-size="11" fill="var(--ink-3)">A</text>
+    <text x="452" y="189" text-anchor="end" font-family="var(--mono)" font-size="11" fill="var(--ink-3)">B</text>
+    <text x="514" y="212" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--accent-ink)">XOR · A⊕B</text>
+  </g>
+
+  <text x="320" y="254" text-anchor="middle" font-family="var(--serif)" font-size="18" fill="var(--ink)">Six standard gates turn clean voltage levels into Boolean rules.</text>
+</svg>

@@ -1,5 +1,5 @@
 import { useId } from "react";
-import type { KMapLoopOverlay, KMapSchematicSpec, SchematicSpec, ScopeSpec } from "../course/types";
+import type { LogicGateKind, LogicSchematicSpec, SchematicSpec, ScopeSpec } from "../course/types";
 import { formatNum, formatQty } from "../lib/format";
 import { buildKMapGrid, cellToMinterm, kmapDimensions } from "../lib/kmap";
 
@@ -37,6 +37,7 @@ export function isLabSchematic(kind: SchematicSpec["kind"]): boolean {
     kind === "rl-loop" ||
     kind === "scope" ||
     kind === "kmap"
+    kind === "logic-gates"
   );
 }
 
@@ -72,6 +73,7 @@ export function LabSchematic({ spec }: { spec: SchematicSpec }) {
         {spec.kind === "rl-loop" ? <RlLoop spec={spec} /> : null}
         {spec.kind === "scope" && spec.scope ? <Scope scope={spec.scope} clipId={clipId} /> : null}
         {spec.kind === "kmap" && spec.kmap ? <KMapDiagram kmap={spec.kmap} /> : null}
+        {spec.kind === "logic-gates" && spec.logic ? <LogicGates logic={spec.logic} /> : null}
       </svg>
     </figure>
   );
@@ -781,6 +783,178 @@ function KMapDiagram({ kmap }: { kmap: KMapSchematicSpec }) {
                 return <path key={`lp-${ri}-${ci}`} d={segs.join(" ")} strokeLinecap="round" strokeLinejoin="round" />;
               }),
             )}
+function LogicGateSymbol({
+  x,
+  y,
+  gate,
+  invertInputs,
+  tag,
+}: {
+  x: number;
+  y: number;
+  gate: LogicGateKind;
+  invertInputs?: boolean[];
+  tag?: string;
+}) {
+  const hasBubbleOut = gate === "NOT" || gate === "NAND" || gate === "NOR" || gate === "XNOR";
+  const isCurved = gate === "OR" || gate === "NOR" || gate === "XOR" || gate === "XNOR";
+  const isXor = gate === "XOR" || gate === "XNOR";
+  const isNot = gate === "NOT";
+  const bodyW = isNot ? 42 : 56;
+  const bubbleOutX = x + bodyW + 4.5;
+
+  const pinYs = isNot ? [y] : [y - 11, y + 11];
+  const leftBodyX = isCurved ? x + 7 : x;
+
+  return (
+    <g>
+      {isXor ? (
+        <path
+          d={`M${x - 7} ${y - 22} Q${x + 5} ${y} ${x - 7} ${y + 22}`}
+          fill="none"
+          stroke={ACCENT}
+          strokeWidth="2.2"
+          strokeLinecap="round"
+        />
+      ) : null}
+      {isNot ? (
+        <polygon
+          points={`${x},${y - 18} ${x},${y + 18} ${x + bodyW},${y}`}
+          fill={PAPER}
+          stroke={INK}
+          strokeWidth="2"
+          strokeLinejoin="round"
+        />
+      ) : isCurved ? (
+        <path
+          d={`M${x} ${y - 22} Q${x + 12} ${y} ${x} ${y + 22} H${x + 24} Q${x + 44} ${y + 22} ${x + bodyW} ${y} Q${x + 44} ${y - 22} ${x + 24} ${y - 22} Z`}
+          fill={PAPER}
+          stroke={INK}
+          strokeWidth="2"
+          strokeLinejoin="round"
+        />
+      ) : (
+        <path
+          d={`M${x} ${y - 22} H${x + 34} A22 22 0 0 1 ${x + 34} ${y + 22} H${x} Z`}
+          fill={PAPER}
+          stroke={INK}
+          strokeWidth="2"
+          strokeLinejoin="round"
+        />
+      )}
+      {pinYs.map((py, idx) =>
+        invertInputs?.[idx] ? (
+          <circle key={idx} cx={leftBodyX - 5} cy={py} r="4.5" fill={PAPER} stroke={ACCENT} strokeWidth="2.2" />
+        ) : null,
+      )}
+      {hasBubbleOut ? <circle cx={bubbleOutX} cy={y} r="4.5" fill={PAPER} stroke={ACCENT} strokeWidth="2.2" /> : null}
+      <text x={x + bodyW / 2 - (isNot ? 6 : 2)} y={y + 4} textAnchor="middle" fill={FAINT} fontSize="10" fontWeight="600" fontFamily={MONO}>
+        {tag ?? gate}
+      </text>
+    </g>
+  );
+}
+
+function LogicGates({ logic }: { logic: LogicSchematicSpec }) {
+  const inputCount = logic.inputs.length;
+  const inputYs = inputCount === 2 ? [76, 144] : [57, 110, 163];
+  const hasStage2 = Boolean(logic.stage2);
+  const stage1Count = logic.stage1.length;
+
+  const s1X = hasStage2 ? 236 : 292;
+  const s1Ys =
+    stage1Count === 1
+      ? [hasStage2 && inputCount === 3 ? 78 : 110]
+      : [68, 152];
+  const s2X = 434;
+  const s2Y = 110;
+
+  const inputPos = new Map<string, { y: number; value?: 0 | 1; trunkX: number }>();
+  logic.inputs.forEach((inp, idx) => {
+    inputPos.set(inp.name, { y: inputYs[idx] ?? 110, value: inp.value, trunkX: 128 + idx * 24 });
+  });
+
+  const gateOutTip = (x: number, gate: LogicGateKind) => {
+    const bodyW = gate === "NOT" ? 42 : 56;
+    const hasBubble = gate === "NOT" || gate === "NAND" || gate === "NOR" || gate === "XNOR";
+    return x + bodyW + (hasBubble ? 9 : 0);
+  };
+
+  const gatePinX = (x: number, gate: LogicGateKind, inverted?: boolean) => {
+    const isCurved = gate === "OR" || gate === "NOR" || gate === "XOR" || gate === "XNOR";
+    const isXor = gate === "XOR" || gate === "XNOR";
+    const base = isCurved ? x + 6 : x;
+    if (inverted) return base - 9.5;
+    if (isXor) return x - 4;
+    return base;
+  };
+
+  const s1Pos = new Map<string, { outX: number; y: number }>();
+  logic.stage1.forEach((g, idx) => {
+    s1Pos.set(g.id, { outX: gateOutTip(s1X, g.gate), y: s1Ys[idx] ?? 110 });
+  });
+
+  // Count fanout per primary input to place junction dots cleanly.
+  const fanout = new Map<string, number>();
+  for (const g of logic.stage1) {
+    for (const src of g.inputs) fanout.set(src, (fanout.get(src) ?? 0) + 1);
+  }
+  if (logic.stage2) {
+    for (const src of logic.stage2.inputs) fanout.set(src, (fanout.get(src) ?? 0) + 1);
+  }
+
+  return (
+    <g>
+      {/* Left input labels + stub wires */}
+      {logic.inputs.map((inp, idx) => {
+        const y = inputYs[idx] ?? 110;
+        const isHigh = inp.value === 1;
+        const label = inp.value === undefined ? inp.name : `${inp.name} = ${inp.value}`;
+        const stroke = isHigh ? ACCENT : INK;
+        const trunkX = 128 + idx * 24;
+        return (
+          <g key={inp.name}>
+            <text
+              x="98"
+              y={y + 4}
+              textAnchor="end"
+              fill={isHigh ? ACCENT_INK : INK}
+              fontSize="13"
+              fontWeight="600"
+              fontFamily={MONO}
+            >
+              {label}
+            </text>
+            <line x1="106" y1={y} x2={trunkX} y2={y} stroke={stroke} strokeWidth={isHigh ? 2.2 : 1.8} />
+            {(fanout.get(inp.name) ?? 0) > 1 ? <circle cx={trunkX} cy={y} r="3.4" fill={stroke} /> : null}
+          </g>
+        );
+      })}
+
+      {/* Stage 1 input wires */}
+      {logic.stage1.map((g, gIdx) => {
+        const gy = s1Ys[gIdx] ?? 110;
+        const pinYs = g.gate === "NOT" ? [gy] : [gy - 11, gy + 11];
+        return (
+          <g key={`wires-${g.id}`}>
+            {g.inputs.map((src, pinIdx) => {
+              const info = inputPos.get(src);
+              if (!info) return null;
+              const py = pinYs[pinIdx] ?? gy;
+              const px = gatePinX(s1X, g.gate, g.invertInputs?.[pinIdx]);
+              const isHigh = info.value === 1;
+              const stroke = isHigh ? ACCENT : INK;
+              return (
+                <path
+                  key={`${g.id}-${pinIdx}`}
+                  d={`M${info.trunkX} ${info.y} V${py} H${px}`}
+                  fill="none"
+                  stroke={stroke}
+                  strokeWidth={isHigh ? 2.1 : 1.7}
+                  strokeLinejoin="round"
+                />
+              );
+            })}
           </g>
         );
       })}
@@ -823,6 +997,89 @@ function KMapDiagram({ kmap }: { kmap: KMapSchematicSpec }) {
           ? "1 = HIGH   ·   0 = LOW   ·   X = don't-care (optional helper)   ·   corner numbers = minterm index"
           : "1 = HIGH   ·   0 = LOW   ·   corner numbers = minterm index"}
       </text>
+      {/* Stage 1 gates + outputs */}
+      {logic.stage1.map((g, gIdx) => {
+        const gy = s1Ys[gIdx] ?? 110;
+        const outX = gateOutTip(s1X, g.gate);
+        const endX = hasStage2 ? outX + 26 : 510;
+        return (
+          <g key={g.id}>
+            <LogicGateSymbol x={s1X} y={gy} gate={g.gate} invertInputs={g.invertInputs} />
+            {!hasStage2 ? (
+              <>
+                <line x1={outX} y1={gy} x2={endX} y2={gy} stroke={ACCENT} strokeWidth="2.4" />
+                <circle cx={endX} cy={gy} r="4.2" fill={ACCENT} />
+                <text x={endX + 12} y={gy + 4} fill={ACCENT_INK} fontSize="13" fontWeight="600" fontFamily={MONO}>
+                  {g.outLabel ?? logic.outputLabel ?? "Y"}
+                </text>
+              </>
+            ) : g.outLabel ? (
+              <text x={outX + 18} y={gy - 10} textAnchor="middle" fill={ACCENT_INK} fontSize="12" fontWeight="600" fontFamily={MONO}>
+                {g.outLabel}
+              </text>
+            ) : null}
+          </g>
+        );
+      })}
+
+      {/* Stage 2 wires & gate */}
+      {logic.stage2 ? (
+        <g>
+          {logic.stage2.inputs.map((src, pinIdx) => {
+            const pinYs = logic.stage2!.gate === "NOT" ? [s2Y] : [s2Y - 11, s2Y + 11];
+            const py = pinYs[pinIdx] ?? s2Y;
+            const px = gatePinX(s2X, logic.stage2!.gate, logic.stage2!.invertInputs?.[pinIdx]);
+            const fromGate = s1Pos.get(src);
+            if (fromGate) {
+              const midX = 368 + pinIdx * 14;
+              return (
+                <path
+                  key={`s2-${pinIdx}`}
+                  d={`M${fromGate.outX} ${fromGate.y} H${midX} V${py} H${px}`}
+                  fill="none"
+                  stroke={pinIdx === 0 ? ACCENT : SIG}
+                  strokeWidth="2.2"
+                  strokeLinejoin="round"
+                />
+              );
+            }
+            const fromInput = inputPos.get(src);
+            if (fromInput) {
+              const isHigh = fromInput.value === 1;
+              return (
+                <path
+                  key={`s2-in-${pinIdx}`}
+                  d={`M${fromInput.trunkX} ${fromInput.y} H380 V${py} H${px}`}
+                  fill="none"
+                  stroke={isHigh ? ACCENT : INK}
+                  strokeWidth={isHigh ? 2.1 : 1.7}
+                  strokeLinejoin="round"
+                />
+              );
+            }
+            return null;
+          })}
+          <LogicGateSymbol x={s2X} y={s2Y} gate={logic.stage2.gate} invertInputs={logic.stage2.invertInputs} />
+          <line
+            x1={gateOutTip(s2X, logic.stage2.gate)}
+            y1={s2Y}
+            x2={552}
+            y2={s2Y}
+            stroke={ACCENT}
+            strokeWidth="2.5"
+          />
+          <circle cx="552" cy={s2Y} r="4.5" fill={ACCENT} />
+          <text x="564" y={s2Y + 4} fill={ACCENT_INK} fontSize="13.5" fontWeight="600" fontFamily={MONO}>
+            {logic.outputLabel ?? logic.stage2.outLabel ?? "Y"}
+          </text>
+        </g>
+      ) : null}
+
+      {logic.caption ? (
+        <text x="320" y="214" textAnchor="middle" fill={FAINT} fontSize="13" fontFamily={SERIF}>
+          {logic.caption}
+        </text>
+      ) : null}
     </g>
   );
 }

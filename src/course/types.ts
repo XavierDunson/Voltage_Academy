@@ -49,12 +49,11 @@ export type ArtName =
   | "ac-phase"
   | "ac-peak"
   | "ac-scope"
-  | "kmap-grid"
-  | "sop-pos"
-  | "kmap-3var"
-  | "kmap-4var"
-  | "dont-cares"
-  | "boss-sevenseg";
+  | "logic-gates"
+  | "boolean-laws"
+  | "demorgan"
+  | "gate-circuit"
+  | "boss-interlock";
 
 export type EmViz = "charges" | "potential" | "wire" | "generator";
 
@@ -82,26 +81,30 @@ export interface ScopeSpec {
   refLabel?: string;
 }
 
-export interface KMapLoopOverlay {
-  /** 0-indexed Gray-order row indices covered by this loop. */
-  rows: number[];
-  /** 0-indexed Gray-order column indices covered by this loop. */
-  cols: number[];
-  /** Optional semantic color token for the loop stroke. */
-  tone?: "accent" | "ana" | "ctl" | "pwr";
-  /** Optional short label displayed in the right legend. */
-  label?: string;
+export type LogicGateKind = "NOT" | "AND" | "OR" | "NAND" | "NOR" | "XOR" | "XNOR";
+
+export interface LogicStageGate {
+  id: string;
+  gate: LogicGateKind;
+  /** Input names/labels (1 for NOT, 2 for binary gates). */
+  inputs: string[];
+  /** Optional small inversion bubble drawn on each input pin (for De Morgan bubble pushing). */
+  invertInputs?: boolean[];
+  /** Optional output wire label (e.g. "P" or "Y"). */
+  outLabel?: string;
 }
 
-export interface KMapSchematicSpec {
-  vars: 2 | 3 | 4;
-  varNames: string[];
-  minterms: number[];
-  dontCares?: number[];
-  title?: string;
-  subtitle?: string;
-  loops?: KMapLoopOverlay[];
-  showIndices?: boolean;
+export interface LogicSchematicSpec {
+  /** Input pin labels shown on the left (2 or 3 pins). */
+  inputs: { name: string; value?: 0 | 1 }[];
+  /** Stage 1 gates (1 or 2 gates). */
+  stage1: LogicStageGate[];
+  /** Optional Stage 2 output gate (when multi-stage). */
+  stage2?: LogicStageGate;
+  /** Output pin label (defaults to "Y"). */
+  outputLabel?: string;
+  /** Short bottom caption. */
+  caption?: string;
 }
 
 export interface SchematicSpec {
@@ -122,7 +125,7 @@ export interface SchematicSpec {
     | "rc-loop"
     | "rl-loop"
     | "scope"
-    | "kmap";
+    | "logic-gates";
   volts: number;
   volts2?: number;
   amps?: number;
@@ -131,7 +134,7 @@ export interface SchematicSpec {
   resistors: { label: string; ohms: number }[];
   branches?: SchematicBranch[];
   scope?: ScopeSpec;
-  kmap?: KMapSchematicSpec;
+  logic?: LogicSchematicSpec;
   note?: string;
 }
 

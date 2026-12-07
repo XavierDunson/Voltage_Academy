@@ -1,0 +1,30 @@
+<svg role="img" aria-label="A sealed black box with terminals a and b tested with two known loads to rebuild Vth and Rth and predict a third load" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M120 24 V256 M240 24 V256 M360 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">07</text>
+  </g>
+  <!-- Sealed black box -->
+  <rect x="84" y="68" width="186" height="144" rx="16" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="2.2"/>
+  <rect x="96" y="80" width="162" height="120" rx="10" fill="var(--paper-lo)" stroke="var(--rule)"/>
+  <text x="177" y="136" text-anchor="middle" font-family="var(--serif)" font-size="40" font-weight="600" fill="var(--ink)">?</text>
+  <text x="177" y="168" text-anchor="middle" font-family="var(--mono)" font-size="11" fill="var(--ink-3)">SEALED LINEAR BOX</text>
+  <!-- Terminals a and b -->
+  <path d="M270 104 H336 M270 176 H336" fill="none" stroke="var(--ink)" stroke-width="2.2"/>
+  <circle cx="342" cy="104" r="6" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="2.4"/>
+  <circle cx="342" cy="176" r="6" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="2.4"/>
+  <text x="342" y="88" text-anchor="middle" font-family="var(--mono)" font-size="13" font-weight="600" fill="var(--accent-ink)">a</text>
+  <text x="342" y="198" text-anchor="middle" font-family="var(--mono)" font-size="13" font-weight="600" fill="var(--accent-ink)">b</text>
+  <!-- Test points card -->
+  <path d="M356 140 H396 M386 134 L398 140 L386 146" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="408" y="68" width="184" height="144" rx="16" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="1.8"/>
+  <text x="500" y="92" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--accent-ink)">BENCH READINGS</text>
+  <text x="426" y="122" font-family="var(--mono)" font-size="12" fill="var(--ink)">1. RL1 → (V1, I1)</text>
+  <text x="426" y="148" font-family="var(--mono)" font-size="12" fill="var(--ink)">2. RL2 → (V2, I2)</text>
+  <line x1="424" y1="164" x2="576" y2="164" stroke="var(--rule)"/>
+  <text x="500" y="188" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="600" fill="var(--k-ana)">predict RL3 → I3</text>
+  <text x="320" y="256" text-anchor="middle" font-family="var(--serif)" font-size="18" fill="var(--ink)">Two load measurements unlock every other load.</text>
+</svg>

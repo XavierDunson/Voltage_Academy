@@ -1,3 +1,4 @@
+import { EQUIVALENTS_BOSS_BONUS, EQUIVALENTS_FOOTER } from "../../course/chapters/equivalents";
 import { KIRCHHOFF_BOSS_BONUS, KIRCHHOFF_FOOTER } from "../../course/chapters/kirchhoff";
 import { LINEAR_SYSTEMS_BOSS_BONUS, LINEAR_SYSTEMS_FOOTER } from "../../course/chapters/linear-systems";
 
@@ -62,8 +63,7 @@ const PRESENTATION: Record<string, ChapterPresentation> = {
     bossBonus: KIRCHHOFF_BOSS_BONUS,
     footer: KIRCHHOFF_FOOTER,
     badgeTitle: "Kirchhoff's Keeper",
-    bossNote:
-      "The strip agrees with the probe. The boss bonus is on your XP, and the badge stays under Progress on this browser.",
+    bossNote: "The strip agrees with the probe. Boss bonus added and Kirchhoff's Keeper unlocked.",
     asides: {
       kcl: {
         lead: "Already practiced, and not repeated here:",
@@ -80,8 +80,7 @@ const PRESENTATION: Record<string, ChapterPresentation> = {
     bossBonus: LINEAR_SYSTEMS_BOSS_BONUS,
     footer: LINEAR_SYSTEMS_FOOTER,
     badgeTitle: "Systems Solver",
-    bossNote:
-      "Both two-source networks solved. The boss bonus is on your XP, and the Systems Solver badge stays under Progress on this browser.",
+    bossNote: "Both two-source networks solved. Boss bonus added and Systems Solver unlocked.",
     asides: {
       "two-node-kcl": {
         lead: "Built on Chapter 5, and not repeated from scratch here:",
@@ -93,6 +92,29 @@ const PRESENTATION: Record<string, ChapterPresentation> = {
       "shared-resistor-loops": {
         lead: "Uses the loop-walking sign rules from:",
         links: [{ to: "/learn/kirchhoff/kvl", label: "walking one loop with KVL" }],
+      },
+    },
+  },
+  equivalents: {
+    gateSolution: false,
+    bossBonus: EQUIVALENTS_BOSS_BONUS,
+    footer: EQUIVALENTS_FOOTER,
+    badgeTitle: "Black-Box Solver",
+    bossNote: "Both black boxes solved from terminal readings alone. Boss bonus added and Black-Box Solver unlocked.",
+    asides: {
+      "voc-open-circuit": {
+        lead: "Uses the divider and loop tools from earlier chapters:",
+        links: [
+          { to: "/learn/kirchhoff/voltage-divider", label: "voltage divider" },
+          { to: "/learn/kirchhoff/kvl", label: "walking one loop with KVL" },
+        ],
+      },
+      "norton-source-transform": {
+        lead: "Revisits the two-battery network from:",
+        links: [
+          { to: "/learn/kirchhoff/current-divider", label: "current divider" },
+          { to: "/learn/linear-systems/boss-two-sources", label: "two-source systems" },
+        ],
       },
     },
   },

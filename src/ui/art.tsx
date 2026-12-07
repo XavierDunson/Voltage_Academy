@@ -1,10 +1,11 @@
 import { CHAPTERS } from "../course/catalog";
 import type { ArtName } from "../course/types";
 import { EmBadge, emLabel, emScene, isEmArt, type EmArtName } from "./em-art";
+import { EquivalentsArt, EquivalentsBadge, isEquivalentsArt, type EquivalentsArtName } from "./equivalents-art";
 import { isKirchhoffArt, KirchhoffArt, KirchhoffBadge, type KirchhoffArtName } from "./kirchhoff-art";
 import { isLinearSystemsArt, LinearSystemsArt, LinearSystemsBadge, type LinearSystemsArtName } from "./linear-systems-art";
 
-type ClassicArt = Exclude<ArtName, KirchhoffArtName | EmArtName | LinearSystemsArtName>;
+type ClassicArt = Exclude<ArtName, KirchhoffArtName | EmArtName | LinearSystemsArtName | EquivalentsArtName>;
 
 export function Logo({ size = 28 }: { size?: number }) {
   return (
@@ -53,6 +54,7 @@ export function ArtCallout({ n, x, y, labelX, labelY }: { n: string; x: number; 
 export function Art({ name }: { name: ArtName }) {
   if (isKirchhoffArt(name)) return <KirchhoffArt name={name} />;
   if (isLinearSystemsArt(name)) return <LinearSystemsArt name={name} />;
+  if (isEquivalentsArt(name)) return <EquivalentsArt name={name} />;
   if (isEmArt(name)) {
     return (
       <div className="art-frame" data-unit="I" data-art={name}>
@@ -96,8 +98,6 @@ function label(name: ClassicArt): string {
       return "A two-resistor divider";
     case "kvl":
       return "A loop with arrows for voltage drops";
-    case "thevenin":
-      return "A network reduced to one source and one resistor";
     case "rc":
       return "A charging curve beside a series RC loop";
     case "sine":
@@ -258,21 +258,6 @@ function scene(name: ClassicArt) {
           </text>
         </g>
       );
-    case "thevenin":
-      return (
-        <g>
-          <rect x="60" y="70" width="180" height="140" rx="12" className="trace" fill="none" />
-          <text x="150" y="145" textAnchor="middle" className="art-faint">
-            the rest
-          </text>
-          <path d="M240 140 H300" className="trace" />
-          <text x="400" y="80" textAnchor="middle" className="art-label">
-            Vth
-          </text>
-          <Battery x={340} y={150} />
-          <Resistor x={430} y={150} label="Rth" />
-        </g>
-      );
     case "rc":
       return (
         <g>
@@ -379,6 +364,7 @@ export function Resistor({ x, y, label }: { x: number; y: number; label?: string
 export function Badge({ id, earned = true }: { id: string; earned?: boolean }) {
   if (id === "kirchhoff") return <KirchhoffBadge />;
   if (id === "linear-systems") return <LinearSystemsBadge earned={earned} />;
+  if (id === "equivalents") return <EquivalentsBadge earned={earned} />;
   if (id === "efields" || id === "bfields" || id === "faraday") return <EmBadge id={id} />;
   const chapter = CHAPTERS.find((item) => item.id === id);
   const numeral = String(chapter?.number ?? "").padStart(2, "0");

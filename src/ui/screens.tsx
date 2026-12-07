@@ -275,7 +275,7 @@ export function PathPage() {
               { lead: "Boss opens the next chapter", text: "The solution button is labeled, and it zeros that problem." },
             ]}
           />
-          <p>Your streak counts a day you solve something. Nothing here leaves this browser.</p>
+          <p>Your streak counts each day you solve a problem.</p>
           <Button variant="ghost" onClick={() => progressStore.seeIntro()}>Got it</Button>
         </Card>
       ) : null}
@@ -501,12 +501,12 @@ export function LessonView({ chapterId, lessonId }: { chapterId: string; lessonI
           {stored && lesson.boss ? (
             <Card accent className="k5-award" title={badgeTitle}>
               <Badge id={chapter.id} earned />
-              <p>{presentation?.bossNote ?? "Saved with the progress on this browser. New numbers on the boss still pay XP. The badge stays."}</p>
+              <p>{presentation?.bossNote ?? "Badge unlocked. New numbers on the boss still earn XP."}</p>
             </Card>
           ) : null}
           {stored ? (
             <Card accent title="Lesson cleared">
-              <p className="mono">{progress.xp} XP on this browser</p>
+              <p className="mono">{progress.xp} XP</p>
               <div className="hero-actions">
                 {following ? (
                   <Button variant="accent" to={`/learn/${following.chapter.id}/${following.lesson.id}`}>
@@ -571,7 +571,7 @@ export function ProgressPage() {
   const bands = unitBands();
   return (
     <div className="page">
-      <SectionHead n="01" kicker="Your record · this browser" titleAs="h1" title={`Level ${level.level}, ${level.title}`} />
+      <SectionHead n="01" kicker="Your record" titleAs="h1" title={`Level ${level.level}, ${level.title}`} />
       <Tiles
         items={[
           { label: "Level", value: String(level.level) },
@@ -615,10 +615,10 @@ export function ProgressPage() {
         variant="quiet"
         className="btn danger-quiet"
         onClick={() => {
-          if (confirm("Erase XP, streaks, and lesson records on this browser?")) progressStore.reset();
+          if (confirm("Erase all XP, streaks, and completed lessons?")) progressStore.reset();
         }}
       >
-        Reset this browser's progress
+        Reset progress
       </Button>
     </div>
   );

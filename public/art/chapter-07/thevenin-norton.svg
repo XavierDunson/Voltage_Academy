@@ -1,0 +1,48 @@
+<svg role="img" aria-label="Thévenin equivalent with 10 volt source in series with 250 ohms beside Norton equivalent with 40 milliamp source in parallel with 250 ohms" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M160 24 V256 M320 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">07</text>
+  </g>
+  <!-- Left card: Thévenin -->
+  <rect x="40" y="64" width="234" height="156" rx="16" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.6"/>
+  <text x="157" y="86" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--accent-ink)">THÉVENIN</text>
+  <path d="M108 112 V134 M108 170 V196 H242 M108 112 H140 M204 112 H242" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+  <g stroke="var(--k-pwr)" fill="none">
+    <line x1="94" y1="134" x2="122" y2="134" stroke-width="2.6"/>
+    <line x1="101" y1="146" x2="115" y2="146" stroke-width="1.8"/>
+    <line x1="94" y1="158" x2="122" y2="158" stroke-width="2.6"/>
+    <line x1="101" y1="170" x2="115" y2="170" stroke-width="1.8"/>
+  </g>
+  <text x="86" y="156" text-anchor="end" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--k-pwr)">10 V</text>
+  <path d="M140 112 h8 l6 -10 12 20 12 -20 12 20 6 -10 h8" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="172" y="140" text-anchor="middle" font-family="var(--mono)" font-size="11" fill="var(--ink-3)">250 Ω</text>
+  <circle cx="246" cy="112" r="5" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="2.2"/>
+  <circle cx="246" cy="196" r="5" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="2.2"/>
+  <text x="258" y="116" font-family="var(--mono)" font-size="11" fill="var(--accent-ink)">a</text>
+  <text x="258" y="200" font-family="var(--mono)" font-size="11" fill="var(--accent-ink)">b</text>
+  <!-- Center source transformation arrow -->
+  <path d="M286 142 H354 M296 135 L284 142 L296 149 M344 135 L356 142 L344 149" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="320" y="124" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--accent-ink)">IN = Vth/Rth</text>
+  <text x="320" y="168" text-anchor="middle" font-family="var(--mono)" font-size="11" fill="var(--ink-3)">same Rth</text>
+  <!-- Right card: Norton -->
+  <rect x="366" y="64" width="234" height="156" rx="16" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="1.8"/>
+  <text x="483" y="86" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--accent-ink)">NORTON</text>
+  <path d="M438 112 V132 M438 176 V196 H564 M438 112 H564" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+  <!-- Current source circle + upward arrow -->
+  <circle cx="438" cy="154" r="22" fill="var(--paper)" stroke="var(--k-sig)" stroke-width="2.2"/>
+  <path d="M438 166 V142 M432 149 L438 140 L444 149" fill="none" stroke="var(--k-sig)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="410" y="158" text-anchor="end" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--k-sig)">40 mA</text>
+  <!-- Parallel Rth -->
+  <path d="M500 112 V124 M500 184 V196" fill="none" stroke="var(--ink)" stroke-width="2"/>
+  <path d="M500 124 v6 l10 6 -20 10 20 10 -20 10 10 6 v12" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="518" y="158" font-family="var(--mono)" font-size="11" fill="var(--ink-3)">250 Ω</text>
+  <circle cx="568" cy="112" r="5" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="2.2"/>
+  <circle cx="568" cy="196" r="5" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="2.2"/>
+  <text x="580" y="116" font-family="var(--mono)" font-size="11" fill="var(--accent-ink)">a</text>
+  <text x="580" y="200" font-family="var(--mono)" font-size="11" fill="var(--accent-ink)">b</text>
+  <text x="320" y="256" text-anchor="middle" font-family="var(--serif)" font-size="18" fill="var(--ink)">Same two terminals, two interchangeable twins.</text>
+</svg>

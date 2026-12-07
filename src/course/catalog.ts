@@ -8,6 +8,7 @@ import { equivalentsChapter } from "./chapters/equivalents";
 import { flipFlopsFsmChapter } from "./chapters/flip-flops-fsm";
 import { kirchhoffChapter } from "./chapters/kirchhoff";
 import { linearSystemsChapter } from "./chapters/linear-systems";
+import { opAmpsChapter } from "./chapters/op-amps";
 import { ratesChapter } from "./chapters/rates";
 import { storageChapter } from "./chapters/storage";
 import { superpositionChapter } from "./chapters/superposition";
@@ -1538,6 +1539,7 @@ export const CHAPTERS: Chapter[] = [
   ratesChapter,
   accumulationChapter,
   superpositionChapter,
+  opAmpsChapter,
   electricChapter,
   magneticChapter,
   faradayChapter,

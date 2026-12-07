@@ -4,6 +4,7 @@ import { EQUIVALENTS_BOSS_BONUS, EQUIVALENTS_FOOTER } from "../../course/chapter
 import { FLIP_FLOPS_BOSS_BONUS, FLIP_FLOPS_FOOTER } from "../../course/chapters/flip-flops-fsm";
 import { KIRCHHOFF_BOSS_BONUS, KIRCHHOFF_FOOTER } from "../../course/chapters/kirchhoff";
 import { LINEAR_SYSTEMS_BOSS_BONUS, LINEAR_SYSTEMS_FOOTER } from "../../course/chapters/linear-systems";
+import { OP_AMPS_BOSS_BONUS, OP_AMPS_FOOTER } from "../../course/chapters/op-amps";
 import { RATES_BOSS_BONUS, RATES_FOOTER } from "../../course/chapters/rates";
 import { STORAGE_BOSS_BONUS, STORAGE_FOOTER } from "../../course/chapters/storage";
 import { SUPERPOSITION_BOSS_BONUS, SUPERPOSITION_FOOTER } from "../../course/chapters/superposition";
@@ -39,6 +40,7 @@ const UNITS: Record<string, UnitId> = {
   "flip-flops-fsm": "C",
   rates: "D",
   accumulation: "D",
+  "op-amps": "B",
   efields: "I",
   bfields: "I",
   faraday: "I",
@@ -251,6 +253,43 @@ const PRESENTATION: Record<string, ChapterPresentation> = {
         links: [
           { to: "/learn/equivalents/rth-sources-off", label: "sources-off resistance" },
           { to: "/learn/equivalents/norton-source-transform", label: "Norton twins" },
+        ],
+      },
+    },
+  },
+  "op-amps": {
+    gateSolution: true,
+    bossBonus: OP_AMPS_BOSS_BONUS,
+    footer: OP_AMPS_FOOTER,
+    badgeTitle: "Feedback Crafter",
+    bossNote: "Bridge difference gain, cascade amplification, feedback current, and rail limits all verified. Boss bonus added and Feedback Crafter unlocked.",
+    asides: {
+      "ideal-op-amp-rules": {
+        lead: "Built on the divider and parallel rules from:",
+        links: [
+          { to: "/learn/networks/parallel", label: "parallel resistors" },
+          { to: "/learn/kirchhoff/voltage-divider", label: "voltage divider" },
+        ],
+      },
+      "inverting-amp": {
+        lead: "Applies node KCL and Ohm's law from:",
+        links: [
+          { to: "/learn/kirchhoff/kcl", label: "KCL at one junction" },
+          { to: "/learn/ohm/ohms-law", label: "Ohm's law" },
+        ],
+      },
+      "non-inverting-amp": {
+        lead: "Reuses the feedback divider idea alongside:",
+        links: [
+          { to: "/learn/op-amps/ideal-op-amp-rules", label: "golden rules & buffer" },
+          { to: "/learn/kirchhoff/voltage-divider", label: "voltage divider" },
+        ],
+      },
+      "summing-and-diff": {
+        lead: "Combines virtual-ground summing and divider balance from:",
+        links: [
+          { to: "/learn/op-amps/inverting-amp", label: "inverting amplifier" },
+          { to: "/learn/op-amps/non-inverting-amp", label: "non-inverting amplifier" },
         ],
       },
     },

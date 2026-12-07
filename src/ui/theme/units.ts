@@ -1,4 +1,5 @@
 import { AC_BOSS_BONUS, AC_FOOTER } from "../../course/chapters/ac";
+import { AC_STEADY_BOSS_BONUS, AC_STEADY_FOOTER } from "../../course/chapters/ac-steady-state";
 import { ACCUMULATION_BOSS_BONUS, ACCUMULATION_FOOTER } from "../../course/chapters/accumulation";
 import { EQUIVALENTS_BOSS_BONUS, EQUIVALENTS_FOOTER } from "../../course/chapters/equivalents";
 import { FLIP_FLOPS_BOSS_BONUS, FLIP_FLOPS_FOOTER } from "../../course/chapters/flip-flops-fsm";
@@ -41,6 +42,7 @@ const UNITS: Record<string, UnitId> = {
   rates: "D",
   accumulation: "D",
   "op-amps": "B",
+  "ac-steady-state": "E",
   efields: "I",
   bfields: "I",
   faraday: "I",
@@ -290,6 +292,43 @@ const PRESENTATION: Record<string, ChapterPresentation> = {
         links: [
           { to: "/learn/op-amps/inverting-amp", label: "inverting amplifier" },
           { to: "/learn/op-amps/non-inverting-amp", label: "non-inverting amplifier" },
+        ],
+      },
+    },
+  },
+  "ac-steady-state": {
+    gateSolution: true,
+    bossBonus: AC_STEADY_BOSS_BONUS,
+    footer: AC_STEADY_FOOTER,
+    badgeTitle: "Phasor Analyst",
+    bossNote: "Both AC crossover stages solved from reactances to |Z|, ∠Z, |I|, and |Vc|. Boss bonus added and Phasor Analyst unlocked.",
+    asides: {
+      "impedance-elements": {
+        lead: "Builds on sine frequency and energy-storage laws from earlier chapters:",
+        links: [
+          { to: "/learn/ac/sine-wave", label: "frequency, period, and ω = 2πf" },
+          { to: "/learn/storage/capacitor-charge", label: "capacitors and i = C dv/dt" },
+        ],
+      },
+      "series-rlc-phasor": {
+        lead: "Combines complex arrows and loop walking from:",
+        links: [
+          { to: "/learn/phasors/convert", label: "rectangular and polar forms" },
+          { to: "/learn/kirchhoff/kvl", label: "walking one loop with KVL" },
+        ],
+      },
+      "parallel-admittance": {
+        lead: "Extends parallel conductance and node current sums from:",
+        links: [
+          { to: "/learn/networks/parallel", label: "parallel branches" },
+          { to: "/learn/kirchhoff/kcl", label: "KCL at one junction" },
+        ],
+      },
+      "ac-nodal-thevenin": {
+        lead: "Applies complex arithmetic to the divider and Thévenin rules from:",
+        links: [
+          { to: "/learn/kirchhoff/voltage-divider", label: "voltage divider" },
+          { to: "/learn/equivalents/rth-sources-off", label: "sources-off Thévenin equivalents" },
         ],
       },
     },

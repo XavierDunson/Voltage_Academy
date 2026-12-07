@@ -1,0 +1,65 @@
+<svg role="img" aria-label="Series R-L-C loop beside its impedance triangle showing horizontal leg R, net vertical reactance X_L minus X_C, hypotenuse magnitude Z, and phase angle theta" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M160 24 V256 M320 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">20</text>
+  </g>
+  <!-- Left card: Series RLC loop -->
+  <rect x="42" y="62" width="244" height="166" rx="16" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="164" y="81" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink-3)">SERIES R-L-C LOOP</text>
+  <!-- Outer loop wires -->
+  <path d="M84 108 V136 M84 168 V192 H250 V168 M250 132 V108 H234 M84 108 H108 M160 108 H182" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+  <!-- AC Sine-circle source -->
+  <circle cx="84" cy="152" r="16" fill="var(--paper-hi)" stroke="var(--k-pwr)" stroke-width="2.2"/>
+  <path d="M76 152 C79 145, 82 145, 84 152 C86 159, 89 159, 92 152" fill="none" stroke="var(--k-pwr)" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="64" y="156" text-anchor="end" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--k-pwr)">Vs</text>
+  <!-- Resistor R (108..160) -->
+  <path d="M108 108 h6 l5 -9 10 18 10 -18 10 18 5 -9 h6" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="134" y="96" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink)">R</text>
+  <!-- Inductor L (182..234) -->
+  <path d="M182 108 h4 a5.5 5.5 0 0 1 11 0 a5.5 5.5 0 0 1 11 0 a5.5 5.5 0 0 1 11 0 a5.5 5.5 0 0 1 11 0 h4" fill="none" stroke="var(--k-sig)" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="208" y="96" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--k-sig)">jX_L</text>
+  <!-- Capacitor C (vertical on right at x=250) -->
+  <line x1="250" y1="132" x2="250" y2="144" stroke="var(--k-pwr)" stroke-width="2"/>
+  <line x1="238" y1="144" x2="262" y2="144" stroke="var(--k-pwr)" stroke-width="2.8" stroke-linecap="round"/>
+  <line x1="238" y1="154" x2="262" y2="154" stroke="var(--k-pwr)" stroke-width="2.8" stroke-linecap="round"/>
+  <line x1="250" y1="154" x2="250" y2="168" stroke="var(--k-pwr)" stroke-width="2"/>
+  <text x="234" y="153" text-anchor="end" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-pwr)">−jX_C</text>
+  <!-- Series current arrow -->
+  <path d="M138 192 H186" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+  <polygon points="193,192 184,187.5 184,196.5" fill="var(--accent)"/>
+  <text x="164" y="182" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">shared I</text>
+  <text x="164" y="216" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">Z = R + j(X_L − X_C)</text>
+  <!-- Right card: Impedance Triangle -->
+  <rect x="302" y="62" width="296" height="166" rx="16" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="1.6"/>
+  <text x="450" y="81" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">IMPEDANCE TRIANGLE</text>
+  <!-- Right-angle corner mark at (484, 184) -->
+  <path d="M472 184 V172 H484" fill="none" stroke="var(--ink-3)" stroke-width="1.3"/>
+  <!-- Shaded interior triangle -->
+  <polygon points="344,184 484,184 484,114" fill="var(--accent)" fill-opacity="0.1"/>
+  <!-- Horizontal leg R -->
+  <line x1="344" y1="184" x2="484" y2="184" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/>
+  <text x="414" y="200" text-anchor="middle" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--ink)">R</text>
+  <!-- Faint upward +X_L extension and downward -X_C cancellation -->
+  <line x1="484" y1="114" x2="484" y2="94" stroke="var(--rule)" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <line x1="496" y1="95" x2="496" y2="110" stroke="var(--k-pwr)" stroke-width="2" stroke-linecap="round"/>
+  <polygon points="496,116 492,108 500,108" fill="var(--k-pwr)"/>
+  <text x="504" y="108" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-pwr)">−X_C</text>
+  <!-- Net vertical leg X_L - X_C -->
+  <line x1="484" y1="184" x2="484" y2="114" stroke="var(--k-sig)" stroke-width="2.6" stroke-linecap="round"/>
+  <text x="494" y="152" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--k-sig)">X_L − X_C</text>
+  <!-- Hypotenuse |Z| -->
+  <line x1="344" y1="184" x2="478" y2="117" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="484,114 473.5,114.2 477.5,122.2" fill="var(--accent)"/>
+  <text x="406" y="138" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="600" fill="var(--accent-ink)">|Z|</text>
+  <!-- Phase angle theta arc -->
+  <path d="M378 184 A34 34 0 0 0 374.4 168.8" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
+  <text x="387" y="176" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--accent-ink)">θ</text>
+  <!-- Origin dot -->
+  <circle cx="344" cy="184" r="3.6" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.8"/>
+  <text x="450" y="218" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">|Z| = √(R² + (X_L − X_C)²)</text>
+  <text x="320" y="258" text-anchor="middle" font-family="var(--serif)" font-size="18" fill="var(--ink)">Series impedances add as triangle legs: R across, X_L − X_C vertical.</text>
+</svg>

@@ -1,0 +1,61 @@
+<svg role="img" aria-label="An AC complex voltage divider with R and inductor jX_L transforming into a Thevenin phasor source Vth angle theta in series with complex impedance Zth equals Rth plus jXth at terminals a and b" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M160 24 V256 M320 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">20</text>
+  </g>
+  <!-- Left card: AC complex divider -->
+  <rect x="40" y="62" width="246" height="166" rx="16" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="163" y="81" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink-3)">AC COMPLEX DIVIDER</text>
+  <!-- Wires -->
+  <path d="M88 112 V138 M88 168 V194 H256 M88 112 H106 M158 112 H256" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+  <!-- AC source Vs -->
+  <circle cx="88" cy="153" r="15" fill="var(--paper-hi)" stroke="var(--k-pwr)" stroke-width="2.2"/>
+  <path d="M81 153 C84 147, 86 147, 88 153 C90 159, 92 159, 95 153" fill="none" stroke="var(--k-pwr)" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="68" y="150" text-anchor="end" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-pwr)">Vs</text>
+  <text x="68" y="164" text-anchor="end" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">∠0°</text>
+  <!-- Top series arm R (106..158) -->
+  <path d="M106 112 h6 l5 -9 10 18 10 -18 10 18 5 -9 h6" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="132" y="99" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink)">Z₁ = R</text>
+  <!-- Shunt inductor arm at x=182 -->
+  <circle cx="182" cy="112" r="4" fill="var(--ink)"/>
+  <circle cx="182" cy="194" r="3.5" fill="var(--ink)"/>
+  <path d="M182 112 v18 a5.5 5.5 0 0 1 0 11 a5.5 5.5 0 0 1 0 11 a5.5 5.5 0 0 1 0 11 a5.5 5.5 0 0 1 0 11 v20" fill="none" stroke="var(--k-sig)" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="196" y="156" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--k-sig)">Z₂ = jX_L</text>
+  <!-- Terminals a and b -->
+  <circle cx="262" cy="112" r="5" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="2.2"/>
+  <circle cx="262" cy="194" r="5" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="2.2"/>
+  <text x="272" y="116" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--accent-ink)">a</text>
+  <text x="272" y="198" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--accent-ink)">b</text>
+  <line x1="262" y1="122" x2="262" y2="184" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="163" y="216" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">Voc = Vs · Z₂/(Z₁ + Z₂)</text>
+  <!-- Center reduction arrow -->
+  <path d="M294 146 H338" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
+  <polygon points="346,146 336,140.5 336,151.5" fill="var(--accent)"/>
+  <text x="320" y="132" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">reduce</text>
+  <text x="320" y="168" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">Z₁ || Z₂</text>
+  <!-- Right card: AC Thevenin equivalent -->
+  <rect x="354" y="62" width="246" height="166" rx="16" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="1.6"/>
+  <text x="477" y="81" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">AC THÉVENIN EQUIVALENT</text>
+  <!-- Equivalent circuit wires -->
+  <path d="M416 112 V138 M416 168 V194 H568 M416 112 H448 M516 112 H568" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+  <!-- Vth AC source -->
+  <circle cx="416" cy="153" r="15" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="2.2"/>
+  <path d="M409 153 C412 147, 414 147, 416 153 C418 159, 420 159, 423 153" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="396" y="150" text-anchor="end" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">Vth</text>
+  <text x="396" y="164" text-anchor="end" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--accent-ink)">∠θ</text>
+  <!-- Zth impedance block -->
+  <rect x="448" y="99" width="68" height="26" rx="6" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+  <text x="482" y="116" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--accent-ink)">Zth</text>
+  <text x="494" y="156" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">Zth = Rth + jXth</text>
+  <!-- Output terminals a and b -->
+  <circle cx="574" cy="112" r="5" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="2.2"/>
+  <circle cx="574" cy="194" r="5" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="2.2"/>
+  <text x="585" y="116" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--accent-ink)">a</text>
+  <text x="585" y="198" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--accent-ink)">b</text>
+  <text x="477" y="216" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">any load Z_L connects to a, b</text>
+  <text x="320" y="258" text-anchor="middle" font-family="var(--serif)" font-size="18" fill="var(--ink)">Freeze f, then collapse any linear AC network into Vth∠θ and Zth.</text>
+</svg>

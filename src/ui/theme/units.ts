@@ -6,6 +6,7 @@ import { KIRCHHOFF_BOSS_BONUS, KIRCHHOFF_FOOTER } from "../../course/chapters/ki
 import { LINEAR_SYSTEMS_BOSS_BONUS, LINEAR_SYSTEMS_FOOTER } from "../../course/chapters/linear-systems";
 import { RATES_BOSS_BONUS, RATES_FOOTER } from "../../course/chapters/rates";
 import { STORAGE_BOSS_BONUS, STORAGE_FOOTER } from "../../course/chapters/storage";
+import { SUPERPOSITION_BOSS_BONUS, SUPERPOSITION_FOOTER } from "../../course/chapters/superposition";
 
 export type UnitId = "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "I";
 
@@ -30,6 +31,7 @@ const UNITS: Record<string, UnitId> = {
   kirchhoff: "B",
   "linear-systems": "B",
   equivalents: "B",
+  superposition: "B",
   storage: "F",
   ac: "E",
   phasors: "E",
@@ -223,6 +225,33 @@ const PRESENTATION: Record<string, ChapterPresentation> = {
       "exp-and-ln": {
         lead: "Extends the RC exponential curves from:",
         links: [{ to: "/learn/storage/discharge-and-time", label: "discharge and solving for time" }],
+      },
+    },
+  },
+  superposition: {
+    gateSolution: true,
+    bossBonus: SUPERPOSITION_BOSS_BONUS,
+    footer: SUPERPOSITION_FOOTER,
+    badgeTitle: "Linear Splitter",
+    bossNote: "Both supplies split, current summed, and true load power verified. Boss bonus added and Linear Splitter unlocked.",
+    asides: {
+      "linearity-scaling": {
+        lead: "Contrasts Ohm's-law linearity with quadratic resistor heating from:",
+        links: [{ to: "/learn/power/three-forms", label: "P = I²R in a resistor" }],
+      },
+      "superposition-two-sources": {
+        lead: "Solves the same two-battery topology introduced in:",
+        links: [
+          { to: "/learn/kirchhoff/voltage-divider", label: "voltage divider" },
+          { to: "/learn/linear-systems/boss-two-sources", label: "two-source systems" },
+        ],
+      },
+      "source-transformation": {
+        lead: "Uses the Thévenin and Norton equivalence pair from:",
+        links: [
+          { to: "/learn/equivalents/rth-sources-off", label: "sources-off resistance" },
+          { to: "/learn/equivalents/norton-source-transform", label: "Norton twins" },
+        ],
       },
     },
   },

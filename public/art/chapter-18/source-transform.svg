@@ -1,0 +1,54 @@
+<svg role="img" aria-label="Bidirectional source transformation between Thevenin voltage source Vs in series with resistor R and Norton current source Is in parallel with resistor R at terminals a and b" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M160 24 V256 M320 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">18</text>
+  </g>
+  <!-- Left card: Thevenin form (Vs series R) -->
+  <rect x="38" y="64" width="224" height="158" rx="16" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.6"/>
+  <text x="150" y="86" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink)">THÉVENIN (SERIES)</text>
+  <path d="M96 112 V132 M96 168 V196 H230 M96 112 H130 M194 112 H230" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+  <!-- Vs battery -->
+  <g stroke="var(--k-pwr)" fill="none">
+    <line x1="82" y1="132" x2="110" y2="132" stroke-width="2.6"/>
+    <line x1="89" y1="144" x2="103" y2="144" stroke-width="1.8"/>
+    <line x1="82" y1="156" x2="110" y2="156" stroke-width="2.6"/>
+    <line x1="89" y1="168" x2="103" y2="168" stroke-width="1.8"/>
+  </g>
+  <text x="74" y="154" text-anchor="end" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--k-pwr)">Vs</text>
+  <!-- Series R -->
+  <path d="M130 112 h8 l6 -10 12 20 12 -20 12 20 6 -10 h8" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round"/>
+  <text x="162" y="140" text-anchor="middle" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent-ink)">R</text>
+  <!-- Terminals a and b -->
+  <circle cx="236" cy="112" r="5" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="2.2"/>
+  <circle cx="236" cy="196" r="5" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="2.2"/>
+  <text x="249" y="116" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent-ink)">a</text>
+  <text x="249" y="200" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent-ink)">b</text>
+  <!-- Center bidirectional equivalence arrow -->
+  <path d="M278 142 H362 M288 135 L276 142 L288 149 M352 135 L364 142 L352 149" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="320" y="118" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--accent-ink)">Is = Vs / R</text>
+  <text x="320" y="168" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--accent-ink)">Vs = Is · R</text>
+  <text x="320" y="186" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="var(--ink-3)">same R</text>
+  <!-- Right card: Norton form (Is parallel R) -->
+  <rect x="378" y="64" width="224" height="158" rx="16" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="1.6"/>
+  <text x="490" y="86" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">NORTON (PARALLEL)</text>
+  <path d="M434 112 V133 M434 175 V196 H564 M434 112 H564" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+  <!-- Is current source -->
+  <circle cx="434" cy="154" r="21" fill="var(--paper)" stroke="var(--k-sig)" stroke-width="2.2"/>
+  <path d="M434 166 V142 M428 149 L434 140 L440 149" fill="none" stroke="var(--k-sig)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="406" y="158" text-anchor="end" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--k-sig)">Is</text>
+  <!-- Parallel R -->
+  <path d="M500 112 V124 M500 184 V196" fill="none" stroke="var(--ink)" stroke-width="2"/>
+  <path d="M500 124 v6 l10 6 -20 10 20 10 -20 10 10 6 v12" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round"/>
+  <circle cx="500" cy="112" r="4" fill="var(--ink)"/>
+  <text x="518" y="158" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent-ink)">R</text>
+  <!-- Terminals a and b -->
+  <circle cx="570" cy="112" r="5" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="2.2"/>
+  <circle cx="570" cy="196" r="5" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="2.2"/>
+  <text x="583" y="116" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent-ink)">a</text>
+  <text x="583" y="200" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent-ink)">b</text>
+  <text x="320" y="258" text-anchor="middle" font-family="var(--serif)" font-size="18" fill="var(--ink)">Swap series Vs and R for parallel Is = Vs / R with the same R.</text>
+</svg>

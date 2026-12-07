@@ -16,7 +16,7 @@ The repo-root `ROADMAP.md` is a separate running note of the path. For chapter 9
 
 ## How `main` differs from the plan
 
-`CHAPTERS` order on `main`: 1 Math warm-up, 2 Charge voltage Ohm, 3 Power, 4 Series/parallel, 5 Kirchhoff, 6 Linear systems, 7 Thévenin and Norton, 8 Capacitors and the exponential, 9 Sine waves (mounted playable), 10 Phasors (partial), 11 Calculus preview (outline), 15 Flip-flops and state machines (built on branch `antigravity/ch15-flip-flops-fsm`), 16 Rates of change (built on branch `antigravity/ch16-rates`), 17 Accumulation, e and ln (built on branch `antigravity/ch17-accumulation`), then 35 Electric fields, 36 Magnetic fields, 37 Changing fields.
+`CHAPTERS` order on `main`: 1 Math warm-up, 2 Charge voltage Ohm, 3 Power, 4 Series/parallel, 5 Kirchhoff, 6 Linear systems, 7 Thévenin and Norton, 8 Capacitors and the exponential, 9 Sine waves (mounted playable), 10 Phasors (partial), 11 Calculus preview (outline), 15 Flip-flops and state machines (built on branch `antigravity/ch15-flip-flops-fsm`), 16 Rates of change (built on branch `antigravity/ch16-rates`), 17 Accumulation, e and ln (built on branch `antigravity/ch17-accumulation`), 18 Superposition and source transforms (built on branch `antigravity/ch18-superposition`), then 35 Electric fields, 36 Magnetic fields, 37 Changing fields.
 
 Against [ROADMAP.md](ROADMAP.md):
 
@@ -24,7 +24,7 @@ Against [ROADMAP.md](ROADMAP.md):
 - Plan chapter 4 (charge through power) is main chapters 2 and 3.
 - Plan chapter 5 (Kirchhoff plus series/parallel) is main chapters 4 and 5.
 - Plan chapter 6 (dependent sources) is not on `main`. It is open PR #7. Main's chapter 6 is linear systems, which is the math the plan puts inside nodal and mesh analysis (plan chapter 7), not that chapter itself.
-- Plan chapter 8 (superposition and source transformations) is not its own chapter. Source transformation is a lesson in main chapter 7. Superposition is not taught.
+- Plan chapter 8 (superposition and source transformations) is built on branch `antigravity/ch18-superposition` as shown chapter 18 `superposition`, extending the source-transformation overview in main chapter 7 with full linearity/scaling, two-voltage superposition, mixed-source zeroing, source transformations in both directions, and the power non-superposition trap.
 - Plan chapter 9 (Thévenin, Norton, maximum power) is main chapter 7, without a maximum-power lesson.
 - Plan chapter 18 (capacitors and inductors) and the first-order half of plan chapter 22 are one chapter on `main`: chapter 8. Second-order RLC is not started.
 - Plan chapters 35–37 use the same numbers on `main`.
@@ -41,7 +41,7 @@ Against [ROADMAP.md](ROADMAP.md):
 | 5 | Kirchhoff's Laws: Series & Parallel | Live, split: main chapter 4 `networks` and chapter 5 `kirchhoff` (merged PR #4). Both playable. |
 | 6 | Active & Passive Elements, Dependent Sources | Open PR #7, branch `cursor/chapter-6-dependent-sources-9231`. Not on main. Collides with main chapter 6. |
 | 7 | Nodal & Mesh Analysis | Not started under this title. Related: main chapter 6 `linear-systems` is playable (merged PR #9, branch `antigravity/ch06-linear-systems`) and covers two-node KCL, two-loop KVL, substitution, elimination, and a first matrix. |
-| 8 | Superposition & Source Transformations | Not started as its own chapter. Source transformation is a lesson in main chapter 7. Superposition is absent. |
+| 8 | Superposition & Source Transformations | Built on branch `antigravity/ch18-superposition` as chapter 18 `superposition` (Unit B, 5 playable lessons + `SuperpositionMixSchematic` + boss). |
 | 9 | Thevenin, Norton & Maximum Power Transfer | Live on main as chapter 7 `equivalents` (merged PR #10, branch `antigravity/ch07-thevenin-norton`). No maximum-power lesson. |
 | 10 | Operational Amplifiers | Not started. Main chapter 11 outline mentions op-amps. Open PR #14 builds that preview, including an op-amp lesson. |
 | 11 | Bits & Number Systems | Not started. |
@@ -90,6 +90,7 @@ Against [ROADMAP.md](ROADMAP.md):
 | 15 | `flip-flops-fsm` | Flip-flops and state machines | Built on `antigravity/ch15-flip-flops-fsm`. Playable (5 lessons + `FsmLab` + boss). |
 | 16 | `rates` | Rates of change | Built on `antigravity/ch16-rates`. Playable (5 lessons + `SlopeWaveSchematic` + boss). |
 | 17 | `accumulation` | Accumulation, e and ln | Built on `antigravity/ch17-accumulation`. Playable (5 lessons + `AreaCurveSchematic` + boss). |
+| 18 | `superposition` | Superposition and source transforms | Built on `antigravity/ch18-superposition`. Playable (5 lessons + `SuperpositionMixSchematic` + boss). |
 | 35 | `efields` | Electric fields and potential | Live on main. Merged PR #3. Playable. |
 | 36 | `bfields` | Magnetic fields | Live on main. Merged PR #3. Playable. |
 | 37 | `faraday` | Changing fields | Live on main. Merged PR #3. Playable. |

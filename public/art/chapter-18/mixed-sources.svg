@@ -1,0 +1,86 @@
+<svg role="img" aria-label="Mixed circuit with voltage source Vs and current source Is showing that turning off a voltage source replaces it with a short wire and turning off a current source leaves an open gap" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M160 24 V256 M320 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">18</text>
+  </g>
+  <!-- Left card: Mixed source circuit -->
+  <rect x="32" y="70" width="216" height="154" rx="16" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="140" y="89" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink-3)">BOTH SOURCES ON</text>
+  <path d="M74 112 V130 M74 162 V194 H204 V166 M204 134 V112 H128 M74 112 H94" fill="none" stroke="var(--ink)" stroke-width="1.9" stroke-linecap="round"/>
+  <!-- Vs battery -->
+  <g stroke="var(--k-pwr)" fill="none">
+    <line x1="64" y1="130" x2="84" y2="130" stroke-width="2.4"/>
+    <line x1="69" y1="140" x2="79" y2="140" stroke-width="1.6"/>
+    <line x1="64" y1="150" x2="84" y2="150" stroke-width="2.4"/>
+    <line x1="69" y1="160" x2="79" y2="160" stroke-width="1.6"/>
+  </g>
+  <text x="58" y="149" text-anchor="end" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--k-pwr)">Vs</text>
+  <!-- R1 and Rm -->
+  <path d="M94 112 h4 l3.5 -6 7 12 7 -12 7 12 3.5 -6 h4" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="112" y="132" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">R1</text>
+  <path d="M148 112 V134 M148 166 V194" fill="none" stroke="var(--ink)" stroke-width="1.9"/>
+  <path d="M148 134 v4 l6 3 -12 6 12 6 -12 6 6 3 v4" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="148" cy="112" r="4.2" fill="var(--accent)"/>
+  <text x="158" y="154" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">Rm</text>
+  <!-- Current source Is -->
+  <circle cx="204" cy="150" r="16" fill="var(--paper)" stroke="var(--k-sig)" stroke-width="2"/>
+  <path d="M204 160 V140 M199 146 L204 139 L209 146" fill="none" stroke="var(--k-sig)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="225" y="154" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--k-sig)">Is</text>
+  <!-- Ground -->
+  <g stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round">
+    <line x1="148" y1="194" x2="148" y2="203"/>
+    <line x1="140" y1="203" x2="156" y2="203"/>
+    <line x1="143" y1="207" x2="153" y2="207"/>
+  </g>
+  <!-- Split arrows -->
+  <path d="M254 136 C272 136 274 86 292 86" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M284 81 L294 86 L284 91" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M254 156 C272 156 274 196 292 196" fill="none" stroke="var(--k-ctl)" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M284 191 L294 196 L284 201" fill="none" stroke="var(--k-ctl)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Top right card: Turn off V = short -->
+  <rect x="298" y="42" width="306" height="86" rx="14" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="1.6"/>
+  <text x="312" y="59" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">TURN OFF V → SHORT (0 V)</text>
+  <text x="590" y="59" text-anchor="end" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-sig)">Is stays on</text>
+  <path d="M352 78 H378 M414 78 H544 V84 M544 112 V118 H352" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Shorted V wire -->
+  <line x1="352" y1="78" x2="352" y2="118" stroke="var(--accent)" stroke-width="2.8" stroke-linecap="round"/>
+  <text x="342" y="102" text-anchor="end" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--accent-ink)">short</text>
+  <path d="M378 78 h4 l3.5 -6 7 12 7 -12 7 12 3.5 -6 h4" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linejoin="round"/>
+  <text x="396" y="101" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">R1</text>
+  <path d="M452 78 V84 M452 110 V118" fill="none" stroke="var(--ink)" stroke-width="1.8"/>
+  <path d="M452 84 v3 l5 2.5 -10 5 10 5 -10 5 5 2.5 v3" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="452" cy="78" r="3.8" fill="var(--accent)"/>
+  <text x="462" y="101" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">Rm</text>
+  <!-- Active Is -->
+  <circle cx="544" cy="98" r="14" fill="var(--paper)" stroke="var(--k-sig)" stroke-width="1.9"/>
+  <path d="M544 106 V90 M540 95 L544 89 L548 95" fill="none" stroke="var(--k-sig)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="564" y="102" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-sig)">Is</text>
+  <!-- Bottom right card: Turn off I = open -->
+  <rect x="298" y="148" width="306" height="86" rx="14" fill="var(--paper-hi)" stroke="var(--k-ctl)" stroke-width="1.6"/>
+  <text x="312" y="165" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink)">TURN OFF I → OPEN (0 A)</text>
+  <text x="590" y="165" text-anchor="end" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-pwr)">Vs stays on</text>
+  <path d="M352 184 V194 M352 214 V224 H544 V213 M352 184 H378 M414 184 H544 V193" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Active Vs -->
+  <g stroke="var(--k-pwr)" fill="none">
+    <line x1="343" y1="194" x2="361" y2="194" stroke-width="2.2"/>
+    <line x1="347" y1="200.5" x2="357" y2="200.5" stroke-width="1.5"/>
+    <line x1="343" y1="207" x2="361" y2="207" stroke-width="2.2"/>
+    <line x1="347" y1="213.5" x2="357" y2="213.5" stroke-width="1.5"/>
+  </g>
+  <text x="335" y="207" text-anchor="end" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-pwr)">Vs</text>
+  <path d="M378 184 h4 l3.5 -6 7 12 7 -12 7 12 3.5 -6 h4" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linejoin="round"/>
+  <text x="396" y="207" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">R1</text>
+  <path d="M452 184 V190 M452 216 V224" fill="none" stroke="var(--ink)" stroke-width="1.8"/>
+  <path d="M452 190 v3 l5 2.5 -10 5 10 5 -10 5 5 2.5 v3" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="452" cy="184" r="3.8" fill="var(--ink)"/>
+  <text x="462" y="207" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">Rm</text>
+  <!-- Open gap for turned-off current source -->
+  <circle cx="544" cy="193" r="3.4" fill="var(--paper-hi)" stroke="var(--k-ctl)" stroke-width="2"/>
+  <circle cx="544" cy="213" r="3.4" fill="var(--paper-hi)" stroke="var(--k-ctl)" stroke-width="2"/>
+  <text x="556" y="207" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--ink-3)">open</text>
+  <text x="320" y="260" text-anchor="middle" font-family="var(--serif)" font-size="18" fill="var(--ink)">Zero a voltage source with a wire; zero a current source with a gap.</text>
+</svg>

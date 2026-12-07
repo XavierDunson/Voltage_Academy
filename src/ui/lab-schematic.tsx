@@ -3,6 +3,7 @@ import type { SchematicSpec, ScopeSpec } from "../course/types";
 import { formatNum, formatQty } from "../lib/format";
 import { AreaCurveSchematic } from "./schematics/accumulation-schematic";
 import { SlopeWaveSchematic } from "./schematics/rates-schematic";
+import { SuperpositionMixSchematic } from "./schematics/superposition-schematic";
 
 const INK = "var(--ink)";
 const ACCENT = "var(--accent)";
@@ -32,7 +33,8 @@ export function isLabSchematic(kind: SchematicSpec["kind"]): boolean {
     kind === "rl-loop" ||
     kind === "scope" ||
     kind === "slope-wave" ||
-    kind === "area-curve"
+    kind === "area-curve" ||
+    kind === "superposition-mix"
   );
 }
 
@@ -69,6 +71,9 @@ export function LabSchematic({ spec }: { spec: SchematicSpec }) {
         {spec.kind === "scope" && spec.scope ? <Scope scope={spec.scope} clipId={clipId} /> : null}
         {spec.kind === "slope-wave" && spec.slopeWave ? <SlopeWaveSchematic spec={spec.slopeWave} /> : null}
         {spec.kind === "area-curve" && spec.areaCurve ? <AreaCurveSchematic spec={spec.areaCurve} /> : null}
+        {spec.kind === "superposition-mix" && spec.superpositionMix ? (
+          <SuperpositionMixSchematic spec={spec.superpositionMix} />
+        ) : null}
       </svg>
     </figure>
   );

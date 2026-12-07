@@ -1,11 +1,12 @@
 import { CHAPTERS } from "../course/catalog";
 import type { ArtName } from "../course/types";
+import { AcArt, AcBadge, isAcArt, type AcArtName } from "./ac-art";
 import { EmBadge, emLabel, emScene, isEmArt, type EmArtName } from "./em-art";
 import { EquivalentsArt, EquivalentsBadge, isEquivalentsArt, type EquivalentsArtName } from "./equivalents-art";
 import { isKirchhoffArt, KirchhoffArt, KirchhoffBadge, type KirchhoffArtName } from "./kirchhoff-art";
 import { isLinearSystemsArt, LinearSystemsArt, LinearSystemsBadge, type LinearSystemsArtName } from "./linear-systems-art";
 
-type ClassicArt = Exclude<ArtName, KirchhoffArtName | EmArtName | LinearSystemsArtName | EquivalentsArtName>;
+type ClassicArt = Exclude<ArtName, KirchhoffArtName | EmArtName | LinearSystemsArtName | EquivalentsArtName | AcArtName>;
 
 export function Logo({ size = 28 }: { size?: number }) {
   return (
@@ -55,6 +56,7 @@ export function Art({ name }: { name: ArtName }) {
   if (isKirchhoffArt(name)) return <KirchhoffArt name={name} />;
   if (isLinearSystemsArt(name)) return <LinearSystemsArt name={name} />;
   if (isEquivalentsArt(name)) return <EquivalentsArt name={name} />;
+  if (isAcArt(name)) return <AcArt name={name} />;
   if (isEmArt(name)) {
     return (
       <div className="art-frame" data-unit="I" data-art={name}>
@@ -100,8 +102,6 @@ function label(name: ClassicArt): string {
       return "A loop with arrows for voltage drops";
     case "rc":
       return "A charging curve beside a series RC loop";
-    case "sine":
-      return "A unit-circle point drawing a sine wave";
     case "phasor":
       return "A phasor arrow and its rectangular components";
     case "devices":
@@ -271,17 +271,6 @@ function scene(name: ClassicArt) {
           <path d="M500 170 v-30 M480 150 h40" className="trace" />
         </g>
       );
-    case "sine":
-      return (
-        <g>
-          <circle cx="150" cy="150" r="80" className="trace" fill="none" />
-          <line x1="70" y1="150" x2="230" y2="150" className="trace-dim" />
-          <line x1="150" y1="70" x2="150" y2="230" className="trace-dim" />
-          <line x1="150" y1="150" x2="206" y2="94" className="trace-hot" />
-          <circle cx="206" cy="94" r="5" className="node-hot" />
-          <path d="M260 150 C 300 150 300 70 340 70 C 380 70 380 230 420 230 C 460 230 460 150 520 150" className="trace" fill="none" />
-        </g>
-      );
     case "phasor":
       return (
         <g>
@@ -365,6 +354,7 @@ export function Badge({ id, earned = true }: { id: string; earned?: boolean }) {
   if (id === "kirchhoff") return <KirchhoffBadge />;
   if (id === "linear-systems") return <LinearSystemsBadge earned={earned} />;
   if (id === "equivalents") return <EquivalentsBadge earned={earned} />;
+  if (id === "ac") return <AcBadge earned={earned} />;
   if (id === "efields" || id === "bfields" || id === "faraday") return <EmBadge id={id} />;
   const chapter = CHAPTERS.find((item) => item.id === id);
   const numeral = String(chapter?.number ?? "").padStart(2, "0");

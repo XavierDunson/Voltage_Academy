@@ -41,13 +41,35 @@ export type ArtName =
   | "eq-original"
   | "eq-voc"
   | "eq-rth"
-  | "eq-blackbox";
+  | "eq-blackbox"
+  | "ac-phase"
+  | "ac-peak"
+  | "ac-scope";
 
 export type EmViz = "charges" | "potential" | "wire" | "generator";
 
 export interface SchematicBranch {
   label: string;
   into: boolean;
+}
+
+export interface ScopeSpec {
+  /** Primary wave peak amplitude in volts. */
+  amp: number;
+  /** Vertical scale in volts per division (3 divisions above and below center). */
+  vPerDiv: number;
+  /** Period of one full cycle in milliseconds. */
+  periodMs: number;
+  /** Horizontal timebase in milliseconds per division (8 divisions across, t = 0 at column 2). */
+  msPerDiv: number;
+  /** Signed phase angle φ in degrees for v(t) = A sin(2π t / T + φ). */
+  phaseDeg: number;
+  /** Optional reference 0° sine wave amplitude in volts (drawn dashed when present). */
+  refAmp?: number;
+  /** Optional short label for the primary trace. */
+  waveLabel?: string;
+  /** Optional short label for the reference trace. */
+  refLabel?: string;
 }
 
 export interface SchematicSpec {
@@ -64,12 +86,14 @@ export interface SchematicSpec {
     | "two-loops"
     | "two-sources"
     | "thevenin-div"
-    | "current-src";
+    | "current-src"
+    | "scope";
   volts: number;
   volts2?: number;
   amps?: number;
   resistors: { label: string; ohms: number }[];
   branches?: SchematicBranch[];
+  scope?: ScopeSpec;
   note?: string;
 }
 

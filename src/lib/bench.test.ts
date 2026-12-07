@@ -105,4 +105,57 @@ describe("workbench circuits", () => {
     if (!closed.ok) return;
     expect(closed.parts.find((p) => p.id === "r")!.current).toBeCloseTo(0.09, 3);
   });
+
+  it("keeps a plain loop unchanged when dependent sources exist in the solver", () => {
+    const solved = buildAndSolve(
+      [part({ id: "b", kind: "battery", value: 9 }), part({ id: "r", kind: "resistor", value: 1500 })],
+      [
+        { id: "1", a: "b:a", b: "r:a" },
+        { id: "2", a: "r:b", b: "b:b" },
+      ],
+    );
+    expect(solved.ok).toBe(true);
+    if (!solved.ok) return;
+    expect(solved.parts.find((row) => row.id === "r")!.current).toBeCloseTo(9 / 1500, 5);
+  });
+
+  it("models a VCVS and a CCCS with the same numbers as the hand solution", () => {
+    const vcvs = buildAndSolve(
+      [
+        part({ id: "bat", kind: "battery", value: 12 }),
+        part({ id: "r", kind: "resistor", value: 100 }),
+        part({ id: "d", kind: "vcvs", value: 0, gain: 2, control: "r" }),
+      ],
+      [
+        { id: "1", a: "bat:a", b: "r:a" },
+        { id: "2", a: "r:b", b: "d:a" },
+        { id: "3", a: "d:b", b: "bat:b" },
+      ],
+    );
+    expect(vcvs.ok).toBe(true);
+    if (!vcvs.ok) return;
+    expect(vcvs.parts.find((row) => row.id === "r")!.voltage).toBeCloseTo(4, 4);
+    expect(vcvs.parts.find((row) => row.id === "d")!.voltage).toBeCloseTo(8, 4);
+    expect(vcvs.parts.find((row) => row.id === "d")!.power).toBeCloseTo(0.32, 4);
+
+    const cccs = buildAndSolve(
+      [
+        part({ id: "bat", kind: "battery", value: 12 }),
+        part({ id: "rs", kind: "resistor", value: 1000 }),
+        part({ id: "d", kind: "cccs", value: 0, gain: 5, control: "rs" }),
+        part({ id: "rl", kind: "resistor", value: 200 }),
+      ],
+      [
+        { id: "1", a: "bat:a", b: "rs:a" },
+        { id: "2", a: "rs:b", b: "bat:b" },
+        { id: "3", a: "d:b", b: "rl:a" },
+        { id: "4", a: "rl:b", b: "d:a" },
+        { id: "5", a: "d:a", b: "bat:b" },
+      ],
+    );
+    expect(cccs.ok).toBe(true);
+    if (!cccs.ok) return;
+    expect(cccs.parts.find((row) => row.id === "d")!.current).toBeCloseTo(0.06, 4);
+    expect(cccs.parts.find((row) => row.id === "rl")!.voltage).toBeCloseTo(12, 3);
+  });
 });

@@ -119,6 +119,77 @@ describe("solveDC", () => {
     expect(cl.currents.r).toBeCloseTo(0.09, 3);
   });
 
+  it("solves the four dependent sources against a hand solution", () => {
+    const vcvs = solveDC({
+      ground: "0",
+      elements: [
+        { id: "vs", kind: "V", plus: "top", minus: "0", volts: 12 },
+        { id: "r", kind: "R", a: "top", b: "mid", ohms: 100 },
+        { id: "d", kind: "VCVS", plus: "mid", minus: "0", cp: "top", cm: "mid", gain: 2 },
+      ],
+    });
+    expect(vcvs.ok).toBe(true);
+    if (!vcvs.ok) return;
+    expectNear(vcvs.nodes.mid, 8);
+    expectNear(vcvs.currents.r, 0.04);
+    expectNear(vcvs.currents.d, -0.04);
+    const absorbed = -12 * 0.04 + 0.04 * 4 + 8 * 0.04;
+    expectNear(absorbed, 0);
+
+    const vccs = solveDC({
+      ground: "0",
+      elements: [
+        { id: "vs", kind: "V", plus: "c", minus: "0", volts: 2 },
+        { id: "d", kind: "VCCS", from: "0", to: "o", cp: "c", cm: "0", gain: 0.02 },
+        { id: "rl", kind: "R", a: "o", b: "0", ohms: 500 },
+      ],
+    });
+    expect(vccs.ok).toBe(true);
+    if (!vccs.ok) return;
+    expectNear(vccs.nodes.o, 20);
+    expectNear(vccs.currents.d, 0.04);
+    expectNear(vccs.currents.rl, 0.04);
+
+    const ccvs = solveDC({
+      ground: "0",
+      elements: [
+        { id: "vs", kind: "V", plus: "top", minus: "0", volts: 12 },
+        { id: "r", kind: "R", a: "top", b: "mid", ohms: 100 },
+        { id: "d", kind: "CCVS", plus: "mid", minus: "0", sense: "r", gain: 50 },
+      ],
+    });
+    expect(ccvs.ok).toBe(true);
+    if (!ccvs.ok) return;
+    expectNear(ccvs.currents.r, 0.08);
+    expectNear(ccvs.nodes.mid, 4);
+
+    const cccs = solveDC({
+      ground: "0",
+      elements: [
+        { id: "vs", kind: "V", plus: "top", minus: "0", volts: 12 },
+        { id: "rs", kind: "R", a: "top", b: "0", ohms: 1000 },
+        { id: "d", kind: "CCCS", from: "0", to: "load", sense: "rs", gain: 5 },
+        { id: "rl", kind: "R", a: "load", b: "0", ohms: 200 },
+      ],
+    });
+    expect(cccs.ok).toBe(true);
+    if (!cccs.ok) return;
+    expectNear(cccs.currents.rs, 0.012);
+    expectNear(cccs.currents.d, 0.06);
+    expectNear(cccs.nodes.load, 12);
+  });
+
+  it("rejects a current-controlled source with nothing to listen to", () => {
+    const missing = solveDC({
+      ground: "0",
+      elements: [
+        { id: "vs", kind: "V", plus: "top", minus: "0", volts: 5 },
+        { id: "d", kind: "CCCS", from: "top", to: "0", sense: "nope", gain: 2 },
+      ],
+    });
+    expect(missing.ok).toBe(false);
+  });
+
   it("reports a floating network instead of inventing voltages", () => {
     const floating = solveDC({
       ground: "0",

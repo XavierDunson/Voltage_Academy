@@ -1,8 +1,9 @@
 import type { ArtName } from "../course/types";
 import { EmBadge, emLabel, emScene, isEmArt, type EmArtName } from "./em-art";
 import { isKirchhoffArt, KirchhoffArt, KirchhoffBadge, type KirchhoffArtName } from "./kirchhoff-art";
+import { isSourceArt, SourceArt, SourceBadge, type SourceArtName } from "./source-art";
 
-type ClassicArt = Exclude<ArtName, KirchhoffArtName | EmArtName>;
+type ClassicArt = Exclude<ArtName, KirchhoffArtName | EmArtName | SourceArtName>;
 
 export function Logo({ size = 28 }: { size?: number }) {
   return (
@@ -19,6 +20,7 @@ export function Logo({ size = 28 }: { size?: number }) {
 
 export function Art({ name }: { name: ArtName }) {
   if (isKirchhoffArt(name)) return <KirchhoffArt name={name} />;
+  if (isSourceArt(name)) return <SourceArt name={name} />;
   if (isEmArt(name)) {
     return (
       <div className="art-frame" data-unit="I" data-art={name}>
@@ -343,6 +345,7 @@ export function Resistor({ x, y, label }: { x: number; y: number; label?: string
 
 export function Badge({ id }: { id: string }) {
   if (id === "kirchhoff") return <KirchhoffBadge />;
+  if (id === "sources") return <SourceBadge />;
   if (id === "efields" || id === "bfields" || id === "faraday") return <EmBadge id={id} />;
   const glyph = id.includes("units") ? "k" : id.includes("ohm") ? "Ω" : id.includes("power") ? "W" : id.includes("networks") ? "∥" : "τ";
   return (

@@ -3,6 +3,7 @@ import { electricChapter } from "./chapters/em-fields";
 import { faradayChapter } from "./chapters/em-faraday";
 import { magneticChapter } from "./chapters/em-magnetic";
 import { kirchhoffChapter } from "./chapters/kirchhoff";
+import { sourcesChapter } from "./chapters/sources";
 import { emPreviewUnlocks } from "./preview";
 import type { Chapter, Lesson } from "./types";
 
@@ -1352,14 +1353,15 @@ export const CHAPTERS: Chapter[] = [
     ],
   },
   kirchhoffChapter,
-  outlineChapter(6, "linear-systems", "Linear systems", "kvl", "DC circuits, after one-unknown junctions and loops. Algebra of two equations at a time.", ["Substitution", "Elimination", "A first matrix"], "Two or three unknowns, written as a system, solved without guessing.", [
+  sourcesChapter,
+  outlineChapter(7, "linear-systems", "Linear systems", "kvl", "DC circuits, after one-unknown junctions and loops. Algebra of two equations at a time.", ["Substitution", "Elimination", "A first matrix"], "Two or three unknowns, written as a system, solved without guessing.", [
     ["KCL with more than one unknown", "One node and one unknown is already done. Here two node voltages show up together.", "Each branch current is a voltage difference over a resistance."],
     ["Two loops that share a resistor", "KVL on each loop. The shared resistor sees both loop currents.", "Keep the signs from the loop-walking chapter."],
     ["Substitution, then elimination", "Solve one equation for a letter and put it into the other.", "Check by putting the pair back into both equations."],
     ["The same work, written as rows", "What a matrix is doing, without turning this into a linear-algebra course.", "Why a later pass writes the pattern instead of the letters."],
     ["Boss: two sources", "A circuit with two batteries, which one loop can't swallow.", "Report both currents and one node voltage."],
   ]),
-  outlineChapter(7, "equivalents", "Thévenin and Norton", "thevenin", "Intro DC circuits, equivalent circuits", ["Thévenin voltage", "Thévenin resistance", "Norton current", "Source transformation"], "Replace everything the load sees with one source and one resistor.", [
+  outlineChapter(8, "equivalents", "Thévenin and Norton", "thevenin", "Intro DC circuits, equivalent circuits", ["Thévenin voltage", "Thévenin resistance", "Norton current", "Source transformation"], "Replace everything the load sees with one source and one resistor.", [
     ["Voltage with the load removed", "Voc is the Thévenin voltage.", "Find it with the divider and KVL tools you already have."],
     ["Resistance with sources off", "Voltage sources become shorts, current sources become opens.", "Rth from the load's point of view."],
     ["Norton, the current twin", "IN = Vth/Rth, same R.", "When a current-source picture is the easier one."],
@@ -1367,7 +1369,7 @@ export const CHAPTERS: Chapter[] = [
   ]),
   {
     id: "storage",
-    number: 8,
+    number: 9,
     title: "Capacitors and the exponential",
     blurb: "A capacitor remembers voltage. The curve that gets it there is an exponential, and you already own that function from precalc.",
     college: "DC transients. Precalculus: exponential functions and logarithms.",
@@ -1446,7 +1448,7 @@ export const CHAPTERS: Chapter[] = [
   },
   {
     id: "ac",
-    number: 9,
+    number: 10,
     title: "Sine waves and the unit circle",
     blurb: "AC is a point going around a circle, read off as a height. Frequency, amplitude, phase, and RMS.",
     college: "Precalculus trigonometry, then the first week of AC circuits.",
@@ -1568,7 +1570,7 @@ export const CHAPTERS: Chapter[] = [
   },
   {
     id: "phasors",
-    number: 10,
+    number: 11,
     title: "Phasors and impedance",
     blurb: "Complex numbers, used as arrows. Rectangular, polar, De Moivre, then what a capacitor does to a sine.",
     college: "Precalculus or college algebra: complex numbers. AC circuits: impedance.",
@@ -1722,7 +1724,7 @@ export const CHAPTERS: Chapter[] = [
     ],
   },
   outlineChapter(
-    11,
+    12,
     "preview",
     "Calculus preview and devices",
     "devices",

@@ -1,4 +1,5 @@
 import { KIRCHHOFF_MISSIONS } from "./chapters/kirchhoff-missions";
+import { SOURCE_MISSIONS } from "./chapters/sources-missions";
 import { buildAndSolve, part, type BenchResult, type Part, type Wire } from "../lib/bench";
 
 export interface Mission {
@@ -147,6 +148,7 @@ export const MISSIONS: Record<string, Mission> = {
     },
   },
   ...KIRCHHOFF_MISSIONS,
+  ...SOURCE_MISSIONS,
 };
 
 export function presetResult(mission: Mission): BenchResult | { ok: false; error: string } {

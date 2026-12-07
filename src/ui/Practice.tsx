@@ -54,6 +54,7 @@ export function Practice({
   }
 
   function finishStep(countThis: boolean, voidedNow: boolean) {
+    if (countThis && !voidedNow) progressStore.noteClean(`${lessonKey}:${problem.id}:${step.id}`);
     const gained = !voidedNow && countThis ? xpForHints(hints, false) : 0;
     const total = voidedNow ? 0 : bank + gained;
     const lastStep = stepIndex + 1 >= problem.steps.length;

@@ -426,6 +426,14 @@ function Glyph({ part: item, cx, cy }: { part: Part; cx: number; cy: number }) {
           </text>
         </g>
       ) : null}
+      {item.kind === "vcvs" || item.kind === "vccs" || item.kind === "ccvs" || item.kind === "cccs" ? (
+        <g className="trace">
+          <polygon points="0,-16 22,0 0,16 -22,0" fill="none" />
+          <text y="4" textAnchor="middle" className="art-label">
+            {item.kind === "vcvs" ? "μ" : item.kind === "vccs" ? "g" : item.kind === "ccvs" ? "r" : "β"}
+          </text>
+        </g>
+      ) : null}
       {item.kind === "ground" ? (
         <g className="trace">
           <line x1="0" y1="-10" x2="0" y2="0" />

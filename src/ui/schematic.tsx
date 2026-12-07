@@ -2,8 +2,10 @@ import type { SchematicSpec } from "../course/types";
 import { formatQty } from "../lib/format";
 import { Battery, Resistor } from "./art";
 import { isLabSchematic, LabSchematic } from "./lab-schematic";
+import { SourceSchematic } from "./source-schematic";
 
 export function Schematic({ spec }: { spec: SchematicSpec }) {
+  if (spec.kind === "dependent") return <SourceSchematic spec={spec} />;
   if (isLabSchematic(spec.kind)) return <LabSchematic spec={spec} />;
   return (
     <figure className="schematic">

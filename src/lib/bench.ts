@@ -5,7 +5,19 @@
  */
 import { simulateTransient, solveDC, type Circuit, type Element, type TransientSample } from "./solver";
 
-export type PartKind = "battery" | "resistor" | "led" | "switch" | "capacitor" | "ammeter" | "voltmeter" | "ground";
+export type PartKind =
+  | "battery"
+  | "resistor"
+  | "led"
+  | "switch"
+  | "capacitor"
+  | "ammeter"
+  | "voltmeter"
+  | "ground"
+  | "vcvs"
+  | "vccs"
+  | "ccvs"
+  | "cccs";
 
 export interface Part {
   id: string;
@@ -20,6 +32,13 @@ export interface Part {
   vf: number;
   /** Short name drawn on the bench, such as "lamp" or "probe". */
   label?: string;
+  /**
+   * Dependent-source gain. VCVS: volts per volt. VCCS: siemens.
+   * CCVS: ohms. CCCS: amps per amp.
+   */
+  gain?: number;
+  /** Id of the part a dependent source listens to. Voltage is pin a minus pin b. Current is a → b. */
+  control?: string;
 }
 
 export interface Wire {
@@ -54,6 +73,32 @@ const LED_SERIES = 15;
 
 export function pinIds(part: Part): string[] {
   return part.kind === "ground" ? [`${part.id}:a`] : [`${part.id}:a`, `${part.id}:b`];
+}
+
+function dependentElement(item: Part, parts: Part[], nodeOf: (pin: string) => string): Element | { error: string } {
+  const gain = item.gain ?? 0;
+  if (!Number.isFinite(gain)) return { error: `${item.id} needs a finite gain.` };
+  const control = parts.find((other) => other.id === item.control);
+  if (!control) return { error: `${item.label ?? item.id} needs a part to listen to.` };
+  const a = nodeOf(`${item.id}:a`);
+  const b = nodeOf(`${item.id}:b`);
+  if (item.kind === "vcvs" || item.kind === "vccs") {
+    const cp = nodeOf(`${control.id}:a`);
+    const cm = control.kind === "ground" ? "0" : nodeOf(`${control.id}:b`);
+    if (item.kind === "vcvs") return { id: item.id, kind: "VCVS", plus: a, minus: b, cp, cm, gain };
+    return { id: item.id, kind: "VCCS", from: a, to: b, cp, cm, gain };
+  }
+  if (
+    control.kind !== "resistor" &&
+    control.kind !== "battery" &&
+    control.kind !== "ammeter" &&
+    control.kind !== "vcvs" &&
+    control.kind !== "ccvs"
+  ) {
+    return { error: `${item.label ?? item.id} has to listen to a resistor or a voltage source.` };
+  }
+  if (item.kind === "ccvs") return { id: item.id, kind: "CCVS", plus: a, minus: b, sense: control.id, gain };
+  return { id: item.id, kind: "CCCS", from: a, to: b, sense: control.id, gain };
 }
 
 export function buildAndSolve(parts: Part[], wires: Wire[], transient?: { dt: number; steps: number }): BenchResult | BenchFailure {
@@ -161,6 +206,10 @@ function solvePrepared(
       const mid = `${part.id}:mid`;
       elements.push({ id: `${part.id}:r`, kind: "R", a, b: mid, ohms: LED_SERIES });
       elements.push({ id: `${part.id}:vf`, kind: "V", plus: mid, minus: b, volts: part.vf });
+    } else if (part.kind === "vcvs" || part.kind === "vccs" || part.kind === "ccvs" || part.kind === "cccs") {
+      const built = dependentElement(part, parts, nodeOf);
+      if ("error" in built) return { ok: false, error: built.error };
+      elements.push(built);
     }
   }
   const circuit: Circuit = { ground: "0", elements };
@@ -191,7 +240,9 @@ function solvePrepared(
       part.kind === "resistor" || part.kind === "led"
         ? Math.abs(current) * Math.abs(current) * (part.kind === "led" ? LED_SERIES : part.value) +
           (part.kind === "led" ? Math.abs(current) * part.vf : 0)
-        : voltage * current;
+        : part.kind === "vcvs" || part.kind === "ccvs"
+          ? -voltage * current
+          : voltage * current;
     return { id: part.id, kind: part.kind, voltage, current, power };
   });
   return { ok: true, nodes: dc.nodes, parts: readings, pinVolts, samples };

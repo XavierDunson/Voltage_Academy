@@ -2,6 +2,11 @@
  * Modified nodal analysis for DC circuits, plus a backward-Euler companion
  * model for capacitors. Voltage-source current is the current supplied by the
  * source, out of the positive terminal and into the circuit.
+ *
+ * Dependent sources use the same current direction. A VCVS or CCVS current is
+ * out of `plus`. A VCCS or CCCS current flows from `from` to `to`.
+ * Current-controlled sources listen to a resistor (current a → b) or to a
+ * voltage source's branch current.
  */
 
 export type Element =
@@ -9,7 +14,11 @@ export type Element =
   | { id: string; kind: "V"; plus: string; minus: string; volts: number }
   | { id: string; kind: "I"; from: string; to: string; amps: number }
   | { id: string; kind: "S"; a: string; b: string; closed: boolean }
-  | { id: string; kind: "C"; a: string; b: string; farads: number; volts0?: number };
+  | { id: string; kind: "C"; a: string; b: string; farads: number; volts0?: number }
+  | { id: string; kind: "VCVS"; plus: string; minus: string; cp: string; cm: string; gain: number }
+  | { id: string; kind: "VCCS"; from: string; to: string; cp: string; cm: string; gain: number }
+  | { id: string; kind: "CCVS"; plus: string; minus: string; sense: string; gain: number }
+  | { id: string; kind: "CCCS"; from: string; to: string; sense: string; gain: number };
 
 export interface Circuit {
   ground: string;
@@ -91,6 +100,55 @@ export function rcDischargeVoltage(v0: number, r: number, c: number, t: number):
   return v0 * Math.exp(-t / (r * c));
 }
 
+type VoltageBranch = Extract<Element, { kind: "V" | "VCVS" | "CCVS" }>;
+
+function isVoltageBranch(e: Element): e is VoltageBranch {
+  return e.kind === "V" || e.kind === "VCVS" || e.kind === "CCVS";
+}
+
+function elementNodes(e: Element): string[] {
+  switch (e.kind) {
+    case "R":
+    case "S":
+    case "C":
+      return [e.a, e.b];
+    case "V":
+    case "CCVS":
+      return [e.plus, e.minus];
+    case "VCVS":
+      return [e.plus, e.minus, e.cp, e.cm];
+    case "I":
+    case "CCCS":
+      return [e.from, e.to];
+    case "VCCS":
+      return [e.from, e.to, e.cp, e.cm];
+  }
+}
+
+/** Current scale*(v_cp − v_cm) leaves `from` and enters `to`. Moved onto the left-hand side. */
+function stampControlledCurrent(
+  A: number[][],
+  index: Map<string, number>,
+  from: string,
+  to: string,
+  cp: string,
+  cm: string,
+  scale: number,
+) {
+  const iFrom = index.get(from);
+  const iTo = index.get(to);
+  const icp = index.get(cp);
+  const icm = index.get(cm);
+  if (iFrom !== undefined) {
+    if (icp !== undefined) A[iFrom]![icp]! += scale;
+    if (icm !== undefined) A[iFrom]![icm]! -= scale;
+  }
+  if (iTo !== undefined) {
+    if (icp !== undefined) A[iTo]![icp]! -= scale;
+    if (icm !== undefined) A[iTo]![icm]! += scale;
+  }
+}
+
 function solveSystem(
   circuit: Circuit,
   companions: Map<string, { g: number; iFromBtoA: number }>,
@@ -102,20 +160,25 @@ function solveSystem(
     if (e.kind === "V" && !Number.isFinite(e.volts)) {
       return { ok: false, error: "A source voltage isn't a real number." };
     }
+    if (
+      (e.kind === "VCVS" || e.kind === "VCCS" || e.kind === "CCVS" || e.kind === "CCCS") &&
+      !Number.isFinite(e.gain)
+    ) {
+      return { ok: false, error: "A dependent source gain isn't a real number." };
+    }
+    if (e.kind === "CCVS" || e.kind === "CCCS") {
+      if (e.sense === e.id) return { ok: false, error: `${e.id} can't listen to its own current.` };
+      const sense = circuit.elements.find((item) => item.id === e.sense);
+      if (!sense) return { ok: false, error: `${e.id} listens to a part that isn't in the circuit.` };
+      if (!isVoltageBranch(sense) && sense.kind !== "R") {
+        return { ok: false, error: `${e.id} has to listen to a resistor or a voltage source.` };
+      }
+    }
   }
 
   const nodeNames = new Set<string>();
   for (const e of circuit.elements) {
-    if (e.kind === "R" || e.kind === "S" || e.kind === "C") {
-      nodeNames.add(e.a);
-      nodeNames.add(e.b);
-    } else if (e.kind === "V") {
-      nodeNames.add(e.plus);
-      nodeNames.add(e.minus);
-    } else {
-      nodeNames.add(e.from);
-      nodeNames.add(e.to);
-    }
+    for (const name of elementNodes(e)) nodeNames.add(name);
   }
   if (!nodeNames.has(circuit.ground)) {
     return { ok: false, error: "The ground node isn't connected to anything." };
@@ -124,8 +187,10 @@ function solveSystem(
   const index = new Map<string, number>();
   let n = 0;
   for (const name of nodeNames) index.set(name, n++);
-  const sources = circuit.elements.filter((e): e is Extract<Element, { kind: "V" }> => e.kind === "V");
-  const size = n + sources.length;
+  const branches = circuit.elements.filter(isVoltageBranch);
+  const branchColumn = new Map<string, number>();
+  branches.forEach((e, s) => branchColumn.set(e.id, n + s));
+  const size = n + branches.length;
   if (size === 0) return { ok: false, error: "There's nothing to solve yet." };
 
   const A = Array.from({ length: size }, () => Array<number>(size).fill(0));
@@ -161,10 +226,23 @@ function solveSystem(
       const iTo = index.get(e.to);
       if (iFrom !== undefined) b[iFrom]! -= e.amps;
       if (iTo !== undefined) b[iTo]! += e.amps;
+    } else if (e.kind === "VCCS") {
+      stampControlledCurrent(A, index, e.from, e.to, e.cp, e.cm, e.gain);
+    } else if (e.kind === "CCCS") {
+      const sense = circuit.elements.find((item) => item.id === e.sense);
+      if (sense?.kind === "R") {
+        stampControlledCurrent(A, index, e.from, e.to, sense.a, sense.b, e.gain / sense.ohms);
+      } else if (sense && branchColumn.has(sense.id)) {
+        const column = branchColumn.get(sense.id)!;
+        const iFrom = index.get(e.from);
+        const iTo = index.get(e.to);
+        if (iFrom !== undefined) A[iFrom]![column]! += e.gain;
+        if (iTo !== undefined) A[iTo]![column]! -= e.gain;
+      }
     }
   }
 
-  sources.forEach((e, s) => {
+  branches.forEach((e, s) => {
     const iv = n + s;
     const ip = index.get(e.plus);
     const im = index.get(e.minus);
@@ -172,7 +250,29 @@ function solveSystem(
     if (im !== undefined) A[im]![iv]! += 1;
     if (ip !== undefined) A[iv]![ip]! += 1;
     if (im !== undefined) A[iv]![im]! -= 1;
-    b[iv] = e.volts;
+    if (e.kind === "V") {
+      b[iv] = e.volts;
+      return;
+    }
+    if (e.kind === "VCVS") {
+      const icp = index.get(e.cp);
+      const icm = index.get(e.cm);
+      if (icp !== undefined) A[iv]![icp]! -= e.gain;
+      if (icm !== undefined) A[iv]![icm]! += e.gain;
+      b[iv] = 0;
+      return;
+    }
+    const sense = circuit.elements.find((item) => item.id === e.sense);
+    if (sense?.kind === "R") {
+      const scale = e.gain / sense.ohms;
+      const ia = index.get(sense.a);
+      const ib = index.get(sense.b);
+      if (ia !== undefined) A[iv]![ia]! -= scale;
+      if (ib !== undefined) A[iv]![ib]! += scale;
+    } else if (sense && branchColumn.has(sense.id)) {
+      A[iv]![branchColumn.get(sense.id)!]! -= e.gain;
+    }
+    b[iv] = 0;
   });
 
   const x = solveLinear(A, b);
@@ -196,11 +296,23 @@ function solveSystem(
       const comp = companions.get(e.id);
       const v = (nodes[e.a] ?? 0) - (nodes[e.b] ?? 0);
       currents[e.id] = comp ? comp.g * (v - comp.iFromBtoA / comp.g) : 0;
+    } else if (e.kind === "VCCS") {
+      currents[e.id] = e.gain * ((nodes[e.cp] ?? 0) - (nodes[e.cm] ?? 0));
+    } else if (e.kind === "CCCS") {
+      const sense = circuit.elements.find((item) => item.id === e.sense);
+      if (sense?.kind === "R") {
+        currents[e.id] = (e.gain * ((nodes[sense.a] ?? 0) - (nodes[sense.b] ?? 0))) / sense.ohms;
+      }
     }
   }
-  sources.forEach((e, s) => {
+  branches.forEach((e, s) => {
     currents[e.id] = x[n + s] ?? 0;
   });
+  for (const e of circuit.elements) {
+    if (e.kind !== "CCCS") continue;
+    const sense = circuit.elements.find((item) => item.id === e.sense);
+    if (sense && isVoltageBranch(sense)) currents[e.id] = e.gain * (currents[sense.id] ?? 0);
+  }
   return { ok: true, nodes, currents };
 }
 

@@ -30,6 +30,7 @@ describe("design tokens", () => {
 
   it("maps Kirchhoff to unit B and unknown chapters to A", () => {
     expect(unitFor("kirchhoff")).toBe("B");
+    expect(unitFor("sources")).toBe("B");
     expect(unitFor("not-a-chapter")).toBe("A");
   });
 });

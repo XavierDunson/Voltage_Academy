@@ -175,8 +175,8 @@ input, select {
   .electron, .wire.live { animation: none; }
 }
 
-/* Chapter 5, unit B. Token names only. The rest of the app is unchanged. */
-.lesson[data-chapter="kirchhoff"] {
+/* Unit B lessons. Token names only. The rest of the app is unchanged. */
+.lesson[data-unit="B"] {
   width: 100%;
   max-width: none;
   margin: 0;
@@ -189,11 +189,11 @@ input, select {
   font-size: 16px;
   line-height: 1.55;
 }
-.lesson[data-chapter="kirchhoff"] .lesson-read {
+.lesson[data-unit="B"] .lesson-read {
   width: min(760px, 100%);
   margin: 0 auto;
 }
-.lesson[data-chapter="kirchhoff"] h1 {
+.lesson[data-unit="B"] h1 {
   font-family: var(--serif);
   font-weight: 500;
   font-size: clamp(34px, 4vw, 54px);
@@ -202,7 +202,7 @@ input, select {
   text-wrap: balance;
   color: var(--ink);
 }
-.lesson[data-chapter="kirchhoff"] h2 {
+.lesson[data-unit="B"] h2 {
   font-family: var(--serif);
   font-weight: 500;
   font-size: clamp(28px, 3.2vw, 42px);
@@ -210,7 +210,7 @@ input, select {
   letter-spacing: -0.015em;
   color: var(--ink);
 }
-.lesson[data-chapter="kirchhoff"] h3 {
+.lesson[data-unit="B"] h3 {
   font-family: var(--serif);
   font-weight: 500;
   font-size: clamp(22px, 2.2vw, 30px);
@@ -218,7 +218,7 @@ input, select {
   letter-spacing: -0.01em;
   color: var(--ink);
 }
-.lesson[data-chapter="kirchhoff"] .kicker {
+.lesson[data-unit="B"] .kicker {
   font-family: var(--mono);
   font-size: 12px;
   font-weight: 500;
@@ -227,8 +227,8 @@ input, select {
   text-transform: uppercase;
   color: var(--ink-3);
 }
-.lesson[data-chapter="kirchhoff"] .kicker__n { color: var(--accent-ink); }
-.lesson[data-chapter="kirchhoff"] .kicker__n::after {
+.lesson[data-unit="B"] .kicker__n { color: var(--accent-ink); }
+.lesson[data-unit="B"] .kicker__n::after {
   content: "";
   display: inline-block;
   width: 26px;
@@ -237,8 +237,8 @@ input, select {
   vertical-align: middle;
   background: currentColor;
 }
-.lesson[data-chapter="kirchhoff"] .katex { font-size: 1.08em; color: var(--ink); }
-.lesson[data-chapter="kirchhoff"] .lede {
+.lesson[data-unit="B"] .katex { font-size: 1.08em; color: var(--ink); }
+.lesson[data-unit="B"] .lede {
   font-family: var(--serif);
   font-weight: 400;
   font-size: clamp(20px, 2.1vw, 26px);
@@ -246,9 +246,10 @@ input, select {
   color: var(--ink-2);
   max-width: 34em;
 }
-.lesson[data-chapter="kirchhoff"] a { color: var(--accent-ink); }
-.lesson[data-chapter="kirchhoff"] .k5-review { margin: 0.2rem 0 0.8rem; color: var(--ink-2); }
-.lesson[data-chapter="kirchhoff"] .k5-foot {
+.lesson[data-unit="B"] a { color: var(--accent-ink); }
+.lesson[data-unit="B"] .k5-review { margin: 0.2rem 0 0.8rem; color: var(--ink-2); }
+.lesson[data-unit="B"] .k5-foot,
+.lesson[data-unit="B"] .chapter-foot {
   width: min(760px, 100%);
   margin: 1.4rem auto 0;
   padding-top: 0.85rem;
@@ -256,14 +257,14 @@ input, select {
   color: var(--ink-3);
   font-size: 13.5px;
 }
-.lesson[data-chapter="kirchhoff"] .notebook {
+.lesson[data-unit="B"] .notebook {
   width: min(1080px, 100%);
   margin: 0.6rem auto 0;
   background: transparent;
   color: var(--ink);
   padding: 0;
 }
-.lesson[data-chapter="kirchhoff"] .notebook .callout {
+.lesson[data-unit="B"] .notebook .callout {
   background: transparent;
   color: var(--ink);
   border: 0;
@@ -272,28 +273,29 @@ input, select {
   box-shadow: none;
   padding-left: 1rem;
 }
-.lesson[data-chapter="kirchhoff"] .notebook .callout h2 { color: var(--ink); }
-.lesson[data-chapter="kirchhoff"] .notebook .practice,
-.lesson[data-chapter="kirchhoff"] .k5-award {
+.lesson[data-unit="B"] .notebook .callout h2 { color: var(--ink); }
+.lesson[data-unit="B"] .notebook .practice,
+.lesson[data-unit="B"] .k5-award,
+.lesson[data-unit="B"] .badge-award {
   background: var(--paper-hi);
   color: var(--ink);
   border: 1px solid var(--rule);
   border-radius: 22px;
   box-shadow: var(--raised-shadow);
 }
-.lesson[data-chapter="kirchhoff"] .notebook .bench {
+.lesson[data-unit="B"] .notebook .bench {
   background: radial-gradient(120% 90% at 50% 38%, var(--paper-hi) 0%, var(--paper) 55%, var(--paper-lo) 100%);
   color: var(--ink);
   border: 1px solid var(--rule);
   border-radius: 22px;
   box-shadow: var(--stage-shadow);
 }
-.lesson[data-chapter="kirchhoff"] .notebook .kicker,
-.lesson[data-chapter="kirchhoff"] .notebook .hint-note,
-.lesson[data-chapter="kirchhoff"] .notebook .solution,
-.lesson[data-chapter="kirchhoff"] .notebook label,
-.lesson[data-chapter="kirchhoff"] .notebook .bench label { color: var(--ink-3); }
-.lesson[data-chapter="kirchhoff"] .notebook .btn {
+.lesson[data-unit="B"] .notebook .kicker,
+.lesson[data-unit="B"] .notebook .hint-note,
+.lesson[data-unit="B"] .notebook .solution,
+.lesson[data-unit="B"] .notebook label,
+.lesson[data-unit="B"] .notebook .bench label { color: var(--ink-3); }
+.lesson[data-unit="B"] .notebook .btn {
   min-height: 46px;
   border-radius: 999px;
   background: var(--ink);
@@ -301,84 +303,85 @@ input, select {
   border-color: var(--ink);
   transition: background-color 160ms, color 160ms, border-color 160ms;
 }
-.lesson[data-chapter="kirchhoff"] .notebook .btn:hover { background: var(--ink-hover); border-color: var(--ink-hover); }
-.lesson[data-chapter="kirchhoff"] .notebook .btn.accent {
+.lesson[data-unit="B"] .notebook .btn:hover { background: var(--ink-hover); border-color: var(--ink-hover); }
+.lesson[data-unit="B"] .notebook .btn.accent {
   background: var(--accent-ink);
   border-color: var(--accent-ink);
   color: var(--on-accent);
 }
-.lesson[data-chapter="kirchhoff"] .notebook .btn.ghost {
+.lesson[data-unit="B"] .notebook .btn.ghost {
   background: transparent;
   color: var(--ink);
   border-color: var(--rule);
 }
-.lesson[data-chapter="kirchhoff"] .notebook .btn.ghost:hover { background: var(--accent-soft); }
-.lesson[data-chapter="kirchhoff"] .notebook .btn.danger-quiet {
+.lesson[data-unit="B"] .notebook .btn.ghost:hover { background: var(--accent-soft); }
+.lesson[data-unit="B"] .notebook .btn.danger-quiet {
   background: transparent;
   color: var(--bad-ink);
   border-color: transparent;
 }
-.lesson[data-chapter="kirchhoff"] .notebook .choice {
+.lesson[data-unit="B"] .notebook .choice {
   color: var(--ink);
   background: var(--paper-hi);
   border: 1px solid var(--rule);
   border-radius: 14px;
   min-height: 46px;
 }
-.lesson[data-chapter="kirchhoff"] .notebook .feedback {
+.lesson[data-unit="B"] .notebook .feedback {
   color: var(--bad-ink);
   background: var(--bad-soft);
   border-radius: 10px;
 }
-.lesson[data-chapter="kirchhoff"] .notebook .feedback.good {
+.lesson[data-unit="B"] .notebook .feedback.good {
   color: var(--ok-ink);
   background: var(--ok-soft);
 }
-.lesson[data-chapter="kirchhoff"] .notebook .hints {
+.lesson[data-unit="B"] .notebook .hints {
   background: var(--hint-soft);
   color: var(--ink);
   border-radius: 10px;
   padding: 0.7rem 0.9rem 0.7rem 1.4rem;
 }
-.lesson[data-chapter="kirchhoff"] .notebook input,
-.lesson[data-chapter="kirchhoff"] .notebook select {
+.lesson[data-unit="B"] .notebook input,
+.lesson[data-unit="B"] .notebook select {
   background: var(--paper-hi);
   color: var(--ink);
   border: 1px solid var(--rule);
   border-radius: 10px;
   min-height: 46px;
 }
-.lesson[data-chapter="kirchhoff"] .palette button {
+.lesson[data-unit="B"] .palette button {
   color: var(--ink);
   border: 1px solid var(--rule);
   border-radius: 999px;
   min-height: 44px;
   background: transparent;
 }
-.lesson[data-chapter="kirchhoff"] .palette .on {
+.lesson[data-unit="B"] .palette .on {
   background: var(--accent-soft);
   color: var(--accent-ink);
   border-color: transparent;
 }
-.lesson[data-chapter="kirchhoff"] .readout th,
-.lesson[data-chapter="kirchhoff"] .readout td {
+.lesson[data-unit="B"] .readout th,
+.lesson[data-unit="B"] .readout td {
   border-bottom: 1px solid var(--rule-soft);
   color: var(--ink);
   font-family: var(--mono);
   font-size: 12.5px;
 }
-.lesson[data-chapter="kirchhoff"] .inspector { background: transparent; color: var(--ink); border: 0; padding: 0; }
-.lesson[data-chapter="kirchhoff"] .bench-bg { fill: var(--paper-lo); }
-.lesson[data-chapter="kirchhoff"] .cell { stroke: var(--rule); }
-.lesson[data-chapter="kirchhoff"] .wire { stroke: var(--ink); }
-.lesson[data-chapter="kirchhoff"] .wire.live { stroke: var(--accent); }
-.lesson[data-chapter="kirchhoff"] .trace { stroke: var(--ink); }
-.lesson[data-chapter="kirchhoff"] .meter-label { fill: var(--accent-ink); }
-.lesson[data-chapter="kirchhoff"] :focus-visible {
+.lesson[data-unit="B"] .inspector { background: transparent; color: var(--ink); border: 0; padding: 0; }
+.lesson[data-unit="B"] .bench-bg { fill: var(--paper-lo); }
+.lesson[data-unit="B"] .cell { stroke: var(--rule); }
+.lesson[data-unit="B"] .wire { stroke: var(--ink); }
+.lesson[data-unit="B"] .wire.live { stroke: var(--accent); }
+.lesson[data-unit="B"] .trace { stroke: var(--ink); }
+.lesson[data-unit="B"] .meter-label { fill: var(--accent-ink); }
+.lesson[data-unit="B"] :focus-visible {
   outline: 2px solid var(--accent-ink);
   outline-offset: 2px;
 }
-.k5-award {
+.k5-award,
+.lesson[data-unit="B"] .badge-award {
   display: flex;
   gap: 1rem;
   align-items: center;

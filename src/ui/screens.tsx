@@ -4,7 +4,7 @@ import { CHAPTERS, findLesson, isLessonOpen, lessonKey, lockHint, playableLesson
 import { KIRCHHOFF_BOSS_BONUS, KIRCHHOFF_FOOTER } from "../course/chapters/kirchhoff";
 import { COMPANION_LINE, emPreviewActive } from "../course/preview";
 import type { ToolId } from "../course/types";
-import { levelFor, progressStore } from "../lib/progress";
+import { earnedBossBonus, levelFor, progressStore } from "../lib/progress";
 import { useProgress } from "./progress-hook";
 import { Art, Badge, Logo } from "./art";
 import { KirchhoffBadge } from "./kirchhoff-art";
@@ -115,7 +115,7 @@ export function PathPage() {
         <p className="kicker">The path</p>
         <h1>Chapters in the order a first circuits course usually meets them.</h1>
         <p>
-          Chapters 1–5 are built, and so are the field chapters at the end of the path. You play a chapter in order: each lesson opens the next, and the boss opens the next chapter that has one. Outlines in between can be read now. The order is one list, so a program can restack it.
+          Chapters 1–6 are built, and so are the field chapters at the end of the path. You play a chapter in order: each lesson opens the next, and the boss opens the next chapter that has one. Outlines in between can be read now. The order is one list, so a program can restack it.
         </p>
       </header>
       {emPreviewActive() ? (
@@ -191,11 +191,14 @@ export function LessonPage() {
   const [problemsDone, setProblemsDone] = useState(false);
   const [benchDone, setBenchDone] = useState(false);
   const [toolDone, setToolDone] = useState(false);
-  useEffect(() => {
+  const lessonToken = `${chapterId}/${lessonId}`;
+  const [trackedLesson, setTrackedLesson] = useState(lessonToken);
+  if (trackedLesson !== lessonToken) {
+    setTrackedLesson(lessonToken);
     setProblemsDone(false);
     setBenchDone(false);
     setToolDone(false);
-  }, [chapterId, lessonId]);
+  }
   if (!found) return <p className="page">That lesson isn't on the path.</p>;
   const { chapter, lesson } = found;
   const open = isLessonOpen(chapter, lesson, progress.lessons);
@@ -222,15 +225,20 @@ export function LessonPage() {
     if (lesson.boss && chapter.id === "kirchhoff") {
       progressStore.award(`${lessonKey(chapter.id, lesson.id)}:boss-bonus`, KIRCHHOFF_BOSS_BONUS);
     }
+    if (lesson.boss && chapter.bossBonus && earnedBossBonus(progressStore.get(), lessonKey(chapter.id, lesson.id))) {
+      progressStore.award(`${lessonKey(chapter.id, lesson.id)}:boss-bonus`, chapter.bossBonus);
+    }
   }, [problemsDone, benchDone, toolDone, stored, chapter, lesson]);
 
   const keeper = chapter.id === "kirchhoff";
+  const gated = Boolean(chapter.tutorGate);
+  const themed = keeper || gated;
   const field = unitFor(chapter.id) === "I";
   return (
-    <article className="lesson" data-chapter={chapter.id} data-unit={keeper ? unitFor(chapter.id) : undefined}>
-      <div className={keeper ? "lesson-read" : undefined}>
+    <article className="lesson" data-chapter={chapter.id} data-unit={themed ? unitFor(chapter.id) : undefined}>
+      <div className={themed ? "lesson-read" : undefined}>
       <p className="kicker">
-        {keeper ? (
+        {themed ? (
           <>
             <span className="kicker__n">{String(chapter.number).padStart(2, "0")}</span>
             <Link to="/path">Path</Link>
@@ -282,15 +290,16 @@ export function LessonPage() {
         {lesson.tool ? <ToolSlot tool={lesson.tool} onSolved={() => setToolDone(true)} /> : null}
         {lesson.problems ? (
           <Practice
+            key={`practice-${lesson.id}`}
             lessonKey={lessonKey(chapter.id, lesson.id)}
             problems={lesson.problems}
             onClear={() => setProblemsDone(true)}
-            gateSolution={keeper || field}
+            gateSolution={keeper || field || gated}
             gateHints={field}
             accentCheck={keeper}
           />
         ) : null}
-        {lesson.bench ? <Workbench missionId={lesson.bench} onPass={() => setBenchDone(true)} /> : null}
+        {lesson.bench ? <Workbench key={`bench-${lesson.id}`} missionId={lesson.bench} onPass={() => setBenchDone(true)} /> : null}
         {stored && keeper && lesson.boss ? (
           <section className="k5-award" aria-label="Kirchhoff's Keeper">
             <KirchhoffBadge />
@@ -298,6 +307,16 @@ export function LessonPage() {
               <p className="kicker">Badge · {progress.xp} XP</p>
               <h2>Kirchhoff's Keeper</h2>
               <p>The strip agrees with the probe. The boss bonus is on your XP, and the badge stays under Progress on this browser.</p>
+            </div>
+          </section>
+        ) : null}
+        {gated && lesson.boss && stored ? (
+          <section className="badge-award" aria-label="Chapter badge">
+            <Badge id={chapter.id} />
+            <div>
+              <p className="kicker">Chapter badge · {progress.xp} XP</p>
+              <h2>{chapter.badge ?? chapter.title}</h2>
+              <p>Saved with the progress on this browser. The boss bonus lands when at least one boss step was yours, without Show me.</p>
             </div>
           </section>
         ) : null}
@@ -314,6 +333,7 @@ export function LessonPage() {
         {stored ? <p className="feedback good">This lesson is on your record. New numbers are still worth XP.</p> : null}
       </div>
       {keeper ? <p className="k5-foot">{KIRCHHOFF_FOOTER}</p> : null}
+      {gated && chapter.footer ? <p className="chapter-foot">{chapter.footer}</p> : null}
       {field ? <p className="companion-foot">{COMPANION_LINE}</p> : null}
     </article>
   );

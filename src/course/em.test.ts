@@ -110,7 +110,8 @@ describe("field chapter content", () => {
     const second = electric.lessons[1]!;
     expect(isLessonOpen(electric, first, [])).toBe(false);
     expect(isLessonOpen(electric, first, ["networks/boss-combo"])).toBe(false);
-    expect(isLessonOpen(electric, first, ["kirchhoff/boss-strip"])).toBe(true);
+    expect(isLessonOpen(electric, first, ["kirchhoff/boss-strip"])).toBe(false);
+    expect(isLessonOpen(electric, first, ["sources/boss-desk"])).toBe(true);
     expect(isLessonOpen(electric, second, ["kirchhoff/boss-strip"])).toBe(false);
     expect(isLessonOpen(magnetic, magnetic.lessons[0]!, ["kirchhoff/boss-strip"])).toBe(false);
     expect(isLessonOpen(magnetic, magnetic.lessons[0]!, [lessonKey("efields", "boss-poster")])).toBe(true);

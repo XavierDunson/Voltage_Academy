@@ -24,6 +24,12 @@ export type ArtName =
   | "spliti"
   | "twolaws"
   | "strip"
+  | "sign"
+  | "balance"
+  | "listenv"
+  | "listeni"
+  | "twoline"
+  | "desk"
   | "efield"
   | "coulomb"
   | "plates"
@@ -42,11 +48,15 @@ export interface SchematicBranch {
 }
 
 export interface SchematicSpec {
-  kind: "series" | "parallel" | "combo" | "junction" | "loop" | "vsplit" | "isplit" | "strip";
+  kind: "series" | "parallel" | "combo" | "junction" | "loop" | "vsplit" | "isplit" | "strip" | "dependent";
   volts: number;
   resistors: { label: string; ohms: number }[];
   branches?: SchematicBranch[];
   note?: string;
+  /** Which diamond is drawn when kind is "dependent". */
+  source?: "VCVS" | "VCCS" | "CCVS" | "CCCS";
+  /** Gain printed beside the diamond: μ, gm, rm, or β. */
+  gain?: number;
 }
 
 export interface NumStep {
@@ -93,7 +103,22 @@ export interface Block {
   art?: ArtName;
 }
 
-export type BenchMissionId = "ohm" | "target-current" | "heat" | "combo" | "rc" | "kcl-probe" | "kvl-probe" | "divider-probe" | "current-probe" | "node-probe" | "strip-boss";
+export type BenchMissionId =
+  | "ohm"
+  | "target-current"
+  | "heat"
+  | "combo"
+  | "rc"
+  | "kcl-probe"
+  | "kvl-probe"
+  | "divider-probe"
+  | "current-probe"
+  | "node-probe"
+  | "strip-boss"
+  | "balance-probe"
+  | "vcvs-probe"
+  | "cccs-probe"
+  | "desk-boss";
 export type ToolId = "triangle" | "unit" | "convert" | "demoivre" | "graph" | "sine" | "rc-preview";
 
 export interface Lesson {
@@ -124,5 +149,14 @@ export interface Chapter {
   art: ArtName;
   /** Short name on the badge awarded by the boss. */
   badge?: string;
+  /**
+   * Show me stays shut until one attempt, and opening it voids the problem's XP.
+   * Not a theme field. The lesson screen reads it instead of checking the chapter id.
+   */
+  tutorGate?: boolean;
+  /** Extra boss XP, paid once, and only after a step solved without Show me. */
+  bossBonus?: number;
+  /** Companion line under the lesson. Learner-visible. */
+  footer?: string;
   lessons: Lesson[];
 }

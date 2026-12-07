@@ -1,0 +1,28 @@
+<svg role="img" aria-label="A small practice amp on a desk, with one gain knob, a lamp, and a power brick" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 40 H600 M40 100 H600 M40 160 H600 M40 220 H600 M80 20 V260 M160 20 V260 M240 20 V260 M320 20 V260 M400 20 V260 M480 20 V260 M560 20 V260"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">06</text>
+  </g>
+  <path d="M60 200 H580" fill="none" stroke="var(--ink)" stroke-width="2"/>
+  <g fill="none" stroke="var(--ink)" stroke-width="2">
+    <rect x="90" y="120" width="70" height="80" rx="8" fill="var(--paper-hi)"/>
+    <text x="125" y="166" text-anchor="middle" fill="var(--k-pwr)" stroke="none" font-family="var(--mono)" font-size="14">10 V</text>
+  </g>
+  <path d="M160 160 H210" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  <g fill="none" stroke="var(--ink)" stroke-width="2">
+    <rect x="210" y="100" width="160" height="100" rx="12" fill="var(--paper-hi)"/>
+    <circle cx="290" cy="140" r="22"/>
+    <line x1="290" y1="140" x2="306" y2="124" stroke="var(--accent)" stroke-width="2.4"/>
+    <text x="290" y="184" text-anchor="middle" fill="var(--ink-3)" stroke="none" font-family="var(--mono)" font-size="12">gain</text>
+  </g>
+  <path d="M370 150 H430" fill="none" stroke="var(--ink)" stroke-width="2"/>
+  <g fill="none" stroke="var(--ink)" stroke-width="2">
+    <path d="M450 170 h48 a22 22 0 0 0 0 -44 h-48" fill="var(--paper-hi)"/>
+    <line x1="466" y1="148" x2="490" y2="148" stroke="var(--accent)" stroke-width="2.4"/>
+  </g>
+  <text x="400" y="248" text-anchor="middle" fill="var(--ink)" font-family="var(--serif)" font-size="18">One knob. One lamp.</text>
+</svg>

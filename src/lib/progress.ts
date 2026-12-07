@@ -16,6 +16,8 @@ export interface Progress {
   hints: number;
   reveals: number;
   introSeen: boolean;
+  /** Step keys solved without opening Show me. Used to gate a boss bonus. */
+  cleanSteps: string[];
 }
 
 const KEY = "voltage-academy-progress-v1";
@@ -32,6 +34,7 @@ export function emptyProgress(): Progress {
     hints: 0,
     reveals: 0,
     introSeen: false,
+    cleanSteps: [],
   };
 }
 
@@ -41,6 +44,7 @@ export interface Store {
   completeLesson(id: string, badge?: string): Progress;
   noteHint(): Progress;
   noteReveal(): Progress;
+  noteClean(key: string): Progress;
   seeIntro(): Progress;
   reset(): Progress;
   subscribe(listener: () => void): () => void;
@@ -87,6 +91,12 @@ export function createStore(storage: Pick<Storage, "getItem" | "setItem" | "remo
     },
     noteReveal() {
       const next = { ...current, reveals: current.reveals + 1 };
+      write(next);
+      return next;
+    },
+    noteClean(key) {
+      if (current.cleanSteps.includes(key)) return current;
+      const next = { ...current, cleanSteps: [...current.cleanSteps, key] };
       write(next);
       return next;
     },
@@ -168,6 +178,11 @@ export function revealAllowed(attempts: number): boolean {
   return attempts >= 1;
 }
 
+/** True when this lesson has at least one step solved without Show me. */
+export function earnedBossBonus(progress: Progress, lessonPrefix: string): boolean {
+  return progress.cleanSteps.some((key) => key.startsWith(`${lessonPrefix}:`));
+}
+
 export function localDay(date = new Date()): string {
   const shifted = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
   return shifted.toISOString().slice(0, 10);
@@ -186,7 +201,14 @@ function read(storage: Pick<Storage, "getItem"> | null): Progress {
     const raw = storage.getItem(KEY);
     if (!raw) return emptyProgress();
     const parsed = JSON.parse(raw) as Partial<Progress>;
-    return { ...emptyProgress(), ...parsed, steps: parsed.steps ?? {}, lessons: parsed.lessons ?? [], badges: parsed.badges ?? [] };
+    return {
+      ...emptyProgress(),
+      ...parsed,
+      steps: parsed.steps ?? {},
+      lessons: parsed.lessons ?? [],
+      badges: parsed.badges ?? [],
+      cleanSteps: parsed.cleanSteps ?? [],
+    };
   } catch {
     return emptyProgress();
   }

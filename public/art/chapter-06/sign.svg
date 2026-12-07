@@ -1,0 +1,29 @@
+<svg role="img" aria-label="A desk lamp taking current in at its plus terminal, while the battery sends current out of its plus" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 40 H600 M40 100 H600 M40 160 H600 M40 220 H600 M80 20 V260 M160 20 V260 M240 20 V260 M320 20 V260 M400 20 V260 M480 20 V260 M560 20 V260"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">06</text>
+  </g>
+  <g fill="none" stroke="var(--ink)" stroke-width="2">
+    <rect x="78" y="108" width="86" height="64" rx="8" fill="var(--paper-hi)"/>
+    <line x1="96" y1="124" x2="96" y2="156" stroke-width="3"/>
+    <line x1="112" y1="132" x2="112" y2="148"/>
+    <text x="128" y="146" fill="var(--k-pwr)" stroke="none" font-family="var(--mono)" font-size="16">+</text>
+  </g>
+  <path d="M164 140 H250" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M238 140 l14 0 -6 -5 M252 140 l-6 5" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+  <g fill="none" stroke="var(--ink)" stroke-width="2">
+    <path d="M280 168 h70 a28 28 0 0 0 0 -56 h-70" fill="var(--paper-hi)"/>
+    <line x1="300" y1="140" x2="340" y2="140"/>
+    <line x1="316" y1="128" x2="324" y2="152" stroke="var(--accent)" stroke-width="2.4"/>
+    <text x="292" y="124" fill="var(--accent-ink)" stroke="none" font-family="var(--mono)" font-size="14">+</text>
+  </g>
+  <path d="M350 112 V86 H164 V140" fill="none" stroke="var(--ink)" stroke-width="2"/>
+  <text x="210" y="118" text-anchor="middle" fill="var(--accent-ink)" font-family="var(--mono)" font-size="13">I in</text>
+  <text x="118" y="196" text-anchor="middle" fill="var(--ink-3)" font-family="var(--serif)" font-size="15">pack delivers</text>
+  <text x="318" y="196" text-anchor="middle" fill="var(--ink-3)" font-family="var(--serif)" font-size="15">lamp absorbs</text>
+  <text x="470" y="248" text-anchor="middle" fill="var(--ink)" font-family="var(--serif)" font-size="18">Current into the plus.</text>
+</svg>

@@ -1,4 +1,5 @@
 import { AC_BOSS_BONUS, AC_FOOTER } from "../../course/chapters/ac";
+import { BOOLEAN_GATES_BOSS_BONUS, BOOLEAN_GATES_FOOTER } from "../../course/chapters/boolean-gates";
 import { EQUIVALENTS_BOSS_BONUS, EQUIVALENTS_FOOTER } from "../../course/chapters/equivalents";
 import { KIRCHHOFF_BOSS_BONUS, KIRCHHOFF_FOOTER } from "../../course/chapters/kirchhoff";
 import { LINEAR_SYSTEMS_BOSS_BONUS, LINEAR_SYSTEMS_FOOTER } from "../../course/chapters/linear-systems";
@@ -31,6 +32,7 @@ const UNITS: Record<string, UnitId> = {
   ac: "E",
   phasors: "E",
   preview: "D",
+  "boolean-gates": "C",
   efields: "I",
   bfields: "I",
   faraday: "I",
@@ -139,6 +141,33 @@ const PRESENTATION: Record<string, ChapterPresentation> = {
         links: [{ to: "/learn/ohm/ohms-law", label: "Ohm's law" }],
       },
     },
+  },
+  ac: {
+    gateSolution: false,
+    bossBonus: AC_BOSS_BONUS,
+    footer: AC_FOOTER,
+    badgeTitle: "Scope Reader",
+    bossNote: "Both oscilloscope traces decoded. Boss bonus added and Scope Reader unlocked.",
+    asides: {
+      "phase-shift": {
+        lead: "Builds directly on the two interactive tools earlier in this chapter:",
+        links: [
+          { to: "/learn/ac/unit-circle", label: "unit circle coordinates" },
+          { to: "/learn/ac/sine-wave", label: "frequency, period, and RMS" },
+        ],
+      },
+      "average-peak": {
+        lead: "Uses the resistor power law from earlier:",
+        links: [{ to: "/learn/power/three-forms", label: "P = V²/R in a resistor" }],
+      },
+    },
+  },
+  "boolean-gates": {
+    gateSolution: true,
+    bossBonus: BOOLEAN_GATES_BOSS_BONUS,
+    footer: BOOLEAN_GATES_FOOTER,
+    badgeTitle: "Gate Keeper",
+    bossNote: "Both safety interlock stages verified. Boss bonus added and Gate Keeper unlocked.",
   },
 };
 

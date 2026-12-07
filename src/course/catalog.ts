@@ -1,5 +1,6 @@
 import type { Rng } from "../lib/rng";
 import { acChapter } from "./chapters/ac";
+import { booleanGatesChapter } from "./chapters/boolean-gates";
 import { electricChapter } from "./chapters/em-fields";
 import { faradayChapter } from "./chapters/em-faraday";
 import { magneticChapter } from "./chapters/em-magnetic";
@@ -1359,128 +1360,7 @@ export const CHAPTERS: Chapter[] = [
   linearSystemsChapter,
   equivalentsChapter,
   storageChapter,
-  {
-    id: "ac",
-    number: 9,
-    title: "Sine waves and the unit circle",
-    blurb: "AC is a point going around a circle, read off as a height. Frequency, amplitude, phase, and RMS.",
-    college: "Precalculus trigonometry, then the first week of AC circuits.",
-    topics: ["Unit circle", "sin and cos", "Amplitude, period, phase", "RMS"],
-    art: "sine",
-    lessons: [
-      {
-        id: "unit-circle",
-        title: "The circle your sine wave comes from",
-        minutes: 12,
-        summary: "Drag the point. Exact values at the special angles. This is Xavier's unit-circle explorer, rebuilt for the browser.",
-        kind: "play",
-        earlyAccess: true,
-        blocks: [
-          { type: "art", art: "sine" },
-          {
-            type: "p",
-            text: "Put a point on the unit circle at angle θ, measured from the positive x-axis. Its x-coordinate is cos θ and its y-coordinate is sin θ. Those are not two new functions to memorize. They are the coordinates of one point. A sine wave is what the y-coordinate does if θ keeps increasing at a steady rate.",
-          },
-        ],
-        tool: "unit",
-        problems: [
-          {
-            id: "exact",
-            title: "Exact values, not decimals",
-            intro: "The checker accepts √3/2 and 0.866, but the exact form is the one worth knowing.",
-            generate: () => ({ one: 1 }),
-            steps: [
-              {
-                kind: "number",
-                id: "sin30",
-                prompt: "sin 30°, or sin(π/6). Exact value as a decimal is fine too.",
-                unit: "",
-                hints: ["30° is the smaller acute angle in a 30-60-90 triangle.", "The side opposite 30° is half the hypotenuse.", "sin 30° = 1/2."],
-                solution: "sin 30° = 1/2. On the circle, that's a height of 0.5.",
-                expect: "1/2",
-                mistakes: [
-                  { value: "sqrt(3)/2", message: "That's sin 60° or cos 30°, the longer leg. 30° is the half." },
-                  { value: "sqrt(2)/2", message: "That's the 45° value, where the two legs match." },
-                ],
-              },
-              {
-                kind: "number",
-                id: "cos45",
-                prompt: "cos 45°.",
-                unit: "",
-                hints: ["45° sits on the line y = x.", "Both coordinates are √2/2.", "cos 45° = √2/2."],
-                solution: "cos 45° = sin 45° = √2/2 ≈ 0.7071.",
-                expect: "sqrt(2)/2",
-                mistakes: [{ value: "1/2", message: "1/2 is the 30° sine. At 45° the coordinates are equal, √2/2." }],
-              },
-            ],
-          },
-        ],
-      },
-      {
-        id: "sine-wave",
-        title: "From the circle to a wall outlet",
-        minutes: 12,
-        summary: "Amplitude, period, frequency, phase, and why RMS isn't the average.",
-        kind: "play",
-        earlyAccess: true,
-        blocks: [
-          {
-            type: "p",
-            text: "Let θ = ωt + φ. ω is how fast the point runs around the circle, in radians per second. Frequency f in hertz is revolutions per second, and ω = 2πf. The amplitude A is the radius, if you leave the unit circle. Phase φ is where the point was at t = 0. A US wall outlet is about 170 V peak, 60 times a second, which is 120 V RMS. RMS is the DC voltage that would heat a resistor the same amount, and for a sine it's the peak divided by √2.",
-          },
-          { type: "math", tex: "v(t) = A\\sin(2\\pi f t + \\varphi), \\qquad V_{\\mathrm{rms}} = \\frac{A}{\\sqrt{2}}" },
-        ],
-        tool: "sine",
-        problems: [
-          {
-            id: "mains",
-            title: "60 Hz, and the heating value",
-            intro: "Two numbers every AC chapter assumes you can find.",
-            generate: () => ({ f: 60, A: 170 }),
-            steps: [
-              {
-                kind: "number",
-                id: "period",
-                prompt: "Period of a 60 Hz sine, in seconds.",
-                unit: "s",
-                hints: ["Frequency is cycles per second. Period is seconds per cycle.", "T = 1/f.", "1/60."],
-                solution: "T = 1/60 ≈ 0.01667 s, about 16.7 ms.",
-                expect: "1/60",
-                mistakes: [
-                  { value: "60", message: "60 is the frequency, in hertz. The period is the reciprocal." },
-                  { value: "2 * pi * 60", message: "That's ω, radians per second, not the period." },
-                ],
-              },
-              {
-                kind: "number",
-                id: "rms",
-                prompt: "A sine peaks at 170 V. What is its RMS value?",
-                unit: "V",
-                hints: [
-                  "RMS is not half, and not the average of the sine (that's zero).",
-                  "For a sine, Vrms = A / √2.",
-                  "170 / √2 ≈ 120.2 V.",
-                ],
-                solution: "Vrms = 170/√2 ≈ 120 V. That's the number appliances mean by '120 volts'.",
-                expect: "A / sqrt(2)",
-                mistakes: [
-                  { value: "A / 2", message: "Half the peak is 85 V. A sine spends more of its time near the peak than a triangle wave would, and the heating value is peak/√2, about 0.707 times the peak." },
-                  { value: "A", message: "The peak is not the RMS. RMS is smaller by a factor of √2." },
-                  { value: "0", message: "The average of a full cycle of sine is zero, because the negative half cancels the positive half. Heat doesn't cancel. RMS squares first, so both halves count." },
-                ],
-              },
-            ],
-          },
-        ],
-      },
-      ...outlineLessons([
-        ["Phase as a head start", "Two sines of the same frequency, one shifted.", "Lead and lag on the circle, not as a new vocabulary list."],
-        ["Average, peak, and peak-to-peak", "Why the average of a household sine is zero and that isn't a problem.", "Peak-to-peak is twice the amplitude."],
-        ["Boss: read a scope", "A plotted sine with axis scales.", "Report amplitude, frequency, phase, and RMS."],
-      ]),
-    ],
-  },
+  acChapter,
   {
     id: "phasors",
     number: 10,
@@ -1651,6 +1531,7 @@ export const CHAPTERS: Chapter[] = [
       ["A little digital logic", "AND, OR, NOT, and why boolean algebra is a circuit.", "A truth table for a small gate network."],
     ],
   ),
+  booleanGatesChapter,
   electricChapter,
   magneticChapter,
   faradayChapter,

@@ -1,0 +1,122 @@
+/* Token-only layout styles for the Chapter 14 HDL combinational sandbox. */
+
+.hdl-sandbox {
+  margin-top: 1.1rem;
+  gap: 0.75rem;
+}
+
+.hdl-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.hdl-note {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-3);
+}
+
+.hdl-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(240px, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.hdl-table-wrap {
+  max-height: 360px;
+  overflow: auto;
+}
+
+.hdl-table {
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+.hdl-table th,
+.hdl-table td {
+  text-align: center;
+  padding: 0.45rem 0.55rem;
+  white-space: nowrap;
+}
+
+.hdl-table td:first-child,
+.hdl-table th:first-child {
+  text-align: left;
+}
+
+.hdl-row-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 8px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  background: var(--paper-hi);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.hdl-table tbody tr.is-probe td {
+  background: var(--accent-soft);
+}
+
+.hdl-table tbody tr.is-probe .hdl-row-btn {
+  border-color: var(--accent-ink);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.hdl-bit {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+}
+
+.hdl-bit--hi {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.hdl-bit--lo {
+  color: var(--ink-3);
+}
+
+.hdl-probe-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.hdl-probe-bits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.hdl-probe-bits .hdl-wire-btn {
+  min-height: 44px;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+@media (max-width: 980px) {
+  .hdl-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .hdl-presets .btn-kit {
+    min-height: 44px;
+  }
+}

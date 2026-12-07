@@ -1,4 +1,5 @@
 import { AC_BOSS_BONUS, AC_FOOTER } from "../../course/chapters/ac";
+import { DIGITAL_BLOCKS_BOSS_BONUS, DIGITAL_BLOCKS_FOOTER } from "../../course/chapters/digital-blocks";
 import { EQUIVALENTS_BOSS_BONUS, EQUIVALENTS_FOOTER } from "../../course/chapters/equivalents";
 import { KIRCHHOFF_BOSS_BONUS, KIRCHHOFF_FOOTER } from "../../course/chapters/kirchhoff";
 import { LINEAR_SYSTEMS_BOSS_BONUS, LINEAR_SYSTEMS_FOOTER } from "../../course/chapters/linear-systems";
@@ -31,6 +32,7 @@ const UNITS: Record<string, UnitId> = {
   ac: "E",
   phasors: "E",
   preview: "D",
+  "digital-blocks": "C",
   efields: "I",
   bfields: "I",
   faraday: "I",
@@ -157,6 +159,22 @@ const PRESENTATION: Record<string, ChapterPresentation> = {
       "average-peak": {
         lead: "Uses the resistor power law from earlier:",
         links: [{ to: "/learn/power/three-forms", label: "P = V²/R in a resistor" }],
+      },
+    },
+  },
+  "digital-blocks": {
+    gateSolution: true,
+    bossBonus: DIGITAL_BLOCKS_BOSS_BONUS,
+    footer: DIGITAL_BLOCKS_FOOTER,
+    badgeTitle: "Block Architect",
+    bossNote: "Both 4-bit mini-ALU test vectors verified. Boss bonus added and Block Architect unlocked.",
+    asides: {
+      "taste-of-hdl": {
+        lead: "Builds on the switchboard and arithmetic blocks earlier in this chapter:",
+        links: [
+          { to: "/learn/digital-blocks/mux-and-select", label: "multiplexers as truth tables" },
+          { to: "/learn/digital-blocks/adders-ripple", label: "full adders and ripple carry" },
+        ],
       },
     },
   },

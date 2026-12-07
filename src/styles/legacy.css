@@ -17,6 +17,7 @@
   overflow: hidden;
 }
 figure.schematic { margin-inline: 0; max-width: 100%; overflow-x: auto; }
+.schematic { margin: 1rem 0; }
 .art-frame svg, .schematic svg, .circle-svg, .triangle-svg, .bench-svg, .curve { width: 100%; height: auto; display: block; }
 .art-bg, .bench-bg { fill: var(--paper-hi); }
 .art-label { fill: var(--ink); font-family: var(--mono); font-size: 13px; }

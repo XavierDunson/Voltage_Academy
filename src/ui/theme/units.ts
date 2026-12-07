@@ -1,7 +1,10 @@
 import { AC_BOSS_BONUS, AC_FOOTER } from "../../course/chapters/ac";
+import { DIGITAL_BLOCKS_BOSS_BONUS, DIGITAL_BLOCKS_FOOTER } from "../../course/chapters/digital-blocks";
+import { BOOLEAN_GATES_BOSS_BONUS, BOOLEAN_GATES_FOOTER } from "../../course/chapters/boolean-gates";
 import { EQUIVALENTS_BOSS_BONUS, EQUIVALENTS_FOOTER } from "../../course/chapters/equivalents";
 import { FLIP_FLOPS_BOSS_BONUS, FLIP_FLOPS_FOOTER } from "../../course/chapters/flip-flops-fsm";
 import { KIRCHHOFF_BOSS_BONUS, KIRCHHOFF_FOOTER } from "../../course/chapters/kirchhoff";
+import { KMAPS_BOSS_BONUS, KMAPS_FOOTER } from "../../course/chapters/kmaps";
 import { LINEAR_SYSTEMS_BOSS_BONUS, LINEAR_SYSTEMS_FOOTER } from "../../course/chapters/linear-systems";
 import { STORAGE_BOSS_BONUS, STORAGE_FOOTER } from "../../course/chapters/storage";
 
@@ -32,7 +35,9 @@ const UNITS: Record<string, UnitId> = {
   ac: "E",
   phasors: "E",
   preview: "D",
-  "flip-flops-fsm": "C",
+  "digital-blocks": "C",
+  kmaps: "C",
+  "boolean-gates": "C",
   efields: "I",
   bfields: "I",
   faraday: "I",
@@ -162,25 +167,33 @@ const PRESENTATION: Record<string, ChapterPresentation> = {
       },
     },
   },
-  "flip-flops-fsm": {
+  "digital-blocks": {
     gateSolution: true,
-    bossBonus: FLIP_FLOPS_BOSS_BONUS,
-    footer: FLIP_FLOPS_FOOTER,
-    badgeTitle: "State Keeper",
-    bossNote: "State register, Moore outputs, and timing budget all verified. Boss bonus added and State Keeper unlocked.",
+    bossBonus: DIGITAL_BLOCKS_BOSS_BONUS,
+    footer: DIGITAL_BLOCKS_FOOTER,
+    badgeTitle: "Block Architect",
+    bossNote: "Both 4-bit mini-ALU test vectors verified. Boss bonus added and Block Architect unlocked.",
     asides: {
-      "edge-triggered-dff": {
-        lead: "Built directly on the gated D latch from:",
-        links: [{ to: "/learn/flip-flops-fsm/latches-memory", label: "SR and D latches" }],
-      },
-      "fsm-design": {
-        lead: "Uses the flip-flop sizing and clocking rules from:",
+      "taste-of-hdl": {
+        lead: "Builds on the switchboard and arithmetic blocks earlier in this chapter:",
         links: [
-          { to: "/learn/flip-flops-fsm/edge-triggered-dff", label: "edge-triggered timing" },
-          { to: "/learn/flip-flops-fsm/t-jk-counters", label: "T/JK counters and log₂ sizing" },
+          { to: "/learn/digital-blocks/mux-and-select", label: "multiplexers as truth tables" },
+          { to: "/learn/digital-blocks/adders-ripple", label: "full adders and ripple carry" },
         ],
       },
     },
+  kmaps: {
+    gateSolution: true,
+    bossBonus: KMAPS_BOSS_BONUS,
+    footer: KMAPS_FOOTER,
+    badgeTitle: "Map Minimizer",
+    bossNote: "Both 7-segment display drivers minimized and verified. Boss bonus added and Map Minimizer unlocked.",
+  "boolean-gates": {
+    gateSolution: true,
+    bossBonus: BOOLEAN_GATES_BOSS_BONUS,
+    footer: BOOLEAN_GATES_FOOTER,
+    badgeTitle: "Gate Keeper",
+    bossNote: "Both safety interlock stages verified. Boss bonus added and Gate Keeper unlocked.",
   },
 };
 

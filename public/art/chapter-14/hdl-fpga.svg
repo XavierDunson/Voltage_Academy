@@ -1,0 +1,55 @@
+<svg role="img" aria-label="A Verilog continuous assign statement synthesized into a 2-to-1 multiplexer beside an FPGA lookup table with SRAM bits feeding a multiplexer" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M160 24 V256 M320 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">14</text>
+  </g>
+  <!-- Left: Verilog assign -> Hardware -->
+  <rect x="42" y="64" width="292" height="162" rx="16" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="188" y="84" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink-3)">HDL DESCRIBES PERMANENT WIRES</text>
+  <!-- Dark instrument code box -->
+  <rect x="60" y="96" width="256" height="44" rx="10" fill="var(--code-bg)"/>
+  <text x="188" y="122" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="500" fill="var(--code-ink)">assign y = sel ? d1 : d0;</text>
+  <!-- Arrow down to mini MUX -->
+  <line x1="188" y1="140" x2="188" y2="156" stroke="var(--accent)" stroke-width="2"/>
+  <path d="M183 151 L188 157 L193 151" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Mini synthesized 2:1 MUX -->
+  <line x1="126" y1="172" x2="158" y2="172" stroke="var(--ink)" stroke-width="1.8"/>
+  <line x1="126" y1="194" x2="158" y2="194" stroke="var(--ink)" stroke-width="1.8"/>
+  <text x="120" y="176" text-anchor="end" font-family="var(--mono)" font-size="10.5" fill="var(--ink)">d0</text>
+  <text x="120" y="198" text-anchor="end" font-family="var(--mono)" font-size="10.5" fill="var(--ink)">d1</text>
+  <polygon points="158,162 214,172 214,194 158,204" fill="var(--paper)" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="184" y="187" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--accent-ink)">2:1</text>
+  <line x1="214" y1="183" x2="252" y2="183" stroke="var(--accent)" stroke-width="2.2"/>
+  <text x="260" y="187" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--accent-ink)">y</text>
+  <line x1="186" y1="216" x2="186" y2="199" stroke="var(--k-ctl)" stroke-width="1.8"/>
+  <text x="200" y="216" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">sel</text>
+  <!-- Right: FPGA LUT block -->
+  <rect x="352" y="64" width="246" height="162" rx="16" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="475" y="84" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink-3)">FPGA LOOKUP TABLE (k-LUT)</text>
+  <!-- SRAM column -->
+  <rect x="374" y="100" width="66" height="90" rx="8" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/>
+  <line x1="374" y1="122" x2="440" y2="122" stroke="var(--rule)"/>
+  <line x1="374" y1="145" x2="440" y2="145" stroke="var(--rule)"/>
+  <line x1="374" y1="168" x2="440" y2="168" stroke="var(--rule)"/>
+  <text x="407" y="115" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--ink)">bit 0</text>
+  <text x="407" y="138" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--ink)">bit 1</text>
+  <text x="407" y="161" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--accent-ink)" font-weight="600">...</text>
+  <text x="407" y="183" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--ink)">2ᵏ−1</text>
+  <!-- Wires SRAM -> MUX -->
+  <line x1="440" y1="112" x2="478" y2="112" stroke="var(--ink)" stroke-width="1.5"/>
+  <line x1="440" y1="134" x2="478" y2="134" stroke="var(--ink)" stroke-width="1.5"/>
+  <line x1="440" y1="156" x2="478" y2="156" stroke="var(--accent)" stroke-width="2.2"/>
+  <line x1="440" y1="178" x2="478" y2="178" stroke="var(--ink)" stroke-width="1.5"/>
+  <!-- MUX -->
+  <polygon points="478,100 538,118 538,172 478,190" fill="var(--paper)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="506" y="149" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink)">MUX</text>
+  <line x1="538" y1="145" x2="572" y2="145" stroke="var(--accent)" stroke-width="2.4"/>
+  <text x="578" y="149" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--accent-ink)">F</text>
+  <line x1="506" y1="208" x2="506" y2="182" stroke="var(--k-ctl)" stroke-width="2"/>
+  <text x="475" y="218" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">k inputs select 1 of 2ᵏ SRAM bits</text>
+  <text x="320" y="258" text-anchor="middle" font-family="var(--serif)" font-size="16" fill="var(--ink)">One line of HDL wires live hardware — synthesized to gates or FPGA LUTs.</text>
+</svg>

@@ -4,6 +4,7 @@ import { CHAPTERS, findLesson, isLessonOpen, lessonKey, lockHint, playableLesson
 import { COMPANION_LINE, emPreviewActive } from "../course/preview";
 import type { Chapter, Lesson, ToolId } from "../course/types";
 import { bossBonusFor, levelFor, progressStore } from "../lib/progress";
+import { bossBonusEligible, levelFor, progressStore } from "../lib/progress";
 import { useProgress } from "./progress-hook";
 import { Art, Badge, HeroBench, Logo } from "./art";
 import { Rich, Tex } from "./math";
@@ -12,6 +13,7 @@ import { Workbench } from "./Workbench";
 import { TriangleTool } from "./TriangleTool";
 import { CircleTools } from "./CircleTools";
 import { FsmLab } from "./FsmLab";
+import { HdlSandbox } from "./HdlSandbox";
 import { EmLab } from "./em-labs";
 import { presentationFor, UNIT_META, unitFor, type UnitId } from "./theme/units";
 import {
@@ -372,6 +374,7 @@ export function LessonView({ chapterId, lessonId }: { chapterId: string; lessonI
   const progress = useProgress();
   const [problemsDone, setProblemsDone] = useState(false);
   const [earnedBossStep, setEarnedBossStep] = useState(false);
+  const [earnedBossSteps, setEarnedBossSteps] = useState(0);
   const [benchDone, setBenchDone] = useState(false);
   const [toolDone, setToolDone] = useState(false);
   const [badgeOpen, setBadgeOpen] = useState(false);
@@ -394,10 +397,21 @@ export function LessonView({ chapterId, lessonId }: { chapterId: string; lessonI
     progressStore.completeLesson(lessonKey(chapter.id, lesson.id), lesson.boss ? chapter.id : undefined);
     if (lesson.boss && presentation?.bossBonus) {
       const bonus = bossBonusFor(presentation.bossBonus, !needsProblems || earnedBossStep);
-      if (bonus > 0) progressStore.award(`${lessonKey(chapter.id, lesson.id)}:boss-bonus`, bonus);
+      if (bonus > 0) {
+        progressStore.award(`${lessonKey(chapter.id, lesson.id)}:boss-bonus`, bonus);
+      }
     }
     if (lesson.boss) setBadgeOpen(true);
   }, [problemsDone, earnedBossStep, benchDone, toolDone, stored, open, chapter, lesson, presentation]);
+    if (lesson.boss && presentation?.bossBonus && (!needsProblems || bossBonusEligible(earnedBossSteps))) {
+      progressStore.award(`${lessonKey(chapter.id, lesson.id)}:boss-bonus`, presentation.bossBonus);
+    const key = lessonKey(chapter.id, lesson.id);
+    progressStore.completeLesson(key, lesson.boss ? chapter.id : undefined);
+    if (lesson.boss && presentation?.bossBonus && bossBonusEligible(progressStore.get(), key)) {
+      progressStore.award(`${key}:boss-bonus`, presentation.bossBonus);
+    }
+    if (lesson.boss) setBadgeOpen(true);
+  }, [problemsDone, earnedBossSteps, benchDone, toolDone, stored, open, chapter, lesson, presentation]);
 
   if (!chapter || !lesson) return <p className="page">That lesson isn't on the path.</p>;
   if (!open) {
@@ -496,6 +510,8 @@ export function LessonView({ chapterId, lessonId }: { chapterId: string; lessonI
               problems={lesson.problems}
               onClear={(earned = true) => {
                 setEarnedBossStep(earned);
+              onClear={(summary) => {
+                setEarnedBossSteps(summary?.earnedSteps ?? 1);
                 setProblemsDone(true);
               }}
               gateSolution={(presentation?.gateSolution ?? false) || field}
@@ -546,7 +562,7 @@ export function LessonView({ chapterId, lessonId }: { chapterId: string; lessonI
 
 function ToolSlot({ tool, onSolved }: { tool: ToolId; onSolved: () => void }) {
   if (tool === "triangle") return <TriangleTool onSolved={onSolved} />;
-  if (tool === "fsm") return <FsmLab onSolved={onSolved} />;
+  if (tool === "hdl") return <HdlSandbox onSolved={onSolved} />;
   if (tool === "rc-preview") return null;
   return <CircleTools mode={tool} onSolved={onSolved} />;
 }

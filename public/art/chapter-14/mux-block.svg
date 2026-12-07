@@ -1,0 +1,54 @@
+<svg role="img" aria-label="A 4-to-1 multiplexer trapezoid selecting input D2 when select bits S1 S0 equal 1 0, beside its channel selection table" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M160 24 V256 M320 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">14</text>
+  </g>
+  <!-- Left: 4:1 MUX symbol -->
+  <rect x="42" y="64" width="318" height="162" rx="16" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="201" y="84" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink-3)">4:1 MULTIPLEXER</text>
+  <!-- Input lines D0..D3 -->
+  <line x1="88" y1="104" x2="148" y2="104" stroke="var(--ink)" stroke-width="1.8"/>
+  <line x1="88" y1="126" x2="148" y2="126" stroke="var(--ink)" stroke-width="1.8"/>
+  <line x1="88" y1="148" x2="148" y2="148" stroke="var(--accent)" stroke-width="2.6"/>
+  <line x1="88" y1="170" x2="148" y2="170" stroke="var(--ink)" stroke-width="1.8"/>
+  <text x="80" y="108" text-anchor="end" font-family="var(--mono)" font-size="11" fill="var(--ink-3)">D0</text>
+  <text x="80" y="130" text-anchor="end" font-family="var(--mono)" font-size="11" fill="var(--ink-3)">D1</text>
+  <text x="80" y="152" text-anchor="end" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--accent-ink)">D2</text>
+  <text x="80" y="174" text-anchor="end" font-family="var(--mono)" font-size="11" fill="var(--ink-3)">D3</text>
+  <!-- Trapezoid body -->
+  <polygon points="148,92 238,112 238,164 148,184" fill="var(--paper)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Active path inside MUX -->
+  <path d="M148 148 C178 148 198 138 238 138" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="148" cy="148" r="3.5" fill="var(--accent)"/>
+  <circle cx="238" cy="138" r="3.5" fill="var(--accent)"/>
+  <text x="184" y="128" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">MUX</text>
+  <!-- Output line Y -->
+  <line x1="238" y1="138" x2="288" y2="138" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/>
+  <text x="295" y="142" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent-ink)">Y = D2</text>
+  <!-- Select lines S1, S0 -->
+  <line x1="178" y1="204" x2="178" y2="177" stroke="var(--k-ctl)" stroke-width="2" stroke-linecap="round"/>
+  <line x1="208" y1="204" x2="208" y2="171" stroke="var(--k-ctl)" stroke-width="2" stroke-linecap="round"/>
+  <text x="174" y="218" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--ink)">S1=1</text>
+  <text x="212" y="218" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--ink)">S0=0</text>
+  <!-- Right: Select table -->
+  <rect x="378" y="64" width="220" height="162" rx="16" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="488" y="84" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink-3)">SELECT TABLE</text>
+  <line x1="398" y1="96" x2="578" y2="96" stroke="var(--rule)" stroke-width="1.2"/>
+  <text x="424" y="112" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink-3)">S1 S0</text>
+  <text x="526" y="112" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink-3)">OUTPUT Y</text>
+  <text x="424" y="134" text-anchor="middle" font-family="var(--mono)" font-size="11.5" fill="var(--ink)">0  0</text>
+  <text x="526" y="134" text-anchor="middle" font-family="var(--mono)" font-size="11.5" fill="var(--ink)">D0</text>
+  <text x="424" y="154" text-anchor="middle" font-family="var(--mono)" font-size="11.5" fill="var(--ink)">0  1</text>
+  <text x="526" y="154" text-anchor="middle" font-family="var(--mono)" font-size="11.5" fill="var(--ink)">D1</text>
+  <rect x="396" y="160" width="184" height="22" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2"/>
+  <text x="424" y="175" text-anchor="middle" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent-ink)">1  0</text>
+  <text x="526" y="175" text-anchor="middle" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent-ink)">D2 (active)</text>
+  <text x="424" y="198" text-anchor="middle" font-family="var(--mono)" font-size="11.5" fill="var(--ink)">1  1</text>
+  <text x="526" y="198" text-anchor="middle" font-family="var(--mono)" font-size="11.5" fill="var(--ink)">D3</text>
+  <text x="488" y="216" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">n select wires pick 1 of 2ⁿ inputs</text>
+  <text x="320" y="258" text-anchor="middle" font-family="var(--serif)" font-size="16.5" fill="var(--ink)">A multiplexer routes one of 2ⁿ data lines to Y using n select bits.</text>
+</svg>

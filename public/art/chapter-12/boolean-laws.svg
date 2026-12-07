@@ -1,0 +1,57 @@
+<svg role="img" aria-label="Boolean absorption law collapsing a two-gate circuit A plus A and B on the left into a single wire A on the right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 136 H600 M40 202 H600 M120 24 V246 M240 24 V246 M360 24 V246 M480 24 V246"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">12</text>
+  </g>
+
+  <!-- Left panel: A + A·B (2 gates) -->
+  <rect x="74" y="54" width="234" height="154" rx="14" fill="var(--paper-hi)" fill-opacity="0.6" stroke="var(--rule)" stroke-width="1.2"/>
+  <text x="191" y="75" text-anchor="middle" font-family="var(--mono)" font-size="11" fill="var(--ink-3)">BEFORE: 2 GATES · A + A·B</text>
+
+  <!-- Input A straight to OR top + tap down to AND top -->
+  <text x="86" y="114" font-family="var(--mono)" font-size="12" font-weight="600" fill="var(--accent-ink)">A</text>
+  <path d="M100 110 H218" fill="none" stroke="var(--accent)" stroke-width="2.2"/>
+  <circle cx="122" cy="110" r="3.5" fill="var(--accent)"/>
+  <path d="M122 110 V152 H140" fill="none" stroke="var(--ink-3)" stroke-width="1.6" stroke-dasharray="4 3"/>
+
+  <!-- Input B to AND bottom -->
+  <text x="86" y="176" font-family="var(--mono)" font-size="12" fill="var(--ink-3)">B</text>
+  <path d="M100 172 H140" fill="none" stroke="var(--ink-3)" stroke-width="1.6" stroke-dasharray="4 3"/>
+
+  <!-- AND gate (redundant, faint) -->
+  <path d="M140 142 H160 A18 18 0 0 1 160 178 H140 Z" fill="var(--paper)" stroke="var(--ink-3)" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <path d="M178 160 H198 V132 H218" fill="none" stroke="var(--ink-3)" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <text x="158" y="196" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">A·B (absorbed)</text>
+
+  <!-- OR gate -->
+  <path d="M212 100 Q224 121 212 142 H234 Q254 142 266 121 Q254 100 234 100 Z" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+  <line x1="266" y1="121" x2="294" y2="121" stroke="var(--ink)" stroke-width="2"/>
+  <text x="296" y="114" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">Y</text>
+
+  <!-- Center transformation arrow -->
+  <g>
+    <line x1="322" y1="128" x2="416" y2="128" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M407 121 L418 128 L407 135" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="369" y="112" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--accent-ink)">A(1 + B)</text>
+    <text x="369" y="149" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="var(--ink-3)">1 + B = 1</text>
+  </g>
+
+  <!-- Right panel: single wire A -> Y (0 gates) -->
+  <rect x="434" y="54" width="166" height="154" rx="14" fill="var(--paper-hi)" fill-opacity="0.85" stroke="var(--accent)" stroke-width="1.4"/>
+  <text x="517" y="75" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--accent-ink)">AFTER: 0 GATES</text>
+
+  <text x="454" y="132" font-family="var(--mono)" font-size="13" font-weight="600" fill="var(--accent-ink)">A</text>
+  <line x1="470" y1="128" x2="560" y2="128" stroke="var(--accent)" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="470" cy="128" r="4" fill="var(--accent)"/>
+  <circle cx="560" cy="128" r="4" fill="var(--accent)"/>
+  <text x="572" y="132" font-family="var(--mono)" font-size="13" font-weight="600" fill="var(--ink)">Y</text>
+
+  <text x="454" y="176" font-family="var(--mono)" font-size="11" fill="var(--ink-3)">B (unused)</text>
+  <line x1="532" y1="172" x2="558" y2="172" stroke="var(--ink-3)" stroke-width="1.5" stroke-dasharray="3 3"/>
+
+  <text x="320" y="254" text-anchor="middle" font-family="var(--serif)" font-size="16.5" fill="var(--ink)">Boolean laws prune redundant gates, keeping every row identical.</text>
+</svg>

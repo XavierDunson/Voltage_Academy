@@ -45,10 +45,10 @@ Against [ROADMAP.md](ROADMAP.md):
 | 9 | Thevenin, Norton & Maximum Power Transfer | Live on main as chapter 7 `equivalents` (merged PR #10, branch `antigravity/ch07-thevenin-norton`). No maximum-power lesson. |
 | 10 | Operational Amplifiers | Not started. Main chapter 11 outline mentions op-amps. Open PR #14 builds that preview, including an op-amp lesson. |
 | 11 | Bits & Number Systems | Not started. |
-| 12 | Boolean Algebra & Gates | Not started. PR #14's preview includes a short digital-logic lesson, not this chapter. |
+| 12 | Boolean Algebra & Gates | Built on branch `antigravity/ch12-boolean-gates` (5 playable lessons, `boolean-gates`, Unit C). PR #14's preview only includes a short digital-logic lesson. |
 | 13 | Karnaugh Maps & Combinational Design | Not started. |
-| 14 | Building Blocks & a Taste of HDL | Not started. |
-| 15 | Flip-Flops & Finite-State Machines | Built on branch `antigravity/ch15-flip-flops-fsm` as chapter 15 `flip-flops-fsm` (Unit C, 5 playable lessons + `FsmLab` + boss). |
+| 14 | Building Blocks & a Taste of HDL | Open PR on branch `antigravity/ch14-digital-blocks` (5 playable lessons, live Verilog `assign` HDL sandbox, and 4-bit mini-ALU boss; branches from PR #16 `antigravity/fix-ch09-mount`). |
+| 15 | Flip-Flops & Finite-State Machines | Not started. |
 | 16 | Rates of Change | Outline only, inside main chapter 11 `preview`. PR #14 makes a playable rates lesson there. |
 | 17 | Accumulation, e and ln | Not its own chapter. Exponentials and ln for RC are inside main chapter 8. |
 | 18 | Capacitors & Inductors | Live on main as chapter 8 `storage` (merged PR #11, branch `antigravity/ch08-storage`), including a short inductor lesson. |
@@ -88,6 +88,8 @@ Against [ROADMAP.md](ROADMAP.md):
 | 10 | `phasors` | Phasors and impedance | Partial on main (3 playable, 3 outline). Open PR #13. |
 | 11 | `preview` | Calculus preview and devices | Outline only. Open PR #14. |
 | 15 | `flip-flops-fsm` | Flip-flops and state machines | Built on `antigravity/ch15-flip-flops-fsm`. Playable (5 lessons + `FsmLab` + boss). |
+| 14 | `digital-blocks` | Building blocks and a taste of HDL | Open PR (`antigravity/ch14-digital-blocks`). Playable (5 lessons + HDL sandbox + mini-ALU boss). |
+| 12 | `boolean-gates` | Boolean algebra and gates | Playable on branch `antigravity/ch12-boolean-gates` (Unit C, 5 lessons + Gate Keeper boss). |
 | 35 | `efields` | Electric fields and potential | Live on main. Merged PR #3. Playable. |
 | 36 | `bfields` | Magnetic fields | Live on main. Merged PR #3. Playable. |
 | 37 | `faraday` | Changing fields | Live on main. Merged PR #3. Playable. |
@@ -100,6 +102,8 @@ Against [ROADMAP.md](ROADMAP.md):
 | [#7](https://github.com/XavierDunson/Voltage_Academy/pull/7) | `cursor/chapter-6-dependent-sources-9231` | Dependent sources, calling itself chapter 6. |
 | [#13](https://github.com/XavierDunson/Voltage_Academy/pull/13) | `antigravity/ch10-phasors` | Full phasors chapter. |
 | [#14](https://github.com/XavierDunson/Voltage_Academy/pull/14) | `antigravity/ch11-preview` | Playable preview chapter. |
+| pending | `antigravity/ch14-digital-blocks` | Chapter 14: Building blocks and a taste of HDL (multiplexers, decoders/encoders, ripple-carry adders, Verilog `assign` sandbox, 4-bit mini-ALU boss). |
+| pending | `antigravity/ch13-kmaps` | Playable Chapter 13 (`kmaps`, Unit C): Karnaugh maps and combinational design (branched from PR #16). |
 
 Merged branches still on the remote, already on `main`: `antigravity/ch06-linear-systems`, `antigravity/ch07-thevenin-norton`, `antigravity/ch08-storage`, `antigravity/ch09-ac`, `cursor/kirchhoff-laws-b2a6`, `cursor/electromagnetics-unit-1020`, `cursor/reskin-paper-lab-3c2c`, `cursor/voltage-academy-ea37`, `cursor/add-funding-yml-0204`, `design-ruleset`. Do not reuse them for a new chapter.
 

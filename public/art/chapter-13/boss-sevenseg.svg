@@ -1,0 +1,78 @@
+<svg role="img" aria-label="A four-bit BCD to seven-segment display decoder driving segments a through g with states 10 through 15 marked as don't-cares" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M160 24 V256 M320 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">13</text>
+  </g>
+
+  <!-- Left: BCD inputs -->
+  <rect x="42" y="64" width="122" height="164" rx="16" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="103" y="84" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink-3)">BCD INPUT</text>
+  <g font-family="var(--mono)" font-size="11.5" fill="var(--ink)">
+    <text x="64" y="114">A (8s)</text>
+    <text x="64" y="140">B (4s)</text>
+    <text x="64" y="166">C (2s)</text>
+    <text x="64" y="192">D (1s)</text>
+  </g>
+  <text x="103" y="216" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--hint)">10–15 → X</text>
+
+  <!-- Wires from BCD to Decoder -->
+  <g stroke="var(--ink)" stroke-width="1.8">
+    <line x1="164" y1="110" x2="212" y2="110"/>
+    <line x1="164" y1="136" x2="212" y2="136"/>
+    <line x1="164" y1="162" x2="212" y2="162"/>
+    <line x1="164" y1="188" x2="212" y2="188"/>
+  </g>
+
+  <!-- Center: Combinational Decoder block -->
+  <rect x="212" y="64" width="176" height="164" rx="16" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="2"/>
+  <text x="300" y="88" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">7-SEG DECODER</text>
+  <text x="300" y="108" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">MINIMIZED SOP</text>
+  <rect x="232" y="120" width="136" height="66" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2"/>
+  <text x="300" y="144" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--accent-ink)">1 K-map per bar</text>
+  <text x="300" y="164" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="var(--ink)">d(10,11,12,13,14,15)</text>
+  <text x="300" y="210" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">valid digits 0–9</text>
+
+  <!-- Wires to 7-seg -->
+  <g stroke="var(--accent)" stroke-width="1.6">
+    <line x1="388" y1="100" x2="432" y2="100"/>
+    <line x1="388" y1="120" x2="432" y2="120"/>
+    <line x1="388" y1="140" x2="432" y2="140"/>
+    <line x1="388" y1="160" x2="432" y2="160"/>
+    <line x1="388" y1="180" x2="432" y2="180"/>
+    <line x1="388" y1="200" x2="432" y2="200"/>
+  </g>
+  <text x="410" y="94" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--accent-ink)">a..g</text>
+
+  <!-- Right: 7-segment display -->
+  <rect x="432" y="64" width="166" height="164" rx="16" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="515" y="83" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink-3)">7-SEGMENT LED</text>
+
+  <!-- Segments a..g (centered around x=515, y=150) -->
+  <!-- a (top) highlighted -->
+  <polygon points="494,98 536,98 531,105 499,105" fill="var(--accent)" stroke="var(--accent)" stroke-width="1"/>
+  <text x="515" y="94" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--accent-ink)">a</text>
+  <!-- b (top-right) -->
+  <polygon points="540,102 540,142 533,138 533,107" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.4"/>
+  <text x="550" y="126" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">b</text>
+  <!-- c (bottom-right) -->
+  <polygon points="540,152 540,192 533,187 533,156" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.4"/>
+  <text x="550" y="176" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">c</text>
+  <!-- d (bottom) -->
+  <polygon points="494,196 536,196 531,189 499,189" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.4"/>
+  <text x="515" y="211" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">d</text>
+  <!-- e (bottom-left) highlighted -->
+  <polygon points="490,152 490,192 497,187 497,156" fill="var(--k-ana)" stroke="var(--k-ana)" stroke-width="1"/>
+  <text x="478" y="176" text-anchor="end" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-ana)">e</text>
+  <!-- f (top-left) -->
+  <polygon points="490,102 490,142 497,138 497,107" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.4"/>
+  <text x="478" y="126" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">f</text>
+  <!-- g (middle) -->
+  <polygon points="496,147 501,143 529,143 534,147 529,151 501,151" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.4"/>
+  <text x="515" y="140" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">g</text>
+
+  <text x="320" y="258" text-anchor="middle" font-family="var(--serif)" font-size="18" fill="var(--ink)">Seven segments, six BCD don't-cares, one minimal circuit per bar.</text>
+</svg>

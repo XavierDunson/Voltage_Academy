@@ -155,6 +155,11 @@ export function xpForHints(hints: number, revealed: boolean): number {
   return 6;
 }
 
+/** Boss bonus requires at least one boss step earned without opening the worked solution. */
+export function bossBonusFor(bonus: number, earnedAnyStep: boolean): number {
+  return earnedAnyStep ? Math.max(0, Math.round(bonus)) : 0;
+}
+
 /** Stars are the same ladder as XP: 3, then 2, then 1. Opening the solution spends them. */
 export function starsForHints(hints: number, revealed: boolean): 0 | 1 | 2 | 3 {
   if (revealed) return 0;
@@ -168,9 +173,12 @@ export function revealAllowed(attempts: number): boolean {
   return attempts >= 1;
 }
 
-/** Boss bonus requires at least one boss step earned without opening the solution. */
-export function bossBonusFor(bonus: number, earnedAnyStep: boolean): number {
-  return earnedAnyStep ? Math.max(0, Math.round(bonus)) : 0;
+/** Boss bonus requires at least one boss step/problem earned without revealing the solution. */
+export function bossBonusEligible(progress: Progress, bossLessonKey: string): boolean {
+  const prefix = `${bossLessonKey}:`;
+  return Object.entries(progress.steps).some(
+    ([key, entry]) => key.startsWith(prefix) && key !== `${bossLessonKey}:boss-bonus` && entry.xp > 0,
+  );
 }
 
 export function localDay(date = new Date()): string {

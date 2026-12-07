@@ -1,0 +1,47 @@
+<svg role="img" aria-label="A series RL circuit with a battery, resistor, and coiled inductor storing a magnetic field beside an exponential current rise curve with time constant tau equals L over R" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M160 24 V256 M320 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">08</text>
+  </g>
+  <!-- Left card: Series RL circuit with coil + magnetic loops -->
+  <rect x="42" y="64" width="256" height="162" rx="16" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="170" y="84" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink-3)">SERIES RL LOOP</text>
+  <path d="M96 108 V130 M96 166 V196 H232 V180 M96 108 H126 M190 108 H232 V124" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+  <!-- Battery -->
+  <g stroke="var(--k-pwr)" fill="none">
+    <line x1="82" y1="130" x2="110" y2="130" stroke-width="2.6"/>
+    <line x1="89" y1="142" x2="103" y2="142" stroke-width="1.8"/>
+    <line x1="82" y1="154" x2="110" y2="154" stroke-width="2.6"/>
+    <line x1="89" y1="166" x2="103" y2="166" stroke-width="1.8"/>
+  </g>
+  <text x="74" y="152" text-anchor="end" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--k-pwr)">Vs</text>
+  <!-- Resistor (width 64: 126..190) -->
+  <path d="M126 108 h8 l6 -10 12 20 12 -20 12 20 6 -10 h8" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="158" y="132" text-anchor="middle" font-family="var(--mono)" font-size="11" fill="var(--ink-3)">R</text>
+  <!-- Inductor coil vertical (y=124..180, 4 bumps) -->
+  <path d="M232 124 a7 7 0 0 1 0 14 a7 7 0 0 1 0 14 a7 7 0 0 1 0 14 a7 7 0 0 1 0 14" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Magnetic field dashed loop -->
+  <ellipse cx="236" cy="152" rx="22" ry="32" fill="none" stroke="var(--k-sig)" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <text x="266" y="156" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--accent-ink)">L</text>
+  <text x="164" y="214" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--k-sig)">B field · U = ½LI²</text>
+  <!-- Right card: Current rise curve -->
+  <rect x="318" y="64" width="282" height="162" rx="16" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.5"/>
+  <path d="M366 202 H576 M366 202 V84" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="358" y="94" text-anchor="end" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-pwr)">Vs/R</text>
+  <text x="358" y="206" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">0</text>
+  <text x="572" y="216" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">t</text>
+  <line x1="366" y1="92" x2="572" y2="92" stroke="var(--k-pwr)" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <!-- 63.2% at t = L/R -->
+  <line x1="366" y1="132" x2="424" y2="132" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="4 4"/>
+  <line x1="424" y1="132" x2="424" y2="202" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="4 4"/>
+  <text x="358" y="136" text-anchor="end" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--accent-ink)">63%</text>
+  <text x="424" y="216" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--accent-ink)">τ = L/R</text>
+  <path d="M366 202 C384 166 402 145 424 132 C454 114 494 100 572 94" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="424" cy="132" r="4.5" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="2.4"/>
+  <text x="504" y="124" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink)">i(t) climbs</text>
+  <text x="320" y="258" text-anchor="middle" font-family="var(--serif)" font-size="18" fill="var(--ink)">An inductor remembers current, climbing with τ = L/R.</text>
+</svg>

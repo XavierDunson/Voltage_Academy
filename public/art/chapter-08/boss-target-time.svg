@@ -1,0 +1,39 @@
+<svg role="img" aria-label="An RC charging curve crossing an 8 volt target line with remaining voltage gap marked and a four-step checklist solving for time and checking by substitution" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M160 24 V256 M320 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">08</text>
+  </g>
+  <!-- Left: Charging curve hitting 8 V target -->
+  <rect x="42" y="64" width="346" height="162" rx="16" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.5"/>
+  <path d="M88 202 H366 M88 202 V82" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="80" y="90" text-anchor="end" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--k-pwr)">Vs</text>
+  <text x="80" y="206" text-anchor="end" font-family="var(--mono)" font-size="10.5" fill="var(--ink-3)">0</text>
+  <text x="362" y="216" text-anchor="end" font-family="var(--mono)" font-size="10.5" fill="var(--ink-3)">t</text>
+  <!-- Supply line -->
+  <line x1="88" y1="88" x2="362" y2="88" stroke="var(--k-pwr)" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <!-- 8 V target line at y = 126 (about 67% of ceiling) -->
+  <line x1="88" y1="126" x2="352" y2="126" stroke="var(--k-ana)" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text x="80" y="130" text-anchor="end" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--k-ana)">8 V</text>
+  <!-- Drop line to t = ? at x = 192 -->
+  <line x1="192" y1="126" x2="192" y2="202" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="4 4"/>
+  <text x="192" y="216" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--accent-ink)">t = ?</text>
+  <!-- Remaining gap bracket on the right -->
+  <path d="M312 88 H320 V126 H312" fill="none" stroke="var(--k-pwr)" stroke-width="1.5"/>
+  <text x="326" y="111" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--k-pwr)">Vs−8</text>
+  <!-- Curve passing cleanly through (192, 126) -->
+  <path d="M88 202 C118 164 148 140 192 126 C242 108 292 95 362 90" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="192" cy="126" r="5" fill="var(--paper-hi)" stroke="var(--k-ana)" stroke-width="2.4"/>
+  <!-- Right card: Boss checklist -->
+  <rect x="408" y="64" width="192" height="162" rx="16" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="1.6"/>
+  <text x="504" y="88" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">SOLVE &amp; VERIFY</text>
+  <line x1="424" y1="100" x2="584" y2="100" stroke="var(--ink)" stroke-opacity="0.15"/>
+  <text x="424" y="122" font-family="var(--mono)" font-size="10.5" fill="var(--ink)">1. τ = RC</text>
+  <text x="424" y="146" font-family="var(--mono)" font-size="10.5" fill="var(--ink)">2. e^(−t/τ) = 1−8/Vs</text>
+  <text x="424" y="170" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">3. t = −τ ln(1−8/Vs)</text>
+  <text x="424" y="196" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--k-ana)">4. check vC(t) = 8 V</text>
+  <text x="320" y="258" text-anchor="middle" font-family="var(--serif)" font-size="18" fill="var(--ink)">Find the remaining fraction first, solve for t, then check it.</text>
+</svg>

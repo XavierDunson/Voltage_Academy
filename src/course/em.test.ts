@@ -113,9 +113,9 @@ describe("field chapter content", () => {
     expect(isLessonOpen(electric, first, ["kirchhoff/boss-strip"])).toBe(false);
     expect(isLessonOpen(electric, first, ["linear-systems/boss-two-sources"])).toBe(false);
     expect(isLessonOpen(electric, first, ["equivalents/boss-black-box"])).toBe(false);
-    expect(isLessonOpen(electric, first, ["ac/boss-scope"])).toBe(true);
-    expect(isLessonOpen(electric, second, ["ac/boss-scope"])).toBe(false);
-    expect(isLessonOpen(magnetic, magnetic.lessons[0]!, ["ac/boss-scope"])).toBe(false);
+    expect(isLessonOpen(electric, first, ["storage/boss-rc-time"])).toBe(true);
+    expect(isLessonOpen(electric, second, ["storage/boss-rc-time"])).toBe(false);
+    expect(isLessonOpen(magnetic, magnetic.lessons[0]!, ["storage/boss-rc-time"])).toBe(false);
     expect(isLessonOpen(magnetic, magnetic.lessons[0]!, [lessonKey("efields", "boss-poster")])).toBe(true);
     expect(unitFor("efields")).toBe("I");
     expect(unitFor("bfields")).toBe("I");

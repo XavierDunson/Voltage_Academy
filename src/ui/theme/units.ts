@@ -2,6 +2,7 @@ import { AC_BOSS_BONUS, AC_FOOTER } from "../../course/chapters/ac";
 import { EQUIVALENTS_BOSS_BONUS, EQUIVALENTS_FOOTER } from "../../course/chapters/equivalents";
 import { KIRCHHOFF_BOSS_BONUS, KIRCHHOFF_FOOTER } from "../../course/chapters/kirchhoff";
 import { LINEAR_SYSTEMS_BOSS_BONUS, LINEAR_SYSTEMS_FOOTER } from "../../course/chapters/linear-systems";
+import { STORAGE_BOSS_BONUS, STORAGE_FOOTER } from "../../course/chapters/storage";
 
 export type UnitId = "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "I";
 
@@ -119,23 +120,23 @@ const PRESENTATION: Record<string, ChapterPresentation> = {
       },
     },
   },
-  ac: {
+  storage: {
     gateSolution: false,
-    bossBonus: AC_BOSS_BONUS,
-    footer: AC_FOOTER,
-    badgeTitle: "Scope Reader",
-    bossNote: "Both oscilloscope traces decoded. Boss bonus added and Scope Reader unlocked.",
+    bossBonus: STORAGE_BOSS_BONUS,
+    footer: STORAGE_FOOTER,
+    badgeTitle: "Time Constant",
+    bossNote: "Both charging targets solved and checked. Boss bonus added and Time Constant unlocked.",
     asides: {
-      "phase-shift": {
-        lead: "Builds directly on the two interactive tools earlier in this chapter:",
+      "rc-play": {
+        lead: "Builds on KVL and series resistance from earlier chapters:",
         links: [
-          { to: "/learn/ac/unit-circle", label: "unit circle coordinates" },
-          { to: "/learn/ac/sine-wave", label: "frequency, period, and RMS" },
+          { to: "/learn/kirchhoff/kvl", label: "walking one loop with KVL" },
+          { to: "/learn/equivalents/rth-sources-off", label: "Thévenin resistance" },
         ],
       },
-      "average-peak": {
-        lead: "Uses the resistor power law from earlier:",
-        links: [{ to: "/learn/power/three-forms", label: "P = V²/R in a resistor" }],
+      "inductors-rl": {
+        lead: "Uses the same steady-state Ohm's-law limit from:",
+        links: [{ to: "/learn/ohm/ohms-law", label: "Ohm's law" }],
       },
     },
   },

@@ -1,0 +1,94 @@
+<svg role="img" aria-label="Equilibrium p-n junction showing depletion zone with fixed negative acceptor ions on p-side, fixed positive donor ions on n-side, internal electric field arrow, and aligned built-in potential barrier Vbi" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 136 H600 M40 202 H600 M120 24 V246 M240 24 V246 M360 24 V246 M480 24 V246"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">25</text>
+  </g>
+
+  <text x="320" y="46" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink-3)">EQUILIBRIUM P-N JUNCTION · BUILT-IN BARRIER</text>
+
+  <!-- Region labels above slab -->
+  <text x="158" y="68" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-pwr)">P-TYPE (neutral)</text>
+  <text x="320" y="68" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--accent-ink)">DEPLETION ZONE (W)</text>
+  <text x="482" y="68" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-sig)">N-TYPE (neutral)</text>
+
+  <!-- Main p-n slab -->
+  <rect x="76" y="76" width="488" height="62" rx="10" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.6"/>
+  <rect x="76" y="76" width="166" height="62" rx="10" fill="var(--k-pwr)" fill-opacity="0.07"/>
+  <rect x="398" y="76" width="166" height="62" rx="10" fill="var(--k-sig)" fill-opacity="0.07"/>
+  <rect x="242" y="76" width="156" height="62" fill="var(--accent)" fill-opacity="0.1"/>
+
+  <!-- Depletion zone borders & metallurgical junction -->
+  <line x1="242" y1="76" x2="242" y2="226" stroke="var(--rule)" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <line x1="320" y1="74" x2="320" y2="120" stroke="var(--ink)" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <line x1="320" y1="138" x2="320" y2="226" stroke="var(--ink)" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <line x1="398" y1="76" x2="398" y2="226" stroke="var(--rule)" stroke-width="1.3" stroke-dasharray="4 3"/>
+
+  <!-- Mobile holes on neutral p-side -->
+  <g fill="var(--paper-hi)" stroke="var(--k-pwr)" stroke-width="1.8">
+    <circle cx="110" cy="96" r="5"/>
+    <circle cx="152" cy="116" r="5"/>
+    <circle cx="196" cy="96" r="5"/>
+    <circle cx="212" cy="120" r="5"/>
+  </g>
+  <text x="158" y="132" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--k-pwr)">mobile h⁺</text>
+
+  <!-- Fixed negative acceptor ions on p-side of depletion -->
+  <g font-family="var(--mono)" font-size="11" font-weight="700" text-anchor="middle">
+    <rect x="252" y="85" width="16" height="16" rx="3" fill="var(--paper-hi)" stroke="var(--k-pwr)" stroke-width="1.4"/>
+    <text x="260" y="96.5" fill="var(--k-pwr)">−</text>
+    <rect x="276" y="85" width="16" height="16" rx="3" fill="var(--paper-hi)" stroke="var(--k-pwr)" stroke-width="1.4"/>
+    <text x="284" y="96.5" fill="var(--k-pwr)">−</text>
+    <rect x="300" y="85" width="16" height="16" rx="3" fill="var(--paper-hi)" stroke="var(--k-pwr)" stroke-width="1.4"/>
+    <text x="308" y="96.5" fill="var(--k-pwr)">−</text>
+  </g>
+
+  <!-- Fixed positive donor ions on n-side of depletion -->
+  <g font-family="var(--mono)" font-size="11" font-weight="700" text-anchor="middle">
+    <rect x="324" y="85" width="16" height="16" rx="3" fill="var(--paper-hi)" stroke="var(--k-sig)" stroke-width="1.4"/>
+    <text x="332" y="96.5" fill="var(--k-sig)">+</text>
+    <rect x="348" y="85" width="16" height="16" rx="3" fill="var(--paper-hi)" stroke="var(--k-sig)" stroke-width="1.4"/>
+    <text x="356" y="96.5" fill="var(--k-sig)">+</text>
+    <rect x="372" y="85" width="16" height="16" rx="3" fill="var(--paper-hi)" stroke="var(--k-sig)" stroke-width="1.4"/>
+    <text x="380" y="96.5" fill="var(--k-sig)">+</text>
+  </g>
+
+  <!-- Internal E-field arrow (n -> p) -->
+  <line x1="382" y1="115" x2="260" y2="115" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M268 110 L258 115 L268 120" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="320" y="132" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--accent-ink)">E_bi (n → p)</text>
+
+  <!-- Mobile electrons on neutral n-side -->
+  <g fill="var(--k-sig)">
+    <circle cx="430" cy="116" r="4.5"/>
+    <circle cx="468" cy="96" r="4.5"/>
+    <circle cx="504" cy="118" r="4.5"/>
+    <circle cx="534" cy="96" r="4.5"/>
+  </g>
+  <text x="482" y="132" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--k-sig)">mobile e⁻</text>
+
+  <!-- Bottom card: Aligned Vbi potential barrier sketch -->
+  <rect x="76" y="150" width="488" height="80" rx="12" fill="var(--paper-hi)" stroke="var(--rule)" stroke-width="1.4"/>
+  <text x="88" y="166" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--ink-3)">V(x)</text>
+  <text x="242" y="224" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">−xₚ</text>
+  <text x="320" y="224" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ink)">0</text>
+  <text x="398" y="224" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">+xₙ</text>
+
+  <!-- Potential reference baselines -->
+  <line x1="94" y1="208" x2="450" y2="208" stroke="var(--rule)" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <line x1="398" y1="168" x2="546" y2="168" stroke="var(--rule)" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+  <!-- Built-in potential barrier curve V(x) -->
+  <path d="M94 208 H242 C286 208 292 188 320 188 C348 188 354 168 398 168 H546" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/>
+
+  <!-- Vbi barrier height indicator -->
+  <line x1="444" y1="170" x2="444" y2="206" stroke="var(--accent)" stroke-width="1.8"/>
+  <path d="M440 176 L444 169 L448 176 M440 200 L444 207 L448 200" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="454" y="192" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--accent-ink)">Vbi (≈ 0.7 V)</text>
+  <text x="168" y="198" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">0 V ref</text>
+
+  <text x="320" y="258" text-anchor="middle" font-family="var(--serif)" font-size="13" fill="var(--ink)">Fixed acceptor (−) and donor (+) ions create an E-field and built-in barrier Vbi.</text>
+</svg>

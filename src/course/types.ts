@@ -5,6 +5,7 @@ import type { AreaCurveSpec } from "../ui/schematics/accumulation-schematic";
 import type { BitGridSpec } from "../ui/schematics/bits-numbers-schematic";
 import type { DesignSpecSpec } from "../ui/schematics/design-spec-schematic";
 import type { OpAmpSpec } from "../ui/schematics/op-amps-schematic";
+import type { PnJunctionSpec } from "../ui/schematics/pn-junction-schematic";
 import type { SlopeWaveSpec } from "../ui/schematics/rates-schematic";
 import type { RlcResponseSpec } from "../ui/schematics/rlc-second-order-schematic";
 import type { SuperpositionMixSpec } from "../ui/schematics/superposition-schematic";
@@ -107,7 +108,12 @@ export type ArtName =
   | "design-led"
   | "design-rc"
   | "design-tolerance"
-  | "design-boss";
+  | "design-boss"
+  | "semi-lattice"
+  | "semi-doping"
+  | "semi-drift"
+  | "semi-junction"
+  | "semi-boss";
 
 export type EmViz = "charges" | "potential" | "wire" | "generator";
 
@@ -161,7 +167,8 @@ export interface SchematicSpec {
     | "power-triangle"
     | "bit-grid"
     | "rlc-response"
-    | "design-spec";
+    | "design-spec"
+    | "pn-junction";
   volts: number;
   volts2?: number;
   amps?: number;
@@ -179,6 +186,7 @@ export interface SchematicSpec {
   bitGrid?: BitGridSpec;
   rlcResponse?: RlcResponseSpec;
   designSpec?: DesignSpecSpec;
+  pnJunction?: PnJunctionSpec;
   note?: string;
 }
 

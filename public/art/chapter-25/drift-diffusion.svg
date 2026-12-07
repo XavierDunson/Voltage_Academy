@@ -1,0 +1,80 @@
+<svg role="img" aria-label="Doped silicon bar comparing electric-field drift current against concentration-gradient diffusion current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 136 H600 M40 202 H600 M120 24 V246 M240 24 V246 M360 24 V246 M480 24 V246"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">25</text>
+  </g>
+
+  <!-- Left card: Electric-field Drift -->
+  <rect x="42" y="64" width="268" height="162" rx="16" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="1.6"/>
+  <text x="176" y="83" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">DRIFT · ELECTRIC FIELD</text>
+
+  <!-- Applied E-field arrow above bar -->
+  <line x1="92" y1="103" x2="254" y2="103" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M247 98 L257 103 L247 108" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="176" y="97" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">E-field →</text>
+
+  <!-- Doped silicon bar with end contacts -->
+  <rect x="66" y="122" width="10" height="44" rx="2" fill="var(--k-pwr)" fill-opacity="0.25" stroke="var(--k-pwr)" stroke-width="1.4"/>
+  <rect x="276" y="122" width="10" height="44" rx="2" fill="var(--ink)" fill-opacity="0.14" stroke="var(--ink)" stroke-width="1.4"/>
+  <rect x="76" y="120" width="200" height="48" rx="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/>
+  <text x="61" y="148" text-anchor="end" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-pwr)">+V</text>
+  <text x="291" y="148" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">0V</text>
+
+  <!-- Uniform carriers drifting: h+ right, e- left -->
+  <circle cx="102" cy="134" r="4.5" fill="var(--paper-hi)" stroke="var(--k-pwr)" stroke-width="1.8"/>
+  <path d="M110 134 H132 M127 131 L133 134 L127 137" fill="none" stroke="var(--k-pwr)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="176" cy="134" r="4.5" fill="var(--paper-hi)" stroke="var(--k-pwr)" stroke-width="1.8"/>
+  <path d="M184 134 H206 M201 131 L207 134 L201 137" fill="none" stroke="var(--k-pwr)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="252" y="137" text-anchor="middle" font-family="var(--mono)" font-size="9" font-weight="600" fill="var(--k-pwr)">h⁺→</text>
+
+  <circle cx="136" cy="155" r="4.5" fill="var(--k-sig)"/>
+  <path d="M128 155 H106 M111 152 L105 155 L111 158" fill="none" stroke="var(--k-sig)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="212" cy="155" r="4.5" fill="var(--k-sig)"/>
+  <path d="M204 155 H182 M187 152 L181 155 L187 158" fill="none" stroke="var(--k-sig)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="252" y="158" text-anchor="middle" font-family="var(--mono)" font-size="9" font-weight="600" fill="var(--k-sig)">←e⁻</text>
+
+  <!-- Net drift arrow below bar -->
+  <line x1="112" y1="184" x2="238" y2="184" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+  <path d="M231 180 L240 184 L231 188" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="176" y="198" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--accent-ink)">J_drift = q(nμₙ + pμₚ)E</text>
+  <text x="176" y="214" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">uniform bar · field-driven</text>
+
+  <!-- Right card: Concentration-gradient Diffusion -->
+  <rect x="330" y="64" width="268" height="162" rx="16" fill="var(--paper-hi)" stroke="var(--k-sig)" stroke-width="1.5"/>
+  <text x="464" y="83" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--k-sig)">DIFFUSION · GRADIENT</text>
+
+  <!-- Concentration gradient slope curve above bar -->
+  <path d="M368 92 C418 93 472 108 560 113" fill="none" stroke="var(--k-sig)" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <text x="368" y="111" text-anchor="start" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--k-sig)">high n(x)</text>
+  <text x="560" y="102" text-anchor="end" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">low n(x)</text>
+
+  <!-- Doped silicon bar with tapering carrier density -->
+  <rect x="364" y="120" width="200" height="48" rx="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/>
+  <g fill="var(--k-sig)">
+    <circle cx="378" cy="131" r="4"/>
+    <circle cx="392" cy="133" r="4"/>
+    <circle cx="376" cy="145" r="4"/>
+    <circle cx="390" cy="147" r="4"/>
+    <circle cx="380" cy="158" r="4"/>
+    <circle cx="396" cy="158" r="4"/>
+    <circle cx="408" cy="136" r="4"/>
+    <circle cx="412" cy="151" r="4"/>
+    <circle cx="428" cy="140" r="4"/>
+    <circle cx="436" cy="156" r="4"/>
+    <circle cx="458" cy="143" r="4"/>
+    <circle cx="490" cy="148" r="4"/>
+    <circle cx="534" cy="144" r="4"/>
+  </g>
+
+  <!-- Diffusion flux arrow -->
+  <line x1="400" y1="184" x2="526" y2="184" stroke="var(--k-sig)" stroke-width="2" stroke-linecap="round"/>
+  <path d="M519 180 L528 184 L519 188" fill="none" stroke="var(--k-sig)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="464" y="198" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-sig)">J_diff = q Dₙ (dn/dx)</text>
+  <text x="464" y="214" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">E = 0 · spreads from dense to sparse</text>
+
+  <text x="320" y="258" text-anchor="middle" font-family="var(--serif)" font-size="13" fill="var(--ink)">Electric fields pull carriers into drift; steep density gradients spread them by diffusion.</text>
+</svg>

@@ -29,6 +29,12 @@ import {
   RlcSecondOrderBadge,
   type RlcSecondOrderArtName,
 } from "./rlc-second-order-art";
+import {
+  isSemiconductorsArt,
+  SemiconductorsArt,
+  SemiconductorsBadge,
+  type SemiconductorsArtName,
+} from "./semiconductors-art";
 import { isStorageArt, StorageArt, StorageBadge, type StorageArtName } from "./storage-art";
 import {
   isSuperpositionArt,
@@ -55,6 +61,7 @@ type ClassicArt = Exclude<
   | BitsNumbersArtName
   | RlcSecondOrderArtName
   | DesignProjectArtName
+  | SemiconductorsArtName
 >;
 
 export function Logo({ size = 28 }: { size?: number }) {
@@ -117,6 +124,7 @@ export function Art({ name }: { name: ArtName }) {
   if (isBitsNumbersArt(name)) return <BitsNumbersArt name={name} />;
   if (isRlcSecondOrderArt(name)) return <RlcSecondOrderArt name={name} />;
   if (isDesignProjectArt(name)) return <DesignProjectArt name={name} />;
+  if (isSemiconductorsArt(name)) return <SemiconductorsArt name={name} />;
   if (isEmArt(name)) {
     return (
       <div className="art-frame" data-unit="I" data-art={name}>
@@ -411,6 +419,7 @@ export function Badge({ id, earned = true }: { id: string; earned?: boolean }) {
   if (id === "bits-numbers") return <BitsNumbersBadge earned={earned} />;
   if (id === "rlc-second-order") return <RlcSecondOrderBadge earned={earned} />;
   if (id === "design-mini-project") return <DesignProjectBadge earned={earned} />;
+  if (id === "semiconductors") return <SemiconductorsBadge earned={earned} />;
   if (id === "efields" || id === "bfields" || id === "faraday") return <EmBadge id={id} />;
   const chapter = CHAPTERS.find((item) => item.id === id);
   const numeral = String(chapter?.number ?? "").padStart(2, "0");

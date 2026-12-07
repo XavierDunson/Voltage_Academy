@@ -1,7 +1,14 @@
 import type { ReactNode } from "react";
 import type { ArtName } from "../course/types";
 
-/** Placeholder scenes. Colors come from .em-scope tokens. Swap a scene when the final drawing arrives. */
+/** Placeholder scenes. Colors come from [data-unit="I"] tokens. Swap a scene when the final drawing arrives. */
+
+export const EM_ART = ["efield", "coulomb", "plates", "bfield", "wire", "solenoid", "faraday", "flux", "maxwell"] as const;
+export type EmArtName = (typeof EM_ART)[number];
+
+export function isEmArt(name: string): name is EmArtName {
+  return (EM_ART as readonly string[]).includes(name);
+}
 
 function Sheet() {
   return (
@@ -239,7 +246,7 @@ const BADGE_NAME: Record<string, string> = {
 
 export function EmBadge({ id }: { id: string }) {
   return (
-    <span className="em-scope em-badge-wrap">
+    <span className="em-badge-wrap" data-unit="I">
       <svg className="badge" viewBox="0 0 72 72" role="img" aria-label={BADGE_NAME[id] ?? "Chapter badge"}>
         <circle className="medal-ring" cx="36" cy="36" r="30" />
         <circle className="medal-face" cx="36" cy="36" r="24" />

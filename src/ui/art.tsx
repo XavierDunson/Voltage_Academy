@@ -1,5 +1,8 @@
 import type { ArtName } from "../course/types";
-import { EmBadge, emLabel, emScene } from "./em-art";
+import { EmBadge, emLabel, emScene, isEmArt, type EmArtName } from "./em-art";
+import { isKirchhoffArt, KirchhoffArt, KirchhoffBadge, type KirchhoffArtName } from "./kirchhoff-art";
+
+type ClassicArt = Exclude<ArtName, KirchhoffArtName | EmArtName>;
 
 export function Logo({ size = 28 }: { size?: number }) {
   return (
@@ -15,12 +18,12 @@ export function Logo({ size = 28 }: { size?: number }) {
 }
 
 export function Art({ name }: { name: ArtName }) {
-  const picture = emScene(name);
-  if (picture) {
+  if (isKirchhoffArt(name)) return <KirchhoffArt name={name} />;
+  if (isEmArt(name)) {
     return (
-      <div className="art-frame em-scope" data-unit="I" data-art={name}>
+      <div className="art-frame" data-unit="I" data-art={name}>
         <svg viewBox="0 0 640 280" role="img" aria-label={emLabel(name)}>
-          {picture}
+          {emScene(name)}
         </svg>
       </div>
     );
@@ -35,7 +38,7 @@ export function Art({ name }: { name: ArtName }) {
   );
 }
 
-function label(name: ArtName): string {
+function label(name: ClassicArt): string {
   switch (name) {
     case "prefixes":
       return "A scale of powers of ten from micro to mega";
@@ -71,8 +74,6 @@ function label(name: ArtName): string {
       return "A diode, a transistor, and a logic gate sketched as symbols";
     case "triangle":
       return "An oblique triangle with sides and opposite angles";
-    default:
-      return emLabel(name);
   }
 }
 
@@ -87,7 +88,7 @@ function Background() {
   );
 }
 
-function scene(name: ArtName) {
+function scene(name: ClassicArt) {
   switch (name) {
     case "prefixes":
       return (
@@ -315,8 +316,6 @@ function scene(name: ArtName) {
           </text>
         </g>
       );
-    default:
-      return null;
   }
 }
 
@@ -343,6 +342,7 @@ export function Resistor({ x, y, label }: { x: number; y: number; label?: string
 }
 
 export function Badge({ id }: { id: string }) {
+  if (id === "kirchhoff") return <KirchhoffBadge />;
   if (id === "efields" || id === "bfields" || id === "faraday") return <EmBadge id={id} />;
   const glyph = id.includes("units") ? "k" : id.includes("ohm") ? "Ω" : id.includes("power") ? "W" : id.includes("networks") ? "∥" : "τ";
   return (

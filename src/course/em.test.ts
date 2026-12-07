@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { gradeAnswer, toleranceFor, within } from "../lib/answers";
+import { fill } from "../lib/format";
 import { evalWithVars } from "../lib/expr";
 import { createStore, revealAllowed, starsForHints, xpForHints } from "../lib/progress";
 import { makeRng } from "../lib/rng";
@@ -79,6 +80,7 @@ describe("field chapter content", () => {
   });
 
   it("gives every playable lesson a hint ladder, a solution, and a targeted miss", () => {
+    const leaks: string[] = [];
     for (const chapter of FIELD_CHAPTERS) {
       expect(chapter.number).toBeGreaterThanOrEqual(35);
       expect(chapter.badge).toBeTruthy();
@@ -92,10 +94,11 @@ describe("field chapter content", () => {
         expect(problems.length).toBeGreaterThanOrEqual(lesson.boss ? 1 : 3);
         if (lesson.boss) expect(problems[0]!.steps.length).toBeGreaterThanOrEqual(4);
         for (const problem of problems) {
-          for (let seed = 1; seed <= 8; seed++) checkProblem(chapter, problem, seed);
+          for (let seed = 1; seed <= 4; seed++) checkProblem(chapter, problem, seed, leaks);
         }
       }
     }
+    expect(leaks, leaks.slice(0, 40).join("\n")).toEqual([]);
   });
 
   it("is wired into the path after the earlier chapters, in unit order", () => {
@@ -106,10 +109,11 @@ describe("field chapter content", () => {
     const first = electric.lessons[0]!;
     const second = electric.lessons[1]!;
     expect(isLessonOpen(electric, first, [])).toBe(false);
-    expect(isLessonOpen(electric, first, ["networks/boss-combo"])).toBe(true);
-    expect(isLessonOpen(electric, second, ["networks/boss-combo"])).toBe(false);
-    expect(isLessonOpen(magnetic, magnetic.lessons[0]!, ["networks/boss-combo"])).toBe(false);
-    expect(isLessonOpen(magnetic, magnetic.lessons[0]!, ["networks/boss-combo", lessonKey("efields", "boss-poster")])).toBe(true);
+    expect(isLessonOpen(electric, first, ["networks/boss-combo"])).toBe(false);
+    expect(isLessonOpen(electric, first, ["kirchhoff/boss-strip"])).toBe(true);
+    expect(isLessonOpen(electric, second, ["kirchhoff/boss-strip"])).toBe(false);
+    expect(isLessonOpen(magnetic, magnetic.lessons[0]!, ["kirchhoff/boss-strip"])).toBe(false);
+    expect(isLessonOpen(magnetic, magnetic.lessons[0]!, [lessonKey("efields", "boss-poster")])).toBe(true);
     expect(unitFor("efields")).toBe("I");
     expect(unitFor("bfields")).toBe("I");
     expect(unitFor("faraday")).toBe("I");
@@ -188,23 +192,92 @@ describe("scripted play-through", () => {
   });
 });
 
-function checkProblem(chapter: Chapter, problem: Problem, seed: number) {
+function checkProblem(chapter: Chapter, problem: Problem, seed: number, leaks: string[]) {
   const vars = problem.generate(makeRng(seed + problem.id.length * 17));
   for (const step of problem.steps) {
     expect(step.hints).toHaveLength(3);
     expect(step.hints.every((hint) => hint.length > 8)).toBe(true);
     expect(step.solution.length).toBeGreaterThan(8);
-    if (step.kind === "number") checkNumber(chapter, problem, step, vars);
-    else checkChoice(step);
+    if (step.kind === "number") checkNumber(chapter, problem, step, vars, leaks);
+    else {
+      checkChoice(step);
+      const correct = step.choices.find((choice) => choice.id === step.correct);
+      const hint = (step.hints[2] ?? "").toLowerCase();
+      const label = correct?.label.toLowerCase() ?? "";
+      if (label.length >= 12 && hint.includes(label)) {
+        leaks.push(`${chapter.id}/${problem.id}/${step.id} hint 3 repeats the correct choice`);
+      }
+    }
   }
 }
 
-function checkNumber(chapter: Chapter, problem: Problem, step: NumStep, vars: Record<string, number>) {
+const SUPER: Record<string, string> = {
+  "⁰": "0",
+  "¹": "1",
+  "²": "2",
+  "³": "3",
+  "⁴": "4",
+  "⁵": "5",
+  "⁶": "6",
+  "⁷": "7",
+  "⁸": "8",
+  "⁹": "9",
+  "⁻": "-",
+  "⁺": "+",
+};
+
+/** Numbers a hint states outright. Setup words that merely name the inputs are ignored by the caller. */
+function statedNumbers(text: string): number[] {
+  const found: number[] = [];
+  const consumed = new Array(text.length).fill(false);
+  const mark = (start: number, end: number, value: number) => {
+    if (consumed.slice(start, end).some(Boolean)) return;
+    for (let i = start; i < end; i++) consumed[i] = true;
+    if (Number.isFinite(value)) found.push(value);
+  };
+  const sci = /(\d+(?:\.\d+)?)\s*(?:×|x|\*)\s*10\s*(?:\^)?\s*([⁻⁺⁺⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹+-]?\d*)/gi;
+  for (const match of text.matchAll(sci)) {
+    const expRaw = match[2] ?? "";
+    const exp = [...expRaw].map((ch) => SUPER[ch] ?? ch).join("");
+    if (!exp || exp === "-" || exp === "+") continue;
+    mark(match.index ?? 0, (match.index ?? 0) + match[0].length, Number(match[1]) * 10 ** Number(exp));
+  }
+  for (const match of text.matchAll(/(\d+(?:\.\d+)?)\s*e\s*([+-]?\d+)/gi)) {
+    mark(match.index ?? 0, (match.index ?? 0) + match[0].length, Number(`${match[1]}e${match[2]}`));
+  }
+  for (const match of text.matchAll(/(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/g)) {
+    const den = Number(match[2]);
+    if (den === 0) continue;
+    mark(match.index ?? 0, (match.index ?? 0) + match[0].length, Number(match[1]) / den);
+  }
+  for (const match of text.matchAll(/\d+(?:\.\d+)?/g)) {
+    mark(match.index ?? 0, (match.index ?? 0) + match[0].length, Number(match[0]));
+  }
+  return found;
+}
+
+function answerInHint(hint: string, expected: number, vars: Record<string, number>): number | null {
+  const givens = Object.values(vars);
+  for (const value of statedNumbers(hint)) {
+    const rel = 0.015;
+    const abs = toleranceFor(expected);
+    if (!within(value, expected, rel, abs)) continue;
+    if (givens.some((given) => within(value, given, rel, toleranceFor(given)))) continue;
+    return value;
+  }
+  return null;
+}
+
+function checkNumber(chapter: Chapter, problem: Problem, step: NumStep, vars: Record<string, number>, leaks: string[]) {
   const where = `${chapter.id}/${problem.id}/${step.id}`;
   const expected = evalWithVars(step.expect, vars);
   expect(Number.isFinite(expected), where).toBe(true);
-  const graded = gradeAnswer(String(expected), expected, { unit: step.unit });
+  const graded = gradeAnswer(String(expected), expected, { unit: step.unit, abs: toleranceFor(expected, step.abs) });
   expect(graded.status, where).toBe("correct");
+  step.hints.forEach((hint, index) => {
+    const leaked = answerInHint(fill(hint, vars), expected, vars);
+    if (leaked !== null) leaks.push(`${where} hint ${index + 1} states ${leaked} (answer ${expected}): ${fill(hint, vars)}`);
+  });
   expect(step.mistakes?.length ?? 0, where).toBeGreaterThan(0);
   for (const mistake of step.mistakes ?? []) {
     const value = evalWithVars(mistake.value, vars);

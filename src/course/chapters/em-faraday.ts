@@ -90,7 +90,7 @@ function fluxLesson(): Chapter["lessons"][number] {
         id: "flux",
         prompt: "Enter that flux. B = {B} T, A = {area} m², field in the plane of the loop.",
         unit: "Wb",
-        hints: ["The choice already named it.", "cos 90° = 0.", "The flux is 0."],
+        hints: ["The choice already named it.", "Cosine of a right angle contributes nothing.", "Enter the flux when that cosine contributes nothing."],
         solution: "Φ = BA cos 90° = 0 Wb. The values of B and A don't get a vote once the cosine is zero.",
         expect: "0",
         mistakes: [
@@ -664,7 +664,7 @@ function maxwellLesson(): Chapter["lessons"][number] {
         hints: [
           "This is the electric chapter, said in one line. Field lines began on plus and ended on minus.",
           "The source of E is charge.",
-          "Charges are the source of electric field.",
+          "Pick the sentence about charges, not about a field that is changing.",
         ],
         solution: "Gauss's law for electricity: charges source the electric field. No charge, and the lines that enter a region leave it. A point charge is the picture you already drew.",
         wrong: {
@@ -687,7 +687,7 @@ function maxwellLesson(): Chapter["lessons"][number] {
         hints: [
           "You computed N ΔΦ/Δt. Φ was magnetic flux. The result was a voltage, which is an electric field pushing charges around a wire.",
           "Changing B makes E.",
-          "A changing magnetic field makes an electric field.",
+          "Pick the sentence whose cause is a magnetic field that is changing.",
         ],
         solution: "Faraday: a changing magnetic field produces an electric field. The emf around a loop is minus the rate of change of magnetic flux. You have been using the size of that statement since the induction lesson.",
         wrong: {
@@ -709,7 +709,7 @@ function maxwellLesson(): Chapter["lessons"][number] {
         hints: [
           "Faraday already said changing B makes E. The mirror swaps the roles.",
           "Changing E makes B.",
-          "A changing electric field makes a magnetic field.",
+          "Pick the sentence whose cause is an electric field that is changing.",
         ],
         solution: "A changing electric field produces a magnetic field. That term is why a capacitor can have a magnetic field in its gap while it charges, even though no charge crosses the gap. It's also why the two fields can keep each other going, which is a light wave. The wave itself is a later course.",
         wrong: {
@@ -902,7 +902,7 @@ function bossLesson(): Chapter["lessons"][number] {
         hints: [
           "Open wires, no current, no opposing torque. Closed wires, current, torque.",
           "Lenz: the induced current opposes the change, and the change is your cranking.",
-          "Harder. The induced current opposes the crank.",
+          "The crank fights you, because the induced current opposes the motion.",
         ],
         solution: "Harder. The lit bulb is current in the coil, and that current fights the motion that created it. The joules in the light are the joules your arm added. Open the circuit and the fight disappears. That's the whole energy story of a generator, in one crank.",
         wrong: {

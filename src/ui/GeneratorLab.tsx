@@ -33,7 +33,7 @@ export function GeneratorLab() {
   const cursor = 36 + (angle / 360) * 250;
 
   return (
-    <section className="em-lab em-scope" data-unit="I" aria-label="A coil spinning in a magnetic field">
+    <section className="em-lab" data-unit="I" aria-label="A coil spinning in a magnetic field">
       <header className="em-lab-head">
         <p className="em-kicker">
           <span className="em-kicker-n">03</span> Generator picture

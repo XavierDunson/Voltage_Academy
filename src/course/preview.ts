@@ -1,7 +1,8 @@
 const EM_CHAPTERS = new Set(["efields", "bfields", "faraday"]);
 
-/** Dev preview for the field chapters. Not linked from the nav. */
+/** Dev preview for the field chapters. Not linked from the nav, and not in production builds. */
 export function emPreviewActive(): boolean {
+  if (!import.meta.env.DEV) return false;
   if (typeof window === "undefined") return false;
   try {
     if (window.localStorage.getItem("voltage-academy-preview") === "em") return true;

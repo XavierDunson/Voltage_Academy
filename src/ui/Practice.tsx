@@ -3,7 +3,7 @@ import type { ChoiceStep, Problem } from "../course/types";
 import { gradeAnswer, toleranceFor } from "../lib/answers";
 import { evalWithVars } from "../lib/expr";
 import { fill } from "../lib/format";
-import { progressStore, revealAllowed, starsForHints, xpForHints } from "../lib/progress";
+import { progressStore, solutionUnlocked, starsForHints, xpForHints } from "../lib/progress";
 import { freshSeed, makeRng } from "../lib/rng";
 import { Rich } from "./math";
 import { Schematic } from "./schematic";
@@ -12,10 +12,19 @@ export function Practice({
   lessonKey,
   problems,
   onClear,
+  gateSolution = false,
+  gateHints = false,
+  accentCheck = false,
 }: {
   lessonKey: string;
   problems: Problem[];
   onClear: () => void;
+  /** Chapter 5 and the field chapters: the solution stays shut until the learner has tried once, and opening it spends the problem's star (no XP). */
+  gateSolution?: boolean;
+  /** Field chapters: hints stay shut until the learner has tried once. */
+  gateHints?: boolean;
+  /** The one accent pill in the view. Other buttons stay ink. */
+  accentCheck?: boolean;
 }) {
   const [seed, setSeed] = useState(() => freshSeed());
   const [problemIndex, setProblemIndex] = useState(0);
@@ -87,7 +96,12 @@ export function Practice({
       setTone("wrong");
       return;
     }
-    const graded = gradeAnswer(input, expected, { unit: step.unit, abs: toleranceFor(expected, step.abs) }, mistakes);
+    const graded = gradeAnswer(
+      input,
+      expected,
+      gateHints ? { unit: step.unit, abs: toleranceFor(expected, step.abs) } : { unit: step.unit },
+      mistakes,
+    );
     if (graded.status === "correct") {
       setFeedback("That's the one.");
       setTone("good");
@@ -111,21 +125,28 @@ export function Practice({
   }
 
   function openHint() {
+    if (gateHints && attempts < 1) return;
     if (hints >= 3) return;
     setHints((n) => n + 1);
     progressStore.noteHint();
   }
 
   function showSolution() {
-    if (!revealAllowed(attempts)) return;
+    if (!solutionUnlocked(attempts, gateSolution)) {
+      setFeedback("Try an answer once before the solution opens. A guess counts.");
+      setTone("wrong");
+      return;
+    }
     setRevealed(true);
     setVoided(true);
     progressStore.noteReveal();
-    setFeedback("Solution's open. That spends the stars for this problem, so it pays no XP. You can still continue, or take new numbers and solve it yourself.");
+    setFeedback(
+      gateSolution
+        ? "Solution's open. That spends this problem's star: no XP. You can continue, or take new numbers and solve it yourself."
+        : "Solution's open. This problem won't pay XP. You can still continue, or take new numbers and solve it yourself.",
+    );
     setTone("wrong");
   }
-
-  const stars = starsForHints(hints, revealed);
 
   if (cleared) {
     return (
@@ -151,6 +172,7 @@ export function Practice({
     );
   }
 
+  const stars = starsForHints(hints, revealed);
   return (
     <section className="practice">
       <header className="practice-head">
@@ -158,10 +180,12 @@ export function Practice({
           {problem.title} · step {stepIndex + 1} of {problem.steps.length}
         </p>
         <h3>{problem.title}</h3>
-        <p className="stars" aria-label={`${stars} of 3 stars`}>
-          {"★".repeat(stars)}
-          {"☆".repeat(3 - stars)}
-        </p>
+        {gateHints ? (
+          <p className="stars" aria-label={`${stars} of 3 stars`}>
+            {"★".repeat(stars)}
+            {"☆".repeat(3 - stars)}
+          </p>
+        ) : null}
         <Rich text={fill(problem.intro, vars)} />
       </header>
       {schematic ? <Schematic spec={schematic} /> : null}
@@ -174,14 +198,14 @@ export function Practice({
             Your answer
             <input value={input} onChange={(event) => setInput(event.target.value)} inputMode="decimal" autoComplete="off" placeholder={step.unit ? `number in ${step.unit}` : "number"} />
           </label>
-          <button type="submit" className="btn primary">
+          <button type="submit" className={accentCheck ? "btn accent" : "btn primary"}>
             Check
           </button>
         </form>
       ) : (
         <div className="choices">
           {shuffled(step, seed, stepIndex).map((choice) => (
-            <button key={choice.id} type="button" className="choice" onClick={() => choose(step, choice.id)}>
+            <button key={choice.id} type="button" className="choice" data-choice={choice.id} onClick={() => choose(step, choice.id)}>
               {fill(choice.label, vars)}
             </button>
           ))}
@@ -193,11 +217,11 @@ export function Practice({
         </p>
       ) : null}
       <div className="hint-row">
-        <button type="button" className="btn ghost" onClick={openHint} disabled={hints >= 3}>
+        <button type="button" className="btn ghost" onClick={openHint} disabled={hints >= 3 || (gateHints && attempts < 1)}>
           Hint {Math.min(hints + 1, 3)}
         </button>
-        <button type="button" className="btn danger-quiet" onClick={showSolution} disabled={!revealAllowed(attempts)}>
-          Show me the solution
+        <button type="button" className="btn danger-quiet" onClick={showSolution} disabled={!solutionUnlocked(attempts, gateSolution)}>
+          {gateSolution ? "Show me (spends the star)" : "Show me the solution"}
         </button>
         <button
           type="button"
@@ -223,7 +247,11 @@ export function Practice({
           ))}
         </ol>
       ) : (
-        <p className="hint-note">Hints narrow it down: how to think, which rule, then the setup. Each one lowers the stars. Show me stays shut until you try an answer, and opening it spends the stars left on this problem.</p>
+        <p className="hint-note">
+          {gateHints
+            ? "Try an answer before a hint. Hints then go from a nudge, to the rule, to the setup. Each one pays less XP. Show me, after a try, spends the star."
+            : "Hints narrow it down. The first is how to think, the second names the rule, the third sets up the arithmetic. Each one pays less XP."}
+        </p>
       )}
       {revealed ? (
         <div className="solution">

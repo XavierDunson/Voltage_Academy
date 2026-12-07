@@ -1,11 +1,13 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { NavLink, Link, useParams } from "react-router-dom";
 import { CHAPTERS, findLesson, isLessonOpen, lessonKey, lockHint, playableLessons } from "../course/catalog";
+import { KIRCHHOFF_BOSS_BONUS, KIRCHHOFF_FOOTER } from "../course/chapters/kirchhoff";
 import { COMPANION_LINE, emPreviewActive } from "../course/preview";
 import type { ToolId } from "../course/types";
 import { levelFor, progressStore } from "../lib/progress";
 import { useProgress } from "./progress-hook";
 import { Art, Badge, Logo } from "./art";
+import { KirchhoffBadge } from "./kirchhoff-art";
 import { Rich, Tex } from "./math";
 import { Practice } from "./Practice";
 import { Workbench } from "./Workbench";
@@ -74,7 +76,7 @@ export function Landing() {
           <p className="kicker">A companion for intro EE and precalc</p>
           <h1>Learn the circuit by building the step before it.</h1>
           <p className="lede">
-            Voltage Academy is practice for the course you're already in. Units, Ohm's law, power, and series-parallel networks, with the math introduced at the moment the circuit needs it. College is still where you show up, argue, and get stuck with other people. This is where the homework starts to feel like yours.
+            Voltage Academy is practice for the course you're already in. Units, Ohm's law, power, series-parallel networks, and Kirchhoff's laws, with the math introduced at the moment the circuit needs it. College is still where you show up, argue, and get stuck with other people. This is where the homework starts to feel like yours.
           </p>
           <div className="hero-actions">
             <Link className="btn primary" to="/path">
@@ -113,7 +115,7 @@ export function PathPage() {
         <p className="kicker">The path</p>
         <h1>Chapters in the order a first circuits course usually meets them.</h1>
         <p>
-          Chapters 1–4 are built, and so are the field chapters at the end of the path. You play a chapter in order: each lesson opens the next, and the boss opens the next chapter that has one. Outlines in between can be read now. The order is one list, so a program can restack it.
+          Chapters 1–5 are built, and so are the field chapters at the end of the path. You play a chapter in order: each lesson opens the next, and the boss opens the next chapter that has one. Outlines in between can be read now. The order is one list, so a program can restack it.
         </p>
       </header>
       {emPreviewActive() ? (
@@ -217,16 +219,42 @@ export function LessonPage() {
     const ready = (!needsProblems || problemsDone) && (!needsBench || benchDone) && (!needsTool || toolDone);
     if (!ready) return;
     progressStore.completeLesson(lessonKey(chapter.id, lesson.id), lesson.boss ? chapter.id : undefined);
+    if (lesson.boss && chapter.id === "kirchhoff") {
+      progressStore.award(`${lessonKey(chapter.id, lesson.id)}:boss-bonus`, KIRCHHOFF_BOSS_BONUS);
+    }
   }, [problemsDone, benchDone, toolDone, stored, chapter, lesson]);
 
+  const keeper = chapter.id === "kirchhoff";
+  const field = unitFor(chapter.id) === "I";
   return (
-    <article className="lesson">
+    <article className="lesson" data-chapter={chapter.id} data-unit={keeper ? unitFor(chapter.id) : undefined}>
+      <div className={keeper ? "lesson-read" : undefined}>
       <p className="kicker">
-        <Link to="/path">Path</Link> · Chapter {chapter.number} · {lesson.minutes ? `${lesson.minutes} min` : "outline"}
+        {keeper ? (
+          <>
+            <span className="kicker__n">{String(chapter.number).padStart(2, "0")}</span>
+            <Link to="/path">Path</Link>
+            {lesson.minutes ? ` · ${lesson.minutes} min` : ""}
+          </>
+        ) : (
+          <>
+            <Link to="/path">Path</Link> · Chapter {chapter.number} · {lesson.minutes ? `${lesson.minutes} min` : "outline"}
+          </>
+        )}
       </p>
       <h1>{lesson.title}</h1>
       <p className="lede">{lesson.summary}</p>
-      <div className="notebook">
+      {keeper && lesson.id === "kcl" ? (
+        <p className="k5-review">
+          Already practiced, and not repeated here: <Link to="/learn/networks/series">series, one current</Link>
+          {" · "}
+          <Link to="/learn/networks/parallel">parallel, one voltage</Link>
+          {" · "}
+          <Link to="/learn/networks/combo">combinations</Link>
+        </p>
+      ) : null}
+      </div>
+      <div className="notebook" data-unit={field ? "I" : undefined}>
         {lesson.blocks?.map((block, index) => {
           if (block.type === "art" && block.art) return <Art key={index} name={block.art} />;
           if (block.type === "math" && block.tex) return <Tex key={index} tex={block.tex} display />;
@@ -253,11 +281,28 @@ export function LessonPage() {
         {lesson.viz ? <EmLab viz={lesson.viz} /> : null}
         {lesson.tool ? <ToolSlot tool={lesson.tool} onSolved={() => setToolDone(true)} /> : null}
         {lesson.problems ? (
-          <Practice lessonKey={lessonKey(chapter.id, lesson.id)} problems={lesson.problems} onClear={() => setProblemsDone(true)} />
+          <Practice
+            lessonKey={lessonKey(chapter.id, lesson.id)}
+            problems={lesson.problems}
+            onClear={() => setProblemsDone(true)}
+            gateSolution={keeper || field}
+            gateHints={field}
+            accentCheck={keeper}
+          />
         ) : null}
         {lesson.bench ? <Workbench missionId={lesson.bench} onPass={() => setBenchDone(true)} /> : null}
-        {lesson.boss && (stored || problemsDone) ? (
-          <section className={unitFor(chapter.id) === "I" ? "badge-award em-scope" : "badge-award"} data-unit={unitFor(chapter.id)} aria-label="Chapter badge">
+        {stored && keeper && lesson.boss ? (
+          <section className="k5-award" aria-label="Kirchhoff's Keeper">
+            <KirchhoffBadge />
+            <div>
+              <p className="kicker">Badge · {progress.xp} XP</p>
+              <h2>Kirchhoff's Keeper</h2>
+              <p>The strip agrees with the probe. The boss bonus is on your XP, and the badge stays under Progress on this browser.</p>
+            </div>
+          </section>
+        ) : null}
+        {field && lesson.boss && (stored || problemsDone) ? (
+          <section className="badge-award" aria-label="Chapter badge">
             <Badge id={chapter.id} />
             <div>
               <p className="kicker">Chapter badge</p>
@@ -268,7 +313,8 @@ export function LessonPage() {
         ) : null}
         {stored ? <p className="feedback good">This lesson is on your record. New numbers are still worth XP.</p> : null}
       </div>
-      <p className="companion-foot">{COMPANION_LINE}</p>
+      {keeper ? <p className="k5-foot">{KIRCHHOFF_FOOTER}</p> : null}
+      {field ? <p className="companion-foot">{COMPANION_LINE}</p> : null}
     </article>
   );
 }
@@ -312,7 +358,7 @@ export function ProgressPage() {
         {CHAPTERS.filter((chapter) => progress.badges.includes(chapter.id)).map((chapter) => (
           <figure key={chapter.id}>
             <Badge id={chapter.id} />
-            <figcaption>{chapter.badge ?? chapter.title}</figcaption>
+            <figcaption>{chapter.badge ?? (chapter.id === "kirchhoff" ? "Kirchhoff's Keeper" : chapter.title)}</figcaption>
           </figure>
         ))}
         {progress.badges.length === 0 ? <p>Boss badges show up here after a chapter is cleared without skipping the boss.</p> : null}
@@ -382,7 +428,7 @@ export function AboutPage() {
           ))}
         </tbody>
       </table>
-      <p>Chapter order is the array in <code>src/course/catalog.ts</code>. A later pass can restack it for a program's sequence without renaming lessons or wiping saved progress.</p>
+      <p>Chapter order is the array in <code>src/course/catalog.ts</code>. A later pass can restack it for a specific program without renaming lessons or wiping saved progress.</p>
     </div>
   );
 }

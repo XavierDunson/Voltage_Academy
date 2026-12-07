@@ -99,7 +99,7 @@ export function ChargeLab({ emphasize = "field" }: { emphasize?: "field" | "pote
   const pp = toSvg(probe.x, probe.y);
 
   return (
-    <section className="em-lab em-scope" data-unit="I" aria-label="Draggable charges and the field they make">
+    <section className="em-lab" data-unit="I" aria-label="Draggable charges and the field they make">
       <header className="em-lab-head">
         <p className="em-kicker">
           <span className="em-kicker-n">01</span> Field picture

@@ -1,8 +1,7 @@
-/* Scoped design tokens for new electromagnetics UI.
-   Names match the project tokens so a later reskin can adopt them.
-   They are not on :root, so the rest of the app keeps its current theme. */
+/* Design tokens. Applied on a unit wrapper so the rest of the app keeps its
+   current theme until the global reskin. Names match the design system. */
 
-.em-scope {
+[data-unit] {
   --paper: #f1eadc;
   --paper-hi: #fbf7ee;
   --paper-lo: #e8dfcc;
@@ -12,9 +11,9 @@
   --ink-3: rgba(29, 27, 22, 0.62);
   --rule: rgba(29, 27, 22, 0.16);
   --rule-soft: rgba(29, 27, 22, 0.09);
-  --accent: #5b5fc7;
-  --accent-ink: #5458b9;
-  --accent-soft: rgba(91, 95, 199, 0.1);
+  --accent: #0d7d8a;
+  --accent-ink: #0b6d79;
+  --accent-soft: rgba(13, 125, 138, 0.1);
   --on-accent: #fffdf7;
   --ok: #2c7a4b;
   --ok-soft: rgba(44, 122, 75, 0.12);
@@ -26,178 +25,33 @@
   --hint-soft: rgba(201, 161, 74, 0.16);
   --code-bg: #211f1a;
   --code-ink: #ece5d6;
+  --tip-bg: rgba(29, 27, 22, 0.94);
+  --k-pwr: #c8402f;
+  --k-gnd: #2b2823;
+  --k-sig: #2f6fb5;
+  --k-ana: #2e8b57;
+  --k-ctl: #d9822b;
+  --k-nc: #9a958a;
   --serif: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Consolas, monospace;
+  --gutter: clamp(16px, 3.4vw, 48px);
   --frost-bg: rgba(250, 246, 238, 0.8);
-  --frost-blur: blur(22px) saturate(1.25);
   --frost-edge: rgba(255, 255, 255, 0.62);
   --frost-shadow: 0 0 0 1px rgba(29, 27, 22, 0.07), 0 1px 0 rgba(255, 255, 255, 0.75) inset, 0 24px 46px -26px rgba(40, 28, 10, 0.55), 0 3px 10px -4px rgba(40, 28, 10, 0.2);
-  color: var(--ink);
-  font-family: var(--sans);
-  background: var(--paper-hi);
-  border: 1px solid var(--rule);
-  border-radius: 22px;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 30px 60px -48px rgba(70, 50, 20, 0.55);
+  --raised-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 30px 60px -48px rgba(70, 50, 20, 0.55);
+  --stage-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 40px 70px -50px rgba(70, 50, 20, 0.6), 0 4px 14px -8px rgba(70, 50, 20, 0.25);
+  color-scheme: light;
 }
 
-.em-scope.em-badge-wrap,
-.em-scope.art-frame {
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-  border-radius: 0;
+[data-unit="B"] {
+  --accent: #b8542a;
+  --accent-ink: #a14924;
+  --accent-soft: rgba(184, 84, 42, 0.1);
 }
 
-.em-sheet { fill: var(--paper-hi); }
-.em-grid { stroke: var(--rule-soft); stroke-width: 1; }
-.em-ink { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.em-on { fill: none; stroke: var(--on-accent); stroke-width: 1.8; stroke-linecap: round; }
-.em-bad { fill: none; stroke: var(--bad); stroke-width: 2; stroke-linecap: round; }
-.em-accent { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.em-dim { fill: none; stroke: var(--ink); stroke-opacity: 0.28; stroke-width: 1.4; stroke-linecap: round; }
-.em-fill-accent { fill: var(--accent); }
-.em-fill-bad { fill: var(--bad); }
-.em-fill-paper { fill: var(--paper-hi); }
-.em-card { fill: var(--paper-hi); stroke: var(--rule); }
-.em-fill-ink { fill: var(--ink); }
-.em-fill-on { fill: var(--on-accent); font-family: var(--mono); font-size: 12px; }
-.em-bad-ink { fill: var(--bad-ink); font-family: var(--mono); font-size: 12px; }
-.em-probe { fill: var(--paper-hi); stroke: var(--ink); stroke-width: 2; }
-.em-label {
-  fill: var(--ink);
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.06em;
-}
-.em-chip { fill: var(--paper-hi); stroke: var(--ink); stroke-width: 1; }
-.em-chip-num {
-  fill: var(--accent-ink);
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 600;
-}
-.em-leader { stroke: var(--ink); stroke-width: 1.5; }
-.em-dot { fill: var(--accent); }
-.medal-ring { fill: none; stroke: var(--accent-ink); stroke-width: 2.5; }
-.medal-face { fill: var(--paper-hi); }
-
-.em-kicker {
-  margin: 0;
-  font-family: var(--mono);
-  font-weight: 500;
-  font-size: 12px;
-  line-height: 1.3;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
-.em-kicker-n { color: var(--accent-ink); }
-.em-kicker-n::after {
-  content: "";
-  display: inline-block;
-  width: 26px;
-  height: 1px;
-  margin: 0 12px;
-  vertical-align: middle;
-  background: currentColor;
-  opacity: 0.55;
-}
-.em-lab-head h2 {
-  margin: 0.35rem 0 0.4rem;
-  font-family: var(--serif);
-  font-weight: 500;
-  font-size: clamp(22px, 2.2vw, 30px);
-  line-height: 1.12;
-  letter-spacing: -0.01em;
-  color: var(--ink);
-}
-.em-lab-head p { margin: 0; color: var(--ink-2); max-width: 62ch; }
-.em-lab { margin: 1.1rem 0; padding: 1rem 1rem 1.1rem; }
-.em-stage {
-  background: radial-gradient(120% 90% at 50% 38%, var(--paper-hi) 0%, var(--paper) 55%, var(--paper-lo) 100%);
-  border: 1px solid var(--rule);
-  border-radius: 22px;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 40px 70px -50px rgba(70, 50, 20, 0.6), 0 4px 14px -8px rgba(70, 50, 20, 0.25);
-  overflow: hidden;
-}
-.em-controls { display: flex; flex-wrap: wrap; gap: 0.8rem 1rem; align-items: end; margin: 0.9rem 0; }
-.em-lab label { color: var(--ink-2); font-size: 13.5px; min-width: 12rem; min-height: 44px; }
-.em-lab input[type="range"] {
-  width: 100%;
-  accent-color: var(--accent);
-  background: transparent;
-  border: 0;
-  padding: 0.6rem 0;
-  min-width: 10rem;
-  min-height: 44px;
-}
-.em-svg { width: 100%; height: auto; display: block; }
-.em-split { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
-.em-readout {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.8rem 1.4rem;
-  margin: 0.8rem 0 0;
-  background: var(--code-bg);
-  color: var(--code-ink);
-  border-radius: 18px;
-  padding: 0.8rem 1rem;
-}
-.em-readout div { min-width: 8rem; }
-.em-readout dt {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--code-ink);
-  opacity: 0.72;
-}
-.em-readout dd {
-  margin: 0.15rem 0 0;
-  font-family: var(--serif);
-  font-weight: 500;
-  font-size: 1.45rem;
-  color: var(--code-ink);
-}
-.em-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 38px;
-  padding: 0 15px;
-  border-radius: 999px;
-  background: var(--ink);
-  color: var(--paper-hi);
-  border: 1px solid var(--ink);
-  font-weight: 600;
-  cursor: pointer;
-}
-.em-btn:hover { background: var(--ink-hover); border-color: var(--ink-hover); }
-.em-btn-accent {
-  background: var(--accent-ink);
-  border-color: var(--accent-ink);
-  color: var(--on-accent);
-}
-.em-btn-accent:hover { filter: brightness(1.08); }
-.em-scope :focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
-.em-scope.badge-award {
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-  margin-top: 1.2rem;
-  padding: 1rem 1.1rem;
-  background: var(--paper-hi);
-  color: var(--ink);
-}
-.em-scope.badge-award h2 { font-family: var(--serif); font-weight: 500; color: var(--ink); }
-.em-scope.badge-award p { color: var(--ink-2); }
-
-@media (max-width: 800px) {
-  .em-split { grid-template-columns: 1fr; }
-  .em-scope.badge-award { align-items: flex-start; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .em-scope, .em-scope * { transition: none !important; animation: none !important; }
+[data-unit="I"] {
+  --accent: #5b5fc7;
+  --accent-ink: #5458b9;
+  --accent-soft: rgba(91, 95, 199, 0.1);
 }

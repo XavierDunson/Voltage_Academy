@@ -1,3 +1,4 @@
+import { KIRCHHOFF_MISSIONS } from "./chapters/kirchhoff-missions";
 import { buildAndSolve, part, type BenchResult, type Part, type Wire } from "../lib/bench";
 
 export interface Mission {
@@ -145,6 +146,7 @@ export const MISSIONS: Record<string, Mission> = {
       return { ok: true, message: `At one time constant the capacitor is at ${vc.toFixed(2)} V. That's the 63% you can get from 1 − e⁻¹ without a solver.` };
     },
   },
+  ...KIRCHHOFF_MISSIONS,
 };
 
 export function presetResult(mission: Mission): BenchResult | { ok: false; error: string } {

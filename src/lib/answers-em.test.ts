@@ -36,6 +36,8 @@ describe("field-chapter units", () => {
       expect(parsed.si).toBeCloseTo(5e-9);
       expect(parsed.unit).toBeNull();
     }
+    expect(gradeAnswer("8 milliweber", 0.008, { unit: "Wb" }).status).toBe("correct");
+    expect(gradeAnswer("8 milliwebers", 0.008, { unit: "Wb" }).status).toBe("correct");
     expect(gradeAnswer("9 V", 9, { unit: "V" }).status).toBe("correct");
     expect(gradeAnswer("4.7 kΩ", 4700, { unit: "Ω" }).status).toBe("correct");
   });

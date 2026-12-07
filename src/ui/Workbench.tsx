@@ -367,7 +367,16 @@ function PartView({
           />
         );
       })}
-      {reading && Math.abs(reading.current) > 1e-7 ? (
+      {item.label ? (
+        <text x={center.x} y={center.y - 30} textAnchor="middle" className="meter-label">
+          {item.label}
+        </text>
+      ) : null}
+      {reading && item.kind === "voltmeter" ? (
+        <text x={center.x} y={center.y + 28} textAnchor="middle" className="meter-label">
+          {formatQty(reading.voltage, "V")}
+        </text>
+      ) : reading && (item.kind === "ammeter" || Math.abs(reading.current) > 1e-7) ? (
         <text x={center.x} y={center.y + 28} textAnchor="middle" className="meter-label">
           {formatQty(reading.current, "A")}
         </text>

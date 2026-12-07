@@ -16,7 +16,7 @@ export function WireLab() {
   });
 
   return (
-    <section className="em-lab em-scope" data-unit="I" aria-label="Magnetic field of a long straight wire">
+    <section className="em-lab" data-unit="I" aria-label="Magnetic field of a long straight wire">
       <header className="em-lab-head">
         <p className="em-kicker">
           <span className="em-kicker-n">02</span> Wire picture

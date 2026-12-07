@@ -18,6 +18,8 @@ export interface Part {
   closed: boolean;
   /** LED forward drop. Ignored for other parts. */
   vf: number;
+  /** Short name drawn on the bench, such as "lamp" or "probe". */
+  label?: string;
 }
 
 export interface Wire {

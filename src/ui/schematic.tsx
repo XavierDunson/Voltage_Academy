@@ -1,8 +1,10 @@
 import type { SchematicSpec } from "../course/types";
 import { formatQty } from "../lib/format";
 import { Battery, Resistor } from "./art";
+import { isLabSchematic, LabSchematic } from "./lab-schematic";
 
 export function Schematic({ spec }: { spec: SchematicSpec }) {
+  if (isLabSchematic(spec.kind)) return <LabSchematic spec={spec} />;
   return (
     <figure className="schematic">
       <svg viewBox="0 0 640 220" role="img" aria-label="Circuit diagram for this problem">

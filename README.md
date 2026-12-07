@@ -4,9 +4,9 @@ A browser companion for a first electrical-engineering course, written for someo
 
 **Design rules:** every UI change must follow [DESIGN.md](DESIGN.md), the project's hard design ruleset.
 
-Chapters 1–4 are playable: units, Ohm's law, power, and series-parallel networks, each with short readings, step-by-step problems, hints, and a boss. Later chapters are outlines, plus playable tools for the unit circle, polar form, De Moivre, and an RC charging curve. The electricity and magnetism chapters at the end of the path are playable too: electric fields and potential, magnetic fields, and changing fields (Faraday, Lenz, generators, transformers, and Maxwell's four laws as a story). They use draggable field pictures instead of the circuit bench. Progress, XP, levels, and the daily streak stay in `localStorage`.
+Chapters 1–5 are playable: units, Ohm's law, power, series-parallel networks, and Kirchhoff's laws (KCL, KVL, and the voltage and current dividers those laws explain). Each has short readings, step-by-step problems, hints, and a boss. Later chapters are outlines, plus playable tools for the unit circle, polar form, De Moivre, and an RC charging curve. The electricity and magnetism chapters at the end of the path are playable too: electric fields and potential, magnetic fields, and changing fields (Faraday, Lenz, generators, transformers, and Maxwell's four laws as a story). They use draggable field pictures instead of the circuit bench. Progress, XP, levels, and the daily streak stay in `localStorage`.
 
-Those field chapters stay locked behind the earlier bosses. Visit `/#/preview` (or open the app with `?preview=em`) to unlock them in this browser for review. That switch is not in the menu.
+Those field chapters stay locked behind the earlier bosses. In a dev build, visit `/#/preview` (or open the app with `?preview=em`) to unlock them in this browser for review. That switch is not in the menu, and it is absent from production builds.
 
 The unit-circle explorer, polar converter, De Moivre roots, and polar grapher are based on Xavier's original [unit_circle_polar](https://github.com/XavierDunson/unit_circle_polar). The oblique-triangle practice, including the ambiguous SSA case, is based on Xavier's original Oblique Triangle Builder. Both were private desktop or single-file tools. This repo ports the ideas and the math into TypeScript and SVG. It does not include those repositories' other files.
 
@@ -65,9 +65,7 @@ A playable lesson looks like this:
 
 ## Tests
 
-`npm test` covers the nodal solver (series, parallel, combination, switches, current sources), RC charging and discharge against the exponential, answer checking with units and prefixes, De Moivre, the triangle cases including ambiguous SSA, the workbench netlist, and the field-chapter solvers (Coulomb, potential, capacitance, long-wire field, Faraday, generators, transformers) plus a scripted play-through of those chapters.
-
-Placeholder art for the field chapters is described in `art-briefs/`. The drawings in the app are stand-ins, original and unbranded, ready to swap.
+`npm test` covers the nodal solver (series, parallel, combination, switches, current sources), KCL/KVL and the divider rules, RC charging and discharge against the exponential, answer checking with units and prefixes, De Moivre, the triangle cases including ambiguous SSA, the workbench netlist, and the field-chapter solvers (Coulomb, potential, capacitance, long-wire field, Faraday, generators, transformers) plus a scripted play-through of those chapters. Chapter 5 lives in `src/course/chapters/kirchhoff.ts`. Its illustrations are the SVG files in `public/art/chapter-05/`, described in `art-briefs/chapter-05.md`. Placeholder art for the field chapters is described in `art-briefs/chapter-35.md` and the two chapters after it.
 
 ## License
 

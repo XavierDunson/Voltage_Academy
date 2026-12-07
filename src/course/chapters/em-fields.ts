@@ -23,8 +23,8 @@ function coulombLesson(): Chapter["lessons"][number] {
         unit: "",
         hints: [
           "The exponent's sign decides whether this constant is huge or tiny. The force between ordinary charges is not tiny, so the constant is huge.",
-          "k = 9 × 10⁹.",
-          "Type 9e9.",
+          "k is nine times ten to a positive ninth power. The exponent is not negative.",
+          "Write a 9, then e, then a positive exponent of nine.",
         ],
         solution: "k = 9.00×10⁹ N·m²/C². The real constant is 8.99×10⁹. We round to 9.00×10⁹ so the arithmetic stays honest and readable.",
         expect: "9e9",
@@ -62,7 +62,7 @@ function coulombLesson(): Chapter["lessons"][number] {
         hints: [
           "Only the distance changed, and distance is squared in the denominator. Farther means weaker.",
           "New r is 2r. The denominator becomes (2r)² = 4 r², so the force is quartered.",
-          "The factor is 1/4.",
+          "The new denominator is four times the old one, so the force gets that many times smaller.",
         ],
         solution: "(2r)² = 4 r², and that 4 is in the denominator. The force becomes 1/4 of what it was. Inverse-square is harsher than inverse.",
         expect: "1/4",
@@ -98,7 +98,7 @@ function coulombLesson(): Chapter["lessons"][number] {
         hints: [
           "Same sign is a shove. This pair is not the same sign.",
           "Opposite charges attract. The magnitude formula still uses the absolute values.",
-          "They pull toward each other.",
+          "The force points along the line joining them, and it points inward.",
         ],
         solution: "Opposite charges attract. The absolute values go into F = k|q1 q2|/r². The signs are the sentence you say afterward: toward, not away.",
         wrong: {
@@ -131,8 +131,8 @@ function coulombLesson(): Chapter["lessons"][number] {
         unit: "",
         hints: [
           "The force is proportional to each charge. Both of them doubled.",
-          "2 × 2 = 4. The r² in the denominator didn't change.",
-          "The factor is 4.",
+          "Each charge contributes a doubling, and the force uses the product of the charges.",
+          "The two doublings multiply, and the distance did not change.",
         ],
         solution: "F is proportional to q1 q2. Doubling both charges multiplies the product by 4, so the force quadruples.",
         expect: "4",
@@ -521,7 +521,7 @@ function fieldLesson(): Chapter["lessons"][number] {
         id: "net",
         prompt: "Enter the net field, in N/C.",
         unit: "NC",
-        hints: ["You already decided they cancel.", "Equal and opposite.", "The number is 0."],
+        hints: ["You already decided they cancel.", "Equal and opposite.", "Enter what is left when equal arrows oppose."],
         solution: "E_net = 0 N/C. Each charge still makes a field of kq/r². The sum of those two arrows is zero. Don't report kq/r² as if the other charge had left.",
         expect: "0",
         mistakes: [
@@ -678,7 +678,7 @@ function potentialLesson(): Chapter["lessons"][number] {
         hints: [
           "Add the two numbers you have, signs included.",
           "A number plus its negative is zero.",
-          "The total is 0 V.",
+          "A number plus its own negative cancels. Enter what is left.",
         ],
         solution: "V = kq/r + (−kq/r) = 0. The field at this same spot was not zero. Potential is not 'the field, but a scalar.' It is a different quantity, and it can vanish where the field does not.",
         expect: "0",
@@ -708,7 +708,7 @@ function potentialLesson(): Chapter["lessons"][number] {
         hints: [
           "Milli means a thousandth. The field formula wants meters.",
           "meters = millimeters / 1000.",
-          "{gapMm} × 10⁻³.",
+          "Divide the millimeter count by one thousand.",
         ],
         solution: "{gapMm} mm = {gapMm}×10⁻³ m. Leaving the gap in millimeters makes the field a thousand times too small.",
         expect: "gapMm / 1000",
@@ -785,7 +785,7 @@ function capacitorLesson(): Chapter["lessons"][number] {
         hints: [
           "A centimeter is 0.01 m, so a square centimeter is 0.01 × 0.01 square meters.",
           "1 cm² = 10⁻⁴ m².",
-          "Multiply {areaCm} by 10⁻⁴.",
+          "Multiply the square-centimeter count by ten to the minus four.",
         ],
         solution: "{areaCm} cm² = {areaCm}×10⁻⁴ m². Dividing by 100 would be right for a length in centimeters, not for an area.",
         expect: "areaCm * 1e-4",
@@ -1014,7 +1014,7 @@ function bossLesson(): Chapter["lessons"][number] {
         hints: [
           "Nothing about the charges changed. Only r, and r is squared.",
           "(2r)² = 4 r² in the denominator.",
-          "The factor is 1/4.",
+          "The new denominator is four times the old one, so the force gets that many times smaller.",
         ],
         solution: "Twice as far, a quarter of the force. That's why a poster that survives a brush of a sleeve lets go if you peel it out even a little. Inverse-square is the whole story of 'almost stuck, then suddenly not.'",
         expect: "1/4",

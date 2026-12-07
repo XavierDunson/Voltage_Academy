@@ -2,6 +2,7 @@ import type { Rng } from "../lib/rng";
 import { electricChapter } from "./chapters/em-fields";
 import { faradayChapter } from "./chapters/em-faraday";
 import { magneticChapter } from "./chapters/em-magnetic";
+import { kirchhoffChapter } from "./chapters/kirchhoff";
 import { emPreviewUnlocks } from "./preview";
 import type { Chapter, Lesson } from "./types";
 
@@ -1350,17 +1351,13 @@ export const CHAPTERS: Chapter[] = [
       },
     ],
   },
-  outlineChapter(5, "dividers", "Dividers", "divider", "Intro DC circuits, right after series-parallel", ["Voltage divider", "Loaded divider", "Current divider"], "Use the series and parallel results as formulas you can aim, not just compute.", [
-    ["Voltage divider", "Why Vout = Vin·R2/(R1+R2), from the series current you already know.", "What a load does to that voltage, and why the unloaded formula is a special case."],
-    ["Current divider", "How current splits in inverse proportion to resistance.", "A check that the branch currents still add to the total."],
-    ["Boss: aim a divider", "Pick resistors for a target output from a real battery voltage.", "Say what changes when a load is attached."],
-  ]),
-  outlineChapter(6, "kirchhoff", "Kirchhoff and linear systems", "kvl", "DC circuits, mesh and nodal chapters. College algebra or precalc: systems of equations.", ["KVL", "KCL", "Substitution and elimination", "A first matrix"], "Two or three unknowns, written as a system, solved without guessing.", [
-    ["KCL at a node", "Current in equals current out, and why that's charge conservation.", "Write one equation at a node with three branches."],
-    ["KVL around a loop", "The sum of voltage rises and drops around a closed loop is zero.", "Pick a direction and keep the signs."],
-    ["Two loops by elimination", "Substitution, then elimination, on a 2×2 system.", "Check the answer by putting it back into both equations."],
-    ["Three unknowns, and a matrix preview", "The same elimination written as rows.", "What a matrix is doing, without pretending this is a linear-algebra course."],
-    ["Boss: a two-source circuit", "Solve a circuit with two batteries.", "Report both loop currents and one node voltage."],
+  kirchhoffChapter,
+  outlineChapter(6, "linear-systems", "Linear systems", "kvl", "DC circuits, after one-unknown junctions and loops. Algebra of two equations at a time.", ["Substitution", "Elimination", "A first matrix"], "Two or three unknowns, written as a system, solved without guessing.", [
+    ["KCL with more than one unknown", "One node and one unknown is already done. Here two node voltages show up together.", "Each branch current is a voltage difference over a resistance."],
+    ["Two loops that share a resistor", "KVL on each loop. The shared resistor sees both loop currents.", "Keep the signs from the loop-walking chapter."],
+    ["Substitution, then elimination", "Solve one equation for a letter and put it into the other.", "Check by putting the pair back into both equations."],
+    ["The same work, written as rows", "What a matrix is doing, without turning this into a linear-algebra course.", "Why a later pass writes the pattern instead of the letters."],
+    ["Boss: two sources", "A circuit with two batteries, which one loop can't swallow.", "Report both currents and one node voltage."],
   ]),
   outlineChapter(7, "equivalents", "Thévenin and Norton", "thevenin", "Intro DC circuits, equivalent circuits", ["Thévenin voltage", "Thévenin resistance", "Norton current", "Source transformation"], "Replace everything the load sees with one source and one resistor.", [
     ["Voltage with the load removed", "Voc is the Thévenin voltage.", "Find it with the divider and KVL tools you already have."],

@@ -44,7 +44,7 @@ function lorentzLesson(): Chapter["lessons"][number] {
         hints: [
           "Look at where v sits in F = qvB. It is not squared.",
           "Doubling v doubles F.",
-          "The factor is 2.",
+          "Speed appears once, so the force scales the same way the speed does.",
         ],
         solution: "F is proportional to v, not to v². Double the speed, double the force. This is a different dependence from Coulomb's law, where the squared quantity was the distance.",
         expect: "2",
@@ -201,7 +201,7 @@ function wireForceLesson(): Chapter["lessons"][number] {
         id: "double-i",
         prompt: "The current doubles. Length and field stay. The force is multiplied by what?",
         unit: "",
-        hints: ["I appears once.", "Double I, double F.", "The factor is 2."],
+        hints: ["I appears once.", "The force is proportional to the current.", "Doubling the current multiplies the force by the same doubling."],
         solution: "F is proportional to I. Doubling the current doubles the force. It does not square, the way doubling a point charge's distance squares in Coulomb's law.",
         expect: "2",
         mistakes: [
@@ -259,7 +259,7 @@ function wireForceLesson(): Chapter["lessons"][number] {
         id: "along",
         prompt: "The wire runs parallel to the {B} T field, current {I} A, length {len} m. Force?",
         unit: "N",
-        hints: ["Parallel means θ = 0°.", "sin 0° = 0.", "The force is 0."],
+        hints: ["Parallel means the current and the field point the same way.", "The sine of a flat angle contributes nothing.", "Enter the force the formula gives when that sine contributes nothing."],
         solution: "F = ILB sin 0° = 0. A wire along the field is not a motor. You have to cross the field.",
         expect: "0",
         mistakes: [
@@ -322,9 +322,9 @@ function longWireLesson(): Chapter["lessons"][number] {
         prompt: "μ₀ / (2π) is the constant in front of I/r. μ₀ = 4π×10⁻⁷. What is μ₀/(2π)?",
         unit: "",
         hints: [
-          "The π cancels. What's left is 2×10⁻⁷.",
-          "4π×10⁻⁷ divided by 2π is 2×10⁻⁷.",
-          "Type 2e-7.",
+          "The π in μ₀ and the π around the wire cancel. What remains is two times a small power of ten.",
+          "Divide μ₀ by 2π. The π cancels and the 4 in front becomes a 2.",
+          "Write 2, then e, then a negative exponent of 7.",
         ],
         solution: "μ₀/(2π) = 2.00×10⁻⁷ T·m/A. The π in μ₀ and the π in the circle around the wire cancel. That's why the working formula is so short.",
         expect: "2e-7",
@@ -385,7 +385,7 @@ function longWireLesson(): Chapter["lessons"][number] {
         hints: [
           "B is proportional to 1/r. Not 1/r².",
           "Double r, half B.",
-          "The factor is 1/2.",
+          "Doubling the distance halves a field that falls as one over r.",
         ],
         solution: "Twice as far, half the field. A point charge's electric field would have quartered. Don't spend the electric reflex here.",
         expect: "1/2",
@@ -498,7 +498,7 @@ function solenoidLesson(): Chapter["lessons"][number] {
         id: "area",
         prompt: "The coil's cross section is {areaCm} cm². Area in square meters?",
         unit: "",
-        hints: ["1 cm² = 10⁻⁴ m².", "Multiply by 10⁻⁴.", "{areaCm} × 10⁻⁴."],
+        hints: ["A square centimeter is a ten-thousandth of a square meter.", "Move the square-centimeter count four decimal places smaller.", "Multiply that count by ten to the minus four."],
         solution: "{areaCm} cm² = {areaCm}×10⁻⁴ m².",
         expect: "areaCm * 1e-4",
         mistakes: [
@@ -730,7 +730,7 @@ function twoWiresLesson(): Chapter["lessons"][number] {
         hints: [
           "Each wire makes a field. Same-direction currents put those fields in opposite directions at the midpoint.",
           "Equal magnitudes, opposite directions.",
-          "The net field is 0.",
+          "Equal arrows in opposite directions leave nothing. Enter what is left.",
         ],
         solution: "The two fields are equal and opposite, so the net field is 0. Step off the midpoint and the nearer wire wins. This is the magnetic twin of two equal positive charges.",
         expect: "0",

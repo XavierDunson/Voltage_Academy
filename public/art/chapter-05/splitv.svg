@@ -1,0 +1,30 @@
+<svg role="img" aria-label="A two-resistor divider tapping voltage for a small lamp" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M160 24 V256 M320 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">05</text>
+  </g>
+  <g stroke="var(--k-pwr)" fill="none">
+    <line x1="90" y1="168" x2="90" y2="212" stroke-width="2.4"/>
+    <line x1="106" y1="176" x2="106" y2="204" stroke-width="1.8"/>
+  </g>
+  <text x="98" y="156" text-anchor="middle" font-family="var(--mono)" font-size="13" fill="var(--ink)">Vin</text>
+  <path d="M120 190 H170 V70 H430 V190 H170" fill="none" stroke="var(--ink)" stroke-width="2"/>
+  <path d="M190 70 h12 l7 -12 14 24 14 -24 14 24 7 -12 h12" fill="none" stroke="var(--ink)" stroke-width="2"/>
+  <path d="M190 190 h12 l7 -12 14 24 14 -24 14 24 7 -12 h12" fill="none" stroke="var(--ink)" stroke-width="2"/>
+  <text x="250" y="56" text-anchor="middle" font-family="var(--mono)" font-size="13" fill="var(--ink)">R1</text>
+  <text x="250" y="176" text-anchor="middle" font-family="var(--mono)" font-size="13" fill="var(--ink)">R2</text>
+  <path d="M400 70 V190" fill="none" stroke="var(--accent)" stroke-width="2.4"/>
+  <circle cx="400" cy="70" r="4" fill="var(--accent)"/>
+  <path d="M400 120 H500" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  <text x="520" y="116" font-family="var(--mono)" font-size="13" fill="var(--accent-ink)">Vout</text>
+  <g>
+    <path d="M548 150 h36 l18 28 h-72 z" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.6"/>
+    <line x1="566" y1="178" x2="566" y2="196" stroke="var(--ink)" stroke-width="2"/>
+    <line x1="554" y1="196" x2="578" y2="196" stroke="var(--ink)" stroke-width="2"/>
+  </g>
+  <text x="330" y="250" text-anchor="middle" font-family="var(--serif)" font-size="18" fill="var(--ink)">Same current. Voltages share the rise.</text>
+</svg>

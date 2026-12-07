@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" role="img" aria-label="Kirchhoff's Keeper">
+  <circle cx="36" cy="36" r="34" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.6"/>
+  <circle cx="36" cy="36" r="28" fill="none" stroke="var(--accent)" stroke-width="1.4"/>
+  <circle cx="36" cy="34" r="3.2" fill="var(--accent)"/>
+  <path d="M36 34 V16" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M36 34 L20 48" fill="none" stroke="var(--k-pwr)" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M36 34 L52 48" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M36 18 l-2.4 4.2 h4.8 z" fill="var(--accent)"/>
+  <path d="M21.2 46.2 l4.6 -1.2 -1.6 4.4 z" fill="var(--k-pwr)"/>
+  <path d="M50.6 46.4 l-4.4 -1.6 2 4.2 z" fill="var(--ink)"/>
+  <text x="36" y="63" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-size="7" font-weight="600" letter-spacing="0.8">KEEPER</text>
+</svg>

@@ -175,8 +175,217 @@ input, select {
   .electron, .wire.live { animation: none; }
 }
 
-.stars { letter-spacing: 0.14em; color: var(--copper); margin: 0.2rem 0 0.4rem; font-size: 1.05rem; }
-.notebook .stars { color: #a8642a; }
-.companion-foot { color: var(--muted); font-size: 0.92rem; margin: 0.4rem 0 0; }
-.badge-inline { display: inline-flex; align-items: center; gap: 0.55rem; margin-top: 0.35rem; }
-.badge-award { display: flex; gap: 1rem; align-items: center; margin-top: 1.2rem; }
+/* Chapter 5, unit B. Token names only. The rest of the app is unchanged. */
+.lesson[data-chapter="kirchhoff"] {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: clamp(28px, 3.4vw, 44px) var(--gutter) 4rem;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 0;
+  box-shadow: none;
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.55;
+}
+.lesson[data-chapter="kirchhoff"] .lesson-read {
+  width: min(760px, 100%);
+  margin: 0 auto;
+}
+.lesson[data-chapter="kirchhoff"] h1 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(34px, 4vw, 54px);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  color: var(--ink);
+}
+.lesson[data-chapter="kirchhoff"] h2 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(28px, 3.2vw, 42px);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.lesson[data-chapter="kirchhoff"] h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(22px, 2.2vw, 30px);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.lesson[data-chapter="kirchhoff"] .kicker {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.lesson[data-chapter="kirchhoff"] .kicker__n { color: var(--accent-ink); }
+.lesson[data-chapter="kirchhoff"] .kicker__n::after {
+  content: "";
+  display: inline-block;
+  width: 26px;
+  height: 1px;
+  margin: 0 12px;
+  vertical-align: middle;
+  background: currentColor;
+}
+.lesson[data-chapter="kirchhoff"] .katex { font-size: 1.08em; color: var(--ink); }
+.lesson[data-chapter="kirchhoff"] .lede {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(20px, 2.1vw, 26px);
+  line-height: 1.42;
+  color: var(--ink-2);
+  max-width: 34em;
+}
+.lesson[data-chapter="kirchhoff"] a { color: var(--accent-ink); }
+.lesson[data-chapter="kirchhoff"] .k5-review { margin: 0.2rem 0 0.8rem; color: var(--ink-2); }
+.lesson[data-chapter="kirchhoff"] .k5-foot {
+  width: min(760px, 100%);
+  margin: 1.4rem auto 0;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--rule);
+  color: var(--ink-3);
+  font-size: 13.5px;
+}
+.lesson[data-chapter="kirchhoff"] .notebook {
+  width: min(1080px, 100%);
+  margin: 0.6rem auto 0;
+  background: transparent;
+  color: var(--ink);
+  padding: 0;
+}
+.lesson[data-chapter="kirchhoff"] .notebook .callout {
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+  border-left: 2px solid var(--accent);
+  border-radius: 0;
+  box-shadow: none;
+  padding-left: 1rem;
+}
+.lesson[data-chapter="kirchhoff"] .notebook .callout h2 { color: var(--ink); }
+.lesson[data-chapter="kirchhoff"] .notebook .practice,
+.lesson[data-chapter="kirchhoff"] .k5-award {
+  background: var(--paper-hi);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 22px;
+  box-shadow: var(--raised-shadow);
+}
+.lesson[data-chapter="kirchhoff"] .notebook .bench {
+  background: radial-gradient(120% 90% at 50% 38%, var(--paper-hi) 0%, var(--paper) 55%, var(--paper-lo) 100%);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 22px;
+  box-shadow: var(--stage-shadow);
+}
+.lesson[data-chapter="kirchhoff"] .notebook .kicker,
+.lesson[data-chapter="kirchhoff"] .notebook .hint-note,
+.lesson[data-chapter="kirchhoff"] .notebook .solution,
+.lesson[data-chapter="kirchhoff"] .notebook label,
+.lesson[data-chapter="kirchhoff"] .notebook .bench label { color: var(--ink-3); }
+.lesson[data-chapter="kirchhoff"] .notebook .btn {
+  min-height: 46px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper-hi);
+  border-color: var(--ink);
+  transition: background-color 160ms, color 160ms, border-color 160ms;
+}
+.lesson[data-chapter="kirchhoff"] .notebook .btn:hover { background: var(--ink-hover); border-color: var(--ink-hover); }
+.lesson[data-chapter="kirchhoff"] .notebook .btn.accent {
+  background: var(--accent-ink);
+  border-color: var(--accent-ink);
+  color: var(--on-accent);
+}
+.lesson[data-chapter="kirchhoff"] .notebook .btn.ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--rule);
+}
+.lesson[data-chapter="kirchhoff"] .notebook .btn.ghost:hover { background: var(--accent-soft); }
+.lesson[data-chapter="kirchhoff"] .notebook .btn.danger-quiet {
+  background: transparent;
+  color: var(--bad-ink);
+  border-color: transparent;
+}
+.lesson[data-chapter="kirchhoff"] .notebook .choice {
+  color: var(--ink);
+  background: var(--paper-hi);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  min-height: 46px;
+}
+.lesson[data-chapter="kirchhoff"] .notebook .feedback {
+  color: var(--bad-ink);
+  background: var(--bad-soft);
+  border-radius: 10px;
+}
+.lesson[data-chapter="kirchhoff"] .notebook .feedback.good {
+  color: var(--ok-ink);
+  background: var(--ok-soft);
+}
+.lesson[data-chapter="kirchhoff"] .notebook .hints {
+  background: var(--hint-soft);
+  color: var(--ink);
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem 0.7rem 1.4rem;
+}
+.lesson[data-chapter="kirchhoff"] .notebook input,
+.lesson[data-chapter="kirchhoff"] .notebook select {
+  background: var(--paper-hi);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  min-height: 46px;
+}
+.lesson[data-chapter="kirchhoff"] .palette button {
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  min-height: 44px;
+  background: transparent;
+}
+.lesson[data-chapter="kirchhoff"] .palette .on {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  border-color: transparent;
+}
+.lesson[data-chapter="kirchhoff"] .readout th,
+.lesson[data-chapter="kirchhoff"] .readout td {
+  border-bottom: 1px solid var(--rule-soft);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 12.5px;
+}
+.lesson[data-chapter="kirchhoff"] .inspector { background: transparent; color: var(--ink); border: 0; padding: 0; }
+.lesson[data-chapter="kirchhoff"] .bench-bg { fill: var(--paper-lo); }
+.lesson[data-chapter="kirchhoff"] .cell { stroke: var(--rule); }
+.lesson[data-chapter="kirchhoff"] .wire { stroke: var(--ink); }
+.lesson[data-chapter="kirchhoff"] .wire.live { stroke: var(--accent); }
+.lesson[data-chapter="kirchhoff"] .trace { stroke: var(--ink); }
+.lesson[data-chapter="kirchhoff"] .meter-label { fill: var(--accent-ink); }
+.lesson[data-chapter="kirchhoff"] :focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+}
+.k5-award {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-top: 1rem;
+  padding: 1rem 1.1rem;
+}
+.k5-award h2 { margin: 0.1rem 0 0.3rem; }
+.k5-award p { margin: 0.15rem 0; color: var(--ink-2); }
+.k5-art svg { width: 100%; height: auto; display: block; border-radius: 18px; }
+.k5-badge svg { width: 72px; height: 72px; display: block; }

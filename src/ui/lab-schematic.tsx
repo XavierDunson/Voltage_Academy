@@ -27,7 +27,8 @@ export function isLabSchematic(kind: SchematicSpec["kind"]): boolean {
     kind === "thevenin-div" ||
     kind === "current-src" ||
     kind === "rc-loop" ||
-    kind === "rl-loop"
+    kind === "rl-loop" ||
+    kind === "scope"
   );
 }
 
@@ -61,6 +62,7 @@ export function LabSchematic({ spec }: { spec: SchematicSpec }) {
         {spec.kind === "current-src" ? <CurrentSrc spec={spec} /> : null}
         {spec.kind === "rc-loop" ? <RcLoop spec={spec} /> : null}
         {spec.kind === "rl-loop" ? <RlLoop spec={spec} /> : null}
+        {spec.kind === "scope" && spec.scope ? <Scope scope={spec.scope} clipId={clipId} /> : null}
       </svg>
     </figure>
   );
@@ -472,6 +474,148 @@ function RlLoop({ spec }: { spec: SchematicSpec }) {
         starts at 0 A
       </text>
       <Ground x={312} y={190} />
+    </g>
+  );
+}
+
+function Scope({ scope, clipId }: { scope: ScopeSpec; clipId: string }) {
+  const gx = 72;
+  const gy = 44;
+  const cols = 8;
+  const rows = 6;
+  const dx = 66;
+  const dy = 30;
+  const gw = cols * dx;
+  const gh = rows * dy;
+  const cy = gy + (rows / 2) * dy;
+  const originCol = 2;
+  const x0 = gx + originCol * dx;
+  const samples = 240;
+
+  const wavePath = (amp: number, phaseDeg: number) => {
+    const phi = (phaseDeg * Math.PI) / 180;
+    const pts: string[] = [];
+    for (let i = 0; i <= samples; i++) {
+      const x = gx + (i / samples) * gw;
+      const tMs = ((x - x0) / dx) * scope.msPerDiv;
+      const v = amp * Math.sin((2 * Math.PI * tMs) / scope.periodMs + phi);
+      const y = cy - (v / scope.vPerDiv) * dy;
+      pts.push(`${i === 0 ? "M" : "L"}${x.toFixed(1)} ${y.toFixed(1)}`);
+    }
+    return pts.join(" ");
+  };
+
+  // Primary trace upward zero-crossing closest to t = 0
+  const tCrossMs = -(scope.phaseDeg / 360) * scope.periodMs;
+  const xCross = x0 + (tCrossMs / scope.msPerDiv) * dx;
+  const showCross = xCross >= gx + 2 && xCross <= gx + gw - 2;
+
+  const vTicks = Array.from({ length: rows + 1 }, (_, r) => {
+    const divs = rows / 2 - r;
+    const volts = divs * scope.vPerDiv;
+    const label = volts === 0 ? "0 V" : `${volts > 0 ? "+" : "−"}${formatNum(Math.abs(volts))}`;
+    return { y: gy + r * dy, label, isZero: divs === 0 };
+  });
+
+  const tTicks = Array.from({ length: cols + 1 }, (_, c) => {
+    const divs = c - originCol;
+    const ms = divs * scope.msPerDiv;
+    const label = ms === 0 ? "0" : `${ms > 0 ? "+" : "−"}${formatNum(Math.abs(ms))}`;
+    return { x: gx + c * dx, label, isZero: divs === 0 };
+  });
+
+  return (
+    <g>
+      <defs>
+        <clipPath id={clipId}>
+          <rect x={gx} y={gy} width={gw} height={gh} />
+        </clipPath>
+      </defs>
+      {/* Top bezel readouts */}
+      <text x={gx} y="27" fill={ACCENT_INK} fontSize="12" fontWeight="600" fontFamily={MONO}>
+        {scope.waveLabel ?? "CH1"}: {formatNum(scope.vPerDiv)} V/div
+      </text>
+      <text x={gx + gw / 2} y="27" textAnchor="middle" fill={INK} fontSize="12" fontWeight="600" fontFamily={MONO}>
+        {formatNum(scope.msPerDiv)} ms/div
+      </text>
+      {scope.refAmp !== undefined ? (
+        <text x={gx + gw} y="27" textAnchor="end" fill={SIG} fontSize="11.5" fontFamily={MONO}>
+          {scope.refLabel ?? "REF"} (dashed, 0°)
+        </text>
+      ) : null}
+      {/* Graticule frame */}
+      <rect x={gx} y={gy} width={gw} height={gh} rx="6" fill="var(--paper)" stroke={INK} strokeOpacity="0.45" strokeWidth="1.4" />
+      {/* Grid lines */}
+      <g stroke={INK} strokeOpacity="0.15" strokeWidth="1">
+        {Array.from({ length: cols - 1 }, (_, i) => {
+          const x = gx + (i + 1) * dx;
+          return <line key={`vc-${i}`} x1={x} y1={gy} x2={x} y2={gy + gh} />;
+        })}
+        {Array.from({ length: rows - 1 }, (_, i) => {
+          const y = gy + (i + 1) * dy;
+          return <line key={`hr-${i}`} x1={gx} y1={y} x2={gx + gw} y2={y} />;
+        })}
+      </g>
+      {/* Half-division ticks along center axes for exact 0.5 div readings */}
+      <g stroke={INK} strokeOpacity="0.42" strokeWidth="1.1">
+        {Array.from({ length: cols * 2 - 1 }, (_, i) => {
+          const x = gx + ((i + 1) * dx) / 2;
+          return <line key={`ht-${i}`} x1={x} y1={cy - 4} x2={x} y2={cy + 4} />;
+        })}
+        {Array.from({ length: rows * 2 - 1 }, (_, i) => {
+          const y = gy + ((i + 1) * dy) / 2;
+          return <line key={`vt-${i}`} x1={x0 - 4} y1={y} x2={x0 + 4} y2={y} />;
+        })}
+      </g>
+      {/* Major axes (0 V and t = 0) */}
+      <line x1={gx} y1={cy} x2={gx + gw} y2={cy} stroke={INK} strokeOpacity="0.52" strokeWidth="1.5" />
+      <line x1={x0} y1={gy} x2={x0} y2={gy + gh} stroke={INK} strokeOpacity="0.52" strokeWidth="1.5" />
+      {/* Clipped waveforms */}
+      <g clipPath={`url(#${clipId})`}>
+        {scope.refAmp !== undefined ? (
+          <path d={wavePath(scope.refAmp, 0)} fill="none" stroke={SIG} strokeWidth="1.9" strokeDasharray="6 4" />
+        ) : null}
+        <path d={wavePath(scope.amp, scope.phaseDeg)} fill="none" stroke={ACCENT} strokeWidth="2.5" strokeLinecap="round" />
+      </g>
+      {/* Upward zero-crossing markers */}
+      {scope.refAmp !== undefined ? <circle cx={x0} cy={cy} r="3.6" fill={SIG} /> : null}
+      {showCross ? <circle cx={xCross} cy={cy} r="4.6" fill={PAPER} stroke={ACCENT} strokeWidth="2.2" /> : null}
+      {/* Vertical axis labels */}
+      {vTicks.map((tick, index) => (
+        <text
+          key={`vl-${index}`}
+          x={gx - 10}
+          y={tick.y + 4}
+          textAnchor="end"
+          fill={tick.isZero ? INK : FAINT}
+          fontWeight={tick.isZero ? "600" : "400"}
+          fontSize="11"
+          fontFamily={MONO}
+        >
+          {tick.label}
+        </text>
+      ))}
+      {/* Horizontal axis labels */}
+      {tTicks.map((tick, index) => (
+        <text
+          key={`tl-${index}`}
+          x={tick.x}
+          y={gy + gh + 18}
+          textAnchor="middle"
+          fill={tick.isZero ? INK : FAINT}
+          fontWeight={tick.isZero ? "600" : "400"}
+          fontSize="11"
+          fontFamily={MONO}
+        >
+          {tick.label}
+        </text>
+      ))}
+      <text x={x0} y={gy + gh + 36} textAnchor="middle" fill={INK} fontSize="11" fontFamily={MONO}>
+        t = 0
+      </text>
+      <text x={gx + gw} y={gy + gh + 36} textAnchor="end" fill={FAINT} fontSize="11" fontFamily={MONO}>
+        time (ms)
+      </text>
     </g>
   );
 }

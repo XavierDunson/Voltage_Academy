@@ -45,7 +45,10 @@ export type ArtName =
   | "cap-charge"
   | "rc-discharge"
   | "rl-curve"
-  | "rc-boss";
+  | "rc-boss"
+  | "ac-phase"
+  | "ac-peak"
+  | "ac-scope";
 
 export type EmViz = "charges" | "potential" | "wire" | "generator";
 
@@ -89,7 +92,8 @@ export interface SchematicSpec {
     | "thevenin-div"
     | "current-src"
     | "rc-loop"
-    | "rl-loop";
+    | "rl-loop"
+    | "scope";
   volts: number;
   volts2?: number;
   amps?: number;

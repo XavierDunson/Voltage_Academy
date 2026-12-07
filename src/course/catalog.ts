@@ -1636,21 +1636,7 @@ export const CHAPTERS: Chapter[] = [
       ]),
     ],
   },
-  outlineChapter(
-    11,
-    "preview",
-    "Calculus preview and devices",
-    "devices",
-    "Calculus I, then electronics: diodes, transistors, op-amps, digital logic",
-    ["i = C dv/dt", "Diodes", "Transistors as switches", "Op-amps", "Boolean logic"],
-    "A look ahead, after the algebra and trig are doing real work. Not a replacement for those courses.",
-    [
-      ["Rates, in words", "i = C dv/dt means current is capacitance times how fast voltage is changing.", "The matching inductor law, v = L di/dt."],
-      ["Diodes", "One-way parts, and the 0.7 V sketch versus the exponential shockley curve.", "What the LED on the bench was approximating."],
-      ["Transistors and op-amps", "A switch with a control pin. An op-amp as a very high-gain difference.", "The golden rules, and where they fail."],
-      ["A little digital logic", "AND, OR, NOT, and why boolean algebra is a circuit.", "A truth table for a small gate network."],
-    ],
-  ),
+  previewChapter,
   electricChapter,
   magneticChapter,
   faradayChapter,
@@ -1665,28 +1651,6 @@ function outlineLessons(items: [string, string, string][]): Lesson[] {
     kind: "outline" as const,
     objectives: [item[1], item[2]],
   }));
-}
-
-function outlineChapter(
-  number: number,
-  id: string,
-  title: string,
-  art: Chapter["art"],
-  college: string,
-  topics: string[],
-  blurb: string,
-  lessons: [string, string, string][],
-): Chapter {
-  return {
-    id,
-    number,
-    title,
-    blurb,
-    college,
-    topics,
-    art,
-    lessons: outlineLessons(lessons),
-  };
 }
 
 export function lessonKey(chapterId: string, lessonId: string): string {

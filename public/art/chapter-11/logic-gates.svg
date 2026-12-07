@@ -1,0 +1,58 @@
+<svg role="img" aria-label="AND, NOT, and OR logic gates wired into the network Y equals (A and B) or not C beside a mini truth-table card" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M160 24 V256 M320 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">11</text>
+  </g>
+  <!-- Left card: 2-stage gate network Y = (A ∧ B) ∨ ¬C -->
+  <rect x="44" y="64" width="356" height="158" rx="16" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.6"/>
+  <text x="222" y="86" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--accent-ink)">NETWORK: Y = (A ∧ B) ∨ ¬C</text>
+  <!-- Inputs A, B, C -->
+  <text x="64" y="114" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">A</text>
+  <text x="64" y="138" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">B</text>
+  <text x="64" y="184" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">C</text>
+  <line x1="78" y1="110" x2="124" y2="110" stroke="var(--ink)" stroke-width="2"/>
+  <line x1="78" y1="134" x2="124" y2="134" stroke="var(--ink)" stroke-width="2"/>
+  <line x1="78" y1="180" x2="126" y2="180" stroke="var(--ink)" stroke-width="2"/>
+  <!-- AND gate -->
+  <path d="M124 98 H152 A24 24 0 0 1 152 146 H124 Z" fill="var(--paper)" stroke="var(--k-sig)" stroke-width="2.2" stroke-linejoin="round"/>
+  <text x="148" y="126" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--k-sig)">AND</text>
+  <!-- NOT gate -->
+  <polygon points="126,162 162,180 126,198" fill="var(--paper)" stroke="var(--k-ctl)" stroke-width="2.2" stroke-linejoin="round"/>
+  <circle cx="168" cy="180" r="5" fill="var(--paper-hi)" stroke="var(--k-ctl)" stroke-width="2"/>
+  <text x="140" y="183" text-anchor="middle" font-family="var(--mono)" font-size="8.5" font-weight="600" fill="var(--ink)">NOT</text>
+  <!-- Connecting wires to OR gate -->
+  <path d="M176 122 H214 V138 H254" fill="none" stroke="var(--k-sig)" stroke-width="2"/>
+  <path d="M173 180 H214 V162 H254" fill="none" stroke="var(--k-ctl)" stroke-width="2"/>
+  <!-- OR gate -->
+  <path d="M248 124 Q266 150 248 176 H276 Q304 176 318 150 Q304 124 276 124 Z" fill="var(--paper)" stroke="var(--accent)" stroke-width="2.2" stroke-linejoin="round"/>
+  <text x="282" y="154" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--accent-ink)">OR</text>
+  <!-- Output Y -->
+  <line x1="318" y1="150" x2="366" y2="150" stroke="var(--accent)" stroke-width="2.4"/>
+  <circle cx="370" cy="150" r="4.5" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="2"/>
+  <text x="382" y="154" font-family="var(--mono)" font-size="12" font-weight="600" fill="var(--accent-ink)">Y</text>
+  <!-- Right card: Mini truth table -->
+  <rect x="418" y="64" width="182" height="158" rx="16" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="1.8"/>
+  <text x="509" y="86" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--accent-ink)">TRUTH TABLE</text>
+  <g font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink-3)" text-anchor="middle">
+    <text x="450" y="108">A</text>
+    <text x="480" y="108">B</text>
+    <text x="510" y="108">C</text>
+    <text x="560" y="108">Y</text>
+  </g>
+  <line x1="436" y1="115" x2="582" y2="115" stroke="var(--rule)"/>
+  <line x1="534" y1="96" x2="534" y2="186" stroke="var(--rule)"/>
+  <g font-family="var(--mono)" font-size="11" fill="var(--ink)" text-anchor="middle">
+    <text x="450" y="135">0</text><text x="480" y="135">1</text><text x="510" y="135">0</text>
+    <text x="560" y="135" font-weight="600" fill="var(--k-ana)">1</text>
+    <text x="450" y="157">0</text><text x="480" y="157">1</text><text x="510" y="157">1</text>
+    <text x="560" y="157" font-weight="600" fill="var(--k-pwr)">0</text>
+    <text x="450" y="179">1</text><text x="480" y="179">1</text><text x="510" y="179">1</text>
+    <text x="560" y="179" font-weight="600" fill="var(--k-ana)">1</text>
+  </g>
+  <text x="509" y="206" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">8 rows · 5 HIGH</text>
+  <text x="320" y="256" text-anchor="middle" font-family="var(--serif)" font-size="18" fill="var(--ink)">High and low voltages turn switches into Boolean algebra.</text>
+</svg>

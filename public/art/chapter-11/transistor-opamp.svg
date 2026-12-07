@@ -1,0 +1,56 @@
+<svg role="img" aria-label="Transistor load switch beside a non-inverting op-amp with feedback resistors Rf and R1, golden rules, and supply rail clipping limits" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M160 24 V256 M320 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">11</text>
+  </g>
+  <!-- Left card: Transistor switch -->
+  <rect x="44" y="64" width="224" height="158" rx="16" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.6"/>
+  <text x="156" y="86" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--accent-ink)">TRANSISTOR SWITCH</text>
+  <text x="176" y="102" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--k-pwr)">+Vcc</text>
+  <line x1="176" y1="106" x2="176" y2="114" stroke="var(--ink)" stroke-width="2"/>
+  <path d="M176 114 v4 l8 4 -16 8 16 8 -16 8 8 4 v6" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="200" y="134" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">Rload</text>
+  <!-- NPN symbol -->
+  <circle cx="164" cy="172" r="18" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/>
+  <line x1="156" y1="160" x2="156" y2="184" stroke="var(--ink)" stroke-width="2.4"/>
+  <line x1="112" y1="172" x2="156" y2="172" stroke="var(--k-ctl)" stroke-width="2.2"/>
+  <line x1="156" y1="166" x2="176" y2="156" stroke="var(--ink)" stroke-width="2"/>
+  <line x1="156" y1="178" x2="176" y2="188" stroke="var(--ink)" stroke-width="2"/>
+  <line x1="176" y1="188" x2="176" y2="202" stroke="var(--ink)" stroke-width="2"/>
+  <line x1="166" y1="202" x2="186" y2="202" stroke="var(--k-gnd)" stroke-width="2"/>
+  <line x1="170" y1="207" x2="182" y2="207" stroke="var(--k-gnd)" stroke-width="1.8"/>
+  <text x="80" y="168" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--ink)">ctrl pin</text>
+  <text x="80" y="182" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">OFF / ON</text>
+  <!-- Right card: Op-amp negative feedback -->
+  <rect x="286" y="64" width="314" height="158" rx="16" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="1.8"/>
+  <text x="443" y="86" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--accent-ink)">OP-AMP + NEGATIVE FEEDBACK</text>
+  <!-- Supply rails -->
+  <line x1="418" y1="98" x2="418" y2="114" stroke="var(--k-pwr)" stroke-width="1.8"/>
+  <text x="434" y="106" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--k-pwr)">+Vrail</text>
+  <line x1="418" y1="158" x2="418" y2="172" stroke="var(--k-pwr)" stroke-width="1.8"/>
+  <text x="434" y="170" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--k-pwr)">−Vrail</text>
+  <!-- Op-amp triangle -->
+  <polygon points="384,104 456,136 384,168" fill="var(--paper)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="394" y="124" font-family="var(--mono)" font-size="12" font-weight="600" fill="var(--k-sig)">+</text>
+  <text x="394" y="156" font-family="var(--mono)" font-size="12" font-weight="600" fill="var(--ink)">−</text>
+  <!-- Vin to + -->
+  <line x1="336" y1="120" x2="384" y2="120" stroke="var(--k-sig)" stroke-width="2"/>
+  <text x="330" y="124" text-anchor="end" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--k-sig)">Vin</text>
+  <!-- Output + feedback Rf & R1 -->
+  <line x1="456" y1="136" x2="536" y2="136" stroke="var(--accent)" stroke-width="2.2"/>
+  <circle cx="540" cy="136" r="4" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="2"/>
+  <text x="550" y="140" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">Vout</text>
+  <path d="M510 136 V192 H458 M414 192 H356 V152 H384" fill="none" stroke="var(--ink)" stroke-width="1.8"/>
+  <path d="M414 192 h6 l4 -7 8 14 8 -14 8 14 4 -7 h6" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="436" y="210" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">Rf</text>
+  <line x1="356" y1="192" x2="326" y2="192" stroke="var(--ink)" stroke-width="1.8"/>
+  <text x="314" y="196" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">R1</text>
+  <!-- Golden rules note -->
+  <text x="530" y="114" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--k-ana)">v− ≈ v+</text>
+  <text x="530" y="176" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--k-pwr)">clips at ±Vrail</text>
+  <text x="320" y="256" text-anchor="middle" font-family="var(--serif)" font-size="18" fill="var(--ink)">Control a load with a pin, or scale a voltage inside the rails.</text>
+</svg>

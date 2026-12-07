@@ -16,7 +16,7 @@ flowchart TD
   ch08["08 storage · Capacitors and the exponential (Unit F · playable)"]
   ch09["09 ac · Sine waves and the unit circle (Unit E · partial: 2 playable, 3 outline)"]
   ch10["10 phasors · Phasors and impedance (Unit E · partial: 3 playable, 3 outline)"]
-  ch11["11 preview · Calculus preview and devices (Unit D · outline)"]
+  ch11["11 preview · Calculus preview and devices (Unit D · playable)"]
   ch35["35 efields · Electric fields and potential (Unit I · playable)"]
   ch36["36 bfields · Magnetic fields (Unit I · playable)"]
   ch37["37 faraday · Changing fields (Unit I · playable)"]
@@ -31,13 +31,11 @@ flowchart TD
   ch08 -->|storage/boss-rc-time| ch35
   ch08 -. "next in path (earlyAccess & outline open now)" .-> ch09
   ch09 -. "outline (no boss yet)" .-> ch10
-  ch10 -. "outline (no boss yet)" .-> ch11
   ch35 -->|efields/boss-poster| ch36
   ch36 -->|bfields/boss-compass| ch37
 
   style ch09 stroke-dasharray: 5 5
   style ch10 stroke-dasharray: 5 5
-  style ch11 stroke-dasharray: 5 5
 ```
 
 Solid arrows show active boss gates enforced by `isLessonOpen` in `src/course/catalog.ts`. Dashed arrows and dashed boxes mark chapters that are still `partial` or `outline` (their `earlyAccess` and `outline` lessons stay readable now, and they do not have bosses yet).
@@ -168,13 +166,15 @@ Solid arrows show active boss gates enforced by `isLessonOpen` in `src/course/ca
 
 ### 11. `preview` — Calculus preview and devices
 - **Unit:** D (Calculus pit stops)
-- **Status:** outline (4 outline lessons)
-- **Unlocked by:** Open now (`outline` lessons stay readable; no boss yet)
+- **Status:** playable
+- **Unlocked by:** `equivalents/boss-black-box` (highest-numbered prior chapter with a boss)
+- **Boss:** `preview/boss-device-bench`
 - **Lessons:**
-  - `outline-1` — *Rates, in words* (`outline`): i = C dv/dt means current is capacitance times how fast voltage is changing; matching inductor law v = L di/dt.
-  - `outline-2` — *Diodes* (`outline`): One-way parts, the 0.7 V sketch versus the exponential curve, and what the bench LED approximates.
-  - `outline-3` — *Transistors and op-amps* (`outline`): A switch with a control pin; an op-amp as a very high-gain difference; the golden rules and where they fail.
-  - `outline-4` — *A little digital logic* (`outline`): AND, OR, NOT, why boolean algebra is a circuit, and a truth table for a small gate network.
+  - `rates-in-words` — *Rates, in words*: i = C dv/dt means current is capacitance times how fast voltage is changing, and v = L di/dt is the matching inductor law; piecewise-linear ramps and flat plateaus.
+  - `diodes` — *Diodes*: One-way conduction, 0.7 V silicon and ~2 V bench LED sketches versus the exponential Shockley curve, current-limiting resistor sizing, and reverse bias.
+  - `transistors-opamps` — *Transistors and op-amps*: Transistors as controlled switches (cutoff vs. saturation), op-amp golden rules under negative feedback (non-inverting and inverting gain), and rail saturation clipping.
+  - `digital-logic` — *A little digital logic*: High/low voltages as 1/0, AND/OR/NOT/NAND gates, switches as Boolean algebra, and truth tables for small gate networks.
+  - `boss-device-bench` — *Boss: signal to switch* (`boss`): Follow a signal from a ramping sensor capacitor through an op-amp stage (with rail check), status LED resistor, and digital enable interlock into a transistor load switch; Device Scout badge.
 
 ### 35. `efields` — Electric fields and potential
 - **Unit:** I (Electromagnetics)

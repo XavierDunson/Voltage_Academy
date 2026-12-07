@@ -1,0 +1,48 @@
+<svg role="img" aria-label="Diode and series resistor loop beside the exponential Shockley I-V curve and the 0.7 volt constant-drop bench sketch" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M160 24 V256 M320 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">11</text>
+  </g>
+  <!-- Left card: Diode + Series R circuit -->
+  <rect x="44" y="64" width="236" height="158" rx="16" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.6"/>
+  <text x="162" y="86" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--accent-ink)">LIMITING RESISTOR</text>
+  <path d="M98 106 V132 M98 168 V196 H232 V164 M232 134 V106 H196 M98 106 H132" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+  <!-- Battery -->
+  <g stroke="var(--k-pwr)" fill="none">
+    <line x1="84" y1="132" x2="112" y2="132" stroke-width="2.6"/>
+    <line x1="91" y1="144" x2="105" y2="144" stroke-width="1.8"/>
+    <line x1="84" y1="156" x2="112" y2="156" stroke-width="2.6"/>
+    <line x1="91" y1="168" x2="105" y2="168" stroke-width="1.8"/>
+  </g>
+  <text x="76" y="154" text-anchor="end" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--k-pwr)">Vs</text>
+  <!-- Resistor -->
+  <path d="M132 106 h8 l6 -10 10 20 10 -20 10 20 6 -10 h14" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="164" y="96" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="var(--ink-3)">R</text>
+  <!-- Diode pointing downward -->
+  <polygon points="218,134 246,134 232,162" fill="var(--paper)" stroke="var(--accent)" stroke-width="2.2" stroke-linejoin="round"/>
+  <line x1="218" y1="162" x2="246" y2="162" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/>
+  <text x="254" y="152" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">VD</text>
+  <text x="162" y="184" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--k-ana)">I = (Vs − VD)/R</text>
+  <!-- Right card: Shockley vs 0.7 V sketch -->
+  <rect x="298" y="64" width="302" height="158" rx="16" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="1.8"/>
+  <text x="449" y="86" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--accent-ink)">SHOCKLEY VS. 0.7 V SKETCH</text>
+  <!-- Axes -->
+  <line x1="322" y1="192" x2="578" y2="192" stroke="var(--ink)" stroke-width="1.6"/>
+  <line x1="422" y1="98" x2="422" y2="206" stroke="var(--ink)" stroke-width="1.6"/>
+  <text x="429" y="106" font-family="var(--mono)" font-size="10.5" fill="var(--ink)">I</text>
+  <text x="576" y="206" text-anchor="end" font-family="var(--mono)" font-size="10.5" fill="var(--ink)">V</text>
+  <!-- Reverse bias note -->
+  <text x="366" y="182" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">reverse: I ≈ 0</text>
+  <!-- Shockley exponential curve -->
+  <path d="M326 192 H422 C464 192 496 190 510 170 C520 154 524 126 528 102" fill="none" stroke="var(--k-sig)" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- 0.7 V piecewise-linear sketch -->
+  <polyline points="422,192 508,192 508,102" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-dasharray="5 4"/>
+  <text x="508" y="208" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">0.7 V</text>
+  <text x="556" y="124" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--k-sig)">Shockley</text>
+  <text x="556" y="138" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--k-sig)">exp curve</text>
+  <text x="320" y="256" text-anchor="middle" font-family="var(--serif)" font-size="18" fill="var(--ink)">One-way valve: exponential curve, 0.7 V bench sketch.</text>
+</svg>

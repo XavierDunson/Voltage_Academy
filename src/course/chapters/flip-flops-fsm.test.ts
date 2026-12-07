@@ -118,9 +118,9 @@ describe("chapter 15 metadata, placement, and tone", () => {
   });
 
   it("opens after ac/boss-scope and gates the next chapter behind boss-traffic-fsm", () => {
+    const ids = CHAPTERS.map((chapter) => chapter.id);
     const first = flipFlopsFsmChapter.lessons[0]!;
-    const idx = CHAPTERS.findIndex((c) => c.id === "flip-flops-fsm");
-    const nextChapter = CHAPTERS[idx + 1]!;
+    const nextChapter = CHAPTERS[ids.indexOf("flip-flops-fsm") + 1]!;
     expect(isLessonOpen(flipFlopsFsmChapter, first, [])).toBe(false);
     expect(isLessonOpen(flipFlopsFsmChapter, first, ["ac/boss-scope"])).toBe(true);
     expect(isLessonOpen(nextChapter, nextChapter.lessons[0]!, ["ac/boss-scope"])).toBe(false);

@@ -1,0 +1,48 @@
+<svg role="img" aria-label="Five shaded strips under a current versus time curve i(t) showing delta Q slices adding up to total charge Q equals the integral of i(t) dt" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M160 24 V256 M320 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">17</text>
+  </g>
+  <!-- Left card: Shaded strips under current rate curve i(t) -->
+  <rect x="42" y="64" width="348" height="162" rx="16" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="216" y="81" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink-3)">ACCUMULATION UNDER i(t)</text>
+  <!-- Trapezoid strips under i(t) from x=104 to x=344 -->
+  <path d="M104.0 198 L104.0 146.7 L152.0 120.2 L152.0 198 Z" fill="var(--accent)" fill-opacity="0.12" stroke="var(--accent)" stroke-opacity="0.45" stroke-width="1"/>
+  <path d="M152.0 198 L152.0 120.2 L200.0 105.7 L200.0 198 Z" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)" stroke-opacity="0.45" stroke-width="1"/>
+  <!-- Highlighted middle strip with height and width callouts -->
+  <path d="M200.0 198 L200.0 105.7 L248.0 106.7 L248.0 198 Z" fill="var(--accent)" fill-opacity="0.28" stroke="var(--accent)" stroke-width="1.4"/>
+  <path d="M248.0 198 L248.0 106.7 L296.0 123.0 L296.0 198 Z" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)" stroke-opacity="0.45" stroke-width="1"/>
+  <path d="M296.0 198 L296.0 123.0 L344.0 150.7 L344.0 198 Z" fill="var(--accent)" fill-opacity="0.12" stroke="var(--accent)" stroke-opacity="0.45" stroke-width="1"/>
+  <!-- Rectangular top hint on highlighted strip -->
+  <line x1="200" y1="104.2" x2="248" y2="104.2" stroke="var(--k-sig)" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <line x1="224" y1="104.2" x2="224" y2="198" stroke="var(--k-sig)" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <!-- Axes -->
+  <path d="M84 198 H366 M84 198 V92" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="76" y="100" text-anchor="end" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">i(t)</text>
+  <text x="76" y="202" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">0</text>
+  <text x="104" y="213" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">a</text>
+  <text x="224" y="213" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--k-sig)">Δt</text>
+  <text x="344" y="213" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">b</text>
+  <text x="368" y="213" text-anchor="end" font-family="var(--mono)" font-size="10.5" fill="var(--ink-3)">t</text>
+  <!-- Smooth current curve -->
+  <path d="M104.0 146.7 L112.0 141.7 L120.0 136.8 L128.0 132.3 L136.0 127.9 L144.0 123.9 L152.0 120.2 L160.0 116.8 L168.0 113.8 L176.0 111.1 L184.0 108.9 L192.0 107.1 L200.0 105.7 L208.0 104.7 L216.0 104.2 L224.0 104.2 L232.0 104.6 L240.0 105.4 L248.0 106.7 L256.0 108.4 L264.0 110.6 L272.0 113.1 L280.0 116.0 L288.0 119.3 L296.0 123.0 L304.0 127.0 L312.0 131.2 L320.0 135.8 L328.0 140.5 L336.0 145.5 L344.0 150.7" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Labels on curve and strip -->
+  <rect x="197" y="148" width="54" height="20" rx="5" fill="var(--paper-hi)" fill-opacity="0.9" stroke="var(--accent)" stroke-opacity="0.4"/>
+  <text x="224" y="162" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">Q = ΣΔQ</text>
+  <text x="264" y="99" text-anchor="start" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-sig)">height = i(tₖ)</text>
+  <!-- Right card: Slice to integral summary -->
+  <rect x="408" y="64" width="192" height="162" rx="16" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="1.6"/>
+  <text x="504" y="86" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">SLICE → SUM</text>
+  <line x1="424" y1="98" x2="584" y2="98" stroke="var(--rule)"/>
+  <text x="424" y="118" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">1. one narrow strip</text>
+  <text x="424" y="134" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">ΔQ ≈ i(t) · Δt</text>
+  <text x="424" y="156" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">2. sum every slice</text>
+  <text x="424" y="172" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--accent-ink)">Q = ∫ₐᵇ i(t) dt</text>
+  <line x1="424" y1="186" x2="584" y2="186" stroke="var(--rule)"/>
+  <text x="504" y="206" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-sig)">units: A × s = C</text>
+  <text x="320" y="258" text-anchor="middle" font-family="var(--serif)" font-size="18" fill="var(--ink)">Add thin current slices over time, and their area becomes total charge.</text>
+</svg>

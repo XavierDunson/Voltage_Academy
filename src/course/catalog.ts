@@ -1,5 +1,6 @@
 import type { Rng } from "../lib/rng";
 import { acChapter } from "./chapters/ac";
+import { accumulationChapter } from "./chapters/accumulation";
 import { electricChapter } from "./chapters/em-fields";
 import { faradayChapter } from "./chapters/em-faraday";
 import { magneticChapter } from "./chapters/em-magnetic";
@@ -1534,6 +1535,7 @@ export const CHAPTERS: Chapter[] = [
   ),
   flipFlopsFsmChapter,
   ratesChapter,
+  accumulationChapter,
   electricChapter,
   magneticChapter,
   faradayChapter,

@@ -173,6 +173,14 @@ export function revealAllowed(attempts: number): boolean {
   return attempts >= 1;
 }
 
+/** Boss bonus requires at least one boss step/problem earned without revealing the solution. */
+export function bossBonusEligible(progress: Progress, bossLessonKey: string): boolean {
+  const prefix = `${bossLessonKey}:`;
+  return Object.entries(progress.steps).some(
+    ([key, entry]) => key.startsWith(prefix) && key !== `${bossLessonKey}:boss-bonus` && entry.xp > 0,
+  );
+}
+
 export function localDay(date = new Date()): string {
   const shifted = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
   return shifted.toISOString().slice(0, 10);

@@ -1,0 +1,58 @@
+<svg role="img" aria-label="A three-variable truth table showing 1-rows becoming canonical SOP minterms and 0-rows becoming canonical POS maxterms" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M160 24 V256 M320 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">13</text>
+  </g>
+
+  <!-- Left: Mini truth table -->
+  <rect x="42" y="64" width="184" height="164" rx="16" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="134" y="83" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink-3)">TRUTH TABLE</text>
+  <line x1="56" y1="92" x2="212" y2="92" stroke="var(--ink)" stroke-opacity="0.3" stroke-width="1"/>
+  <g font-family="var(--mono)" font-size="10.5" fill="var(--ink-3)" text-anchor="middle">
+    <text x="74" y="106">row</text>
+    <text x="128" y="106">A B C</text>
+    <text x="184" y="106">F</text>
+  </g>
+  <!-- Highlighted 1-rows and 0-rows -->
+  <rect x="56" y="114" width="156" height="22" rx="5" fill="var(--accent-soft)"/>
+  <rect x="56" y="164" width="156" height="22" rx="5" fill="var(--accent-soft)"/>
+  <g font-family="var(--mono)" font-size="11.5" text-anchor="middle">
+    <text x="74" y="129" fill="var(--accent-ink)" font-weight="600">m2</text>
+    <text x="128" y="129" fill="var(--ink)">0 1 0</text>
+    <text x="184" y="129" fill="var(--accent-ink)" font-weight="600">1</text>
+
+    <text x="74" y="153" fill="var(--k-pwr)" font-weight="600">M4</text>
+    <text x="128" y="153" fill="var(--ink-3)">1 0 0</text>
+    <text x="184" y="153" fill="var(--k-pwr)" font-weight="600">0</text>
+
+    <text x="74" y="179" fill="var(--accent-ink)" font-weight="600">m5</text>
+    <text x="128" y="179" fill="var(--ink)">1 0 1</text>
+    <text x="184" y="179" fill="var(--accent-ink)" font-weight="600">1</text>
+
+    <text x="74" y="205" fill="var(--k-pwr)" font-weight="600">M6</text>
+    <text x="128" y="205" fill="var(--ink-3)">1 1 0</text>
+    <text x="184" y="205" fill="var(--k-pwr)" font-weight="600">0</text>
+  </g>
+
+  <!-- Right Top: SOP card -->
+  <rect x="248" y="64" width="350" height="74" rx="16" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="1.8"/>
+  <text x="266" y="84" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">SOP · READ THE 1-ROWS (MINTERMS)</text>
+  <text x="266" y="106" font-family="var(--mono)" font-size="12.5" font-weight="600" fill="var(--ink)">m5 (101) → A·B'·C</text>
+  <text x="266" y="125" font-family="var(--mono)" font-size="10.5" fill="var(--ink-3)">bit 1 = plain variable · bit 0 = primed · OR them</text>
+
+  <!-- Right Bottom: POS card -->
+  <rect x="248" y="152" width="350" height="76" rx="16" fill="var(--paper-hi)" stroke="var(--k-pwr)" stroke-width="1.6"/>
+  <text x="266" y="172" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--k-pwr)">POS · READ THE 0-ROWS (MAXTERMS)</text>
+  <text x="266" y="194" font-family="var(--mono)" font-size="12.5" font-weight="600" fill="var(--ink)">M4 (100) → (A' + B + C)</text>
+  <text x="266" y="213" font-family="var(--mono)" font-size="10.5" fill="var(--ink-3)">bit 0 = plain variable · bit 1 = primed · AND them</text>
+
+  <!-- Connector arrows -->
+  <path d="M226 125 H244 M239 121 L245 125 L239 129" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M226 190 H244 M239 186 L245 190 L239 194" fill="none" stroke="var(--k-pwr)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <text x="320" y="258" text-anchor="middle" font-family="var(--serif)" font-size="18" fill="var(--ink)">Minterms list every 1-row; maxterms list every 0-row.</text>
+</svg>

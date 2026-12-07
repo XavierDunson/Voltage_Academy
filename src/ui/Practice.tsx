@@ -3,7 +3,7 @@ import type { ChoiceStep, Problem } from "../course/types";
 import { gradeAnswer } from "../lib/answers";
 import { evalWithVars } from "../lib/expr";
 import { fill } from "../lib/format";
-import { progressStore, xpForHints } from "../lib/progress";
+import { progressStore, solutionUnlocked, xpForHints } from "../lib/progress";
 import { freshSeed, makeRng } from "../lib/rng";
 import { Rich } from "./math";
 import { Schematic } from "./schematic";
@@ -12,15 +12,22 @@ export function Practice({
   lessonKey,
   problems,
   onClear,
+  gateSolution = false,
+  accentCheck = false,
 }: {
   lessonKey: string;
   problems: Problem[];
   onClear: () => void;
+  /** Chapter 5: the solution stays shut until the learner has tried once, and opening it spends the problem's star (no XP). */
+  gateSolution?: boolean;
+  /** The one accent pill in the view. Other buttons stay ink. */
+  accentCheck?: boolean;
 }) {
   const [seed, setSeed] = useState(() => freshSeed());
   const [problemIndex, setProblemIndex] = useState(0);
   const [stepIndex, setStepIndex] = useState(0);
   const [hints, setHints] = useState(0);
+  const [attempts, setAttempts] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [voided, setVoided] = useState(false);
   const [bank, setBank] = useState(0);
@@ -36,6 +43,7 @@ export function Practice({
 
   function resetStep() {
     setHints(0);
+    setAttempts(0);
     setRevealed(false);
     setInput("");
     setFeedback(null);
@@ -71,6 +79,7 @@ export function Practice({
   function submitNumber(event: FormEvent) {
     event.preventDefault();
     if (step.kind !== "number") return;
+    setAttempts((count) => count + 1);
     let expected = 0;
     let mistakes: { value: number; message: string }[] = [];
     try {
@@ -96,6 +105,7 @@ export function Practice({
   }
 
   function choose(choice: ChoiceStep, id: string) {
+    setAttempts((count) => count + 1);
     if (id === choice.correct) {
       setFeedback("That's the one.");
       setTone("good");
@@ -113,10 +123,19 @@ export function Practice({
   }
 
   function showSolution() {
+    if (!solutionUnlocked(attempts, gateSolution)) {
+      setFeedback("Try an answer once before the solution opens. A guess counts.");
+      setTone("wrong");
+      return;
+    }
     setRevealed(true);
     setVoided(true);
     progressStore.noteReveal();
-    setFeedback("Solution's open. This problem won't pay XP. You can still continue, or take new numbers and solve it yourself.");
+    setFeedback(
+      gateSolution
+        ? "Solution's open. That spends this problem's star: no XP. You can continue, or take new numbers and solve it yourself."
+        : "Solution's open. This problem won't pay XP. You can still continue, or take new numbers and solve it yourself.",
+    );
     setTone("wrong");
   }
 
@@ -163,14 +182,14 @@ export function Practice({
             Your answer
             <input value={input} onChange={(event) => setInput(event.target.value)} inputMode="decimal" autoComplete="off" placeholder={step.unit ? `number in ${step.unit}` : "number"} />
           </label>
-          <button type="submit" className="btn primary">
+          <button type="submit" className={accentCheck ? "btn accent" : "btn primary"}>
             Check
           </button>
         </form>
       ) : (
         <div className="choices">
           {shuffled(step, seed, stepIndex).map((choice) => (
-            <button key={choice.id} type="button" className="choice" onClick={() => choose(step, choice.id)}>
+            <button key={choice.id} type="button" className="choice" data-choice={choice.id} onClick={() => choose(step, choice.id)}>
               {fill(choice.label, vars)}
             </button>
           ))}
@@ -185,8 +204,8 @@ export function Practice({
         <button type="button" className="btn ghost" onClick={openHint} disabled={hints >= 3}>
           Hint {Math.min(hints + 1, 3)}
         </button>
-        <button type="button" className="btn danger-quiet" onClick={showSolution}>
-          Show me the solution
+        <button type="button" className="btn danger-quiet" onClick={showSolution} disabled={!solutionUnlocked(attempts, gateSolution)}>
+          {gateSolution ? "Show me (spends the star)" : "Show me the solution"}
         </button>
         <button
           type="button"

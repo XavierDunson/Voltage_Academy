@@ -17,12 +17,25 @@ export type ArtName =
   | "sine"
   | "phasor"
   | "devices"
-  | "triangle";
+  | "triangle"
+  | "junction"
+  | "loopwalk"
+  | "splitv"
+  | "spliti"
+  | "twolaws"
+  | "strip";
+
+export interface SchematicBranch {
+  label: string;
+  into: boolean;
+}
 
 export interface SchematicSpec {
-  kind: "series" | "parallel" | "combo";
+  kind: "series" | "parallel" | "combo" | "junction" | "loop" | "vsplit" | "isplit" | "strip";
   volts: number;
   resistors: { label: string; ohms: number }[];
+  branches?: SchematicBranch[];
+  note?: string;
 }
 
 export interface NumStep {
@@ -67,7 +80,7 @@ export interface Block {
   art?: ArtName;
 }
 
-export type BenchMissionId = "ohm" | "target-current" | "heat" | "combo" | "rc";
+export type BenchMissionId = "ohm" | "target-current" | "heat" | "combo" | "rc" | "kcl-probe" | "kvl-probe" | "divider-probe" | "current-probe" | "node-probe" | "strip-boss";
 export type ToolId = "triangle" | "unit" | "convert" | "demoivre" | "graph" | "sine" | "rc-preview";
 
 export interface Lesson {

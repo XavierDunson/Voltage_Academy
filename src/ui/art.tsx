@@ -1,4 +1,7 @@
 import type { ArtName } from "../course/types";
+import { isKirchhoffArt, KirchhoffArt, KirchhoffBadge, type KirchhoffArtName } from "./kirchhoff-art";
+
+type ClassicArt = Exclude<ArtName, KirchhoffArtName>;
 
 export function Logo({ size = 28 }: { size?: number }) {
   return (
@@ -14,6 +17,7 @@ export function Logo({ size = 28 }: { size?: number }) {
 }
 
 export function Art({ name }: { name: ArtName }) {
+  if (isKirchhoffArt(name)) return <KirchhoffArt name={name} />;
   return (
     <div className="art-frame" data-art={name}>
       <svg viewBox="0 0 640 280" role="img" aria-label={label(name)}>
@@ -24,7 +28,7 @@ export function Art({ name }: { name: ArtName }) {
   );
 }
 
-function label(name: ArtName): string {
+function label(name: ClassicArt): string {
   switch (name) {
     case "prefixes":
       return "A scale of powers of ten from micro to mega";
@@ -74,7 +78,7 @@ function Background() {
   );
 }
 
-function scene(name: ArtName) {
+function scene(name: ClassicArt) {
   switch (name) {
     case "prefixes":
       return (
@@ -328,6 +332,7 @@ export function Resistor({ x, y, label }: { x: number; y: number; label?: string
 }
 
 export function Badge({ id }: { id: string }) {
+  if (id === "kirchhoff") return <KirchhoffBadge />;
   const glyph = id.includes("units") ? "k" : id.includes("ohm") ? "Ω" : id.includes("power") ? "W" : id.includes("networks") ? "∥" : "τ";
   return (
     <svg className="badge" viewBox="0 0 72 72" aria-hidden>

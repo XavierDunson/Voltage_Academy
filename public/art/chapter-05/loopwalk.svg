@@ -1,0 +1,32 @@
+<svg role="img" aria-label="A loop of string lights with a rise at the pack and a drop at each bulb" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M120 24 V256 M240 24 V256 M360 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">05</text>
+  </g>
+  <path d="M110 180 H180" fill="none" stroke="var(--ink)" stroke-width="2"/>
+  <g stroke="var(--k-pwr)" fill="none">
+    <line x1="78" y1="158" x2="78" y2="202" stroke-width="2.4"/>
+    <line x1="94" y1="166" x2="94" y2="194" stroke-width="1.8"/>
+  </g>
+  <text x="86" y="148" text-anchor="middle" font-family="var(--mono)" font-size="13" fill="var(--ink)">rise</text>
+  <path d="M180 180 V78 H540 V180 H110" fill="none" stroke="var(--ink)" stroke-width="2"/>
+  <path d="M210 78 h14 l8 -14 16 28 16 -28 16 28 8 -14 h14" fill="none" stroke="var(--ink)" stroke-width="2"/>
+  <path d="M360 78 h14 l8 -14 16 28 16 -28 16 28 8 -14 h14" fill="none" stroke="var(--ink)" stroke-width="2"/>
+  <text x="268" y="64" text-anchor="middle" font-family="var(--mono)" font-size="13" fill="var(--ink-3)">drop</text>
+  <text x="418" y="64" text-anchor="middle" font-family="var(--mono)" font-size="13" fill="var(--ink-3)">drop</text>
+  <g fill="var(--accent)">
+    <circle cx="230" cy="78" r="5"/>
+    <circle cx="300" cy="78" r="5"/>
+    <circle cx="380" cy="78" r="5"/>
+    <circle cx="450" cy="78" r="5"/>
+    <path d="M230 68 v-8 M226 64 h8 M300 68 v-8 M296 64 h8 M380 68 v-8 M376 64 h8 M450 68 v-8 M446 64 h8" stroke="var(--accent)" stroke-width="1.4"/>
+  </g>
+  <path d="M150 150 H500" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="7 6"/>
+  <path d="M492 150 l12 0 -7 -6 M504 150 l-7 6" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+  <text x="320" y="140" text-anchor="middle" font-family="var(--mono)" font-size="13" fill="var(--accent-ink)">walk the loop</text>
+  <text x="320" y="250" text-anchor="middle" font-family="var(--serif)" font-size="18" fill="var(--ink)">What goes up comes back down.</text>
+</svg>

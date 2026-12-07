@@ -1,0 +1,31 @@
+<svg role="img" aria-label="A cord feeding two branches, marked with both KCL and KVL" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M160 24 V256 M320 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">05</text>
+  </g>
+  <g stroke="var(--k-pwr)" fill="none">
+    <line x1="78" y1="150" x2="78" y2="194" stroke-width="2.4"/>
+    <line x1="94" y1="158" x2="94" y2="186" stroke-width="1.8"/>
+  </g>
+  <path d="M110 172 H200" fill="none" stroke="var(--ink)" stroke-width="2"/>
+  <path d="M200 172 h12 l7 -12 14 24 14 -24 14 24 7 -12 h12" fill="none" stroke="var(--ink)" stroke-width="2"/>
+  <path d="M294 172 H360 V70 H520 V190 H360 V172" fill="none" stroke="var(--ink)" stroke-width="2"/>
+  <path d="M380 70 h12 l7 -12 14 24 14 -24 14 24 7 -12 h8" fill="none" stroke="var(--ink)" stroke-width="2"/>
+  <path d="M380 190 h12 l7 -12 14 24 14 -24 14 24 7 -12 h8" fill="none" stroke="var(--ink)" stroke-width="2"/>
+  <circle cx="360" cy="172" r="7" fill="var(--accent)"/>
+  <path d="M160 130 H500" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="7 6"/>
+  <path d="M492 130 l12 0 -6 -5 M504 130 l-6 5" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/>
+  <g>
+    <circle cx="360" cy="48" r="16" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="360" y="52" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="700" fill="var(--ink)">KCL</text>
+  </g>
+  <g>
+    <circle cx="168" cy="112" r="16" fill="var(--accent)"/>
+    <text x="168" y="116" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="700" fill="var(--on-accent)">KVL</text>
+  </g>
+  <text x="330" y="252" text-anchor="middle" font-family="var(--serif)" font-size="18" fill="var(--ink)">One junction. One loop. Both laws.</text>
+</svg>

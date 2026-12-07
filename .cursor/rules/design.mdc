@@ -1,0 +1,22 @@
+---
+description: Voltage Academy design system (hard rules)
+alwaysApply: true
+---
+
+# Voltage Academy design system: hard rules
+
+Read DESIGN.md before any UI change; PRs that break it are rejected.
+
+- **Light theme only.** Warm paper `#f1eadc`, ink `#1d1b16`, editorial hairline rules, frosted-paper panels, pill buttons. Never bring back the old dark theme, Fraunces/Outfit, or copper/mint.
+- **Tokens only.** Use `src/ui/theme/tokens.css` / `tokens.ts`. No ad-hoc hex/rgba colors, fonts, shadows, or radii in components.
+- **Per-unit accent** comes from `<UnitTheme>` and `unitFor(chapterId)` in `src/ui/theme/units.ts`. Add one line there for each new chapter. Never add theme fields to `src/course/types.ts` or lesson data. Accent text uses `--accent-ink`.
+- **Fonts:** Source Serif 4 (headings), Inter (UI/body), JetBrains Mono (kickers/numbers), self-hosted via `@fontsource`. No CDN, Google Fonts, or third-party runtime calls.
+- **Kit:** build UI from `src/ui/kit/` (it arrives with the reskin PR; until then use the legacy global classes). Don't rename the legacy classes (`.btn`, `.kicker`, `.callout`, `.practice`, `.feedback`, `.trace`…) or exported component names/props. New props must be optional.
+- **Art:** original ink-on-paper SVG line art only, with `role="img"` + `aria-label`. No copyrighted characters, logos, brand marks, or copied assets. Icons come only from `src/ui/kit/Icons.tsx`.
+- **Motion:** 160ms transitions, 280ms `panelIn`, no bouncy easing or confetti. Honor `prefers-reduced-motion`.
+- **Accessibility:** contrast ≥4.5:1 on paper and paper-lo, visible `:focus-visible` ring, full keyboard operation, `aria-live` feedback, 44px tap targets.
+- **Mobile:** breakpoints 1180/1040/980/860/640/370. No horizontal page scroll at 390px.
+- **Content:** keep the "beside college, not instead of it" message. No course numbers or university branding. Never hand out answers: 3-tier hints, and a labeled solution that voids XP.
+- **Every PR:** tokens/kit only, light theme, screenshots at desktop 1440 + mobile 390, contrast passes, no runtime CDN/font calls, `npm test` + `npm run build` pass.
+
+Visual language inspired by a public robotics lab demo; no code, text, or assets copied.

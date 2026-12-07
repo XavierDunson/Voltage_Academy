@@ -9,6 +9,7 @@ import { KIRCHHOFF_BOSS_BONUS, KIRCHHOFF_FOOTER } from "../../course/chapters/ki
 import { LINEAR_SYSTEMS_BOSS_BONUS, LINEAR_SYSTEMS_FOOTER } from "../../course/chapters/linear-systems";
 import { OP_AMPS_BOSS_BONUS, OP_AMPS_FOOTER } from "../../course/chapters/op-amps";
 import { RATES_BOSS_BONUS, RATES_FOOTER } from "../../course/chapters/rates";
+import { RLC_BOSS_BONUS, RLC_FOOTER } from "../../course/chapters/rlc-second-order";
 import { STORAGE_BOSS_BONUS, STORAGE_FOOTER } from "../../course/chapters/storage";
 import { SUPERPOSITION_BOSS_BONUS, SUPERPOSITION_FOOTER } from "../../course/chapters/superposition";
 
@@ -47,6 +48,7 @@ const UNITS: Record<string, UnitId> = {
   "ac-steady-state": "E",
   "ac-power": "E",
   "bits-numbers": "C",
+  "rlc-second-order": "F",
   efields: "I",
   bfields: "I",
   faraday: "I",
@@ -390,6 +392,32 @@ const PRESENTATION: Record<string, ChapterPresentation> = {
         links: [
           { to: "/learn/bits-numbers/binary-place-values", label: "n-bit unsigned limits" },
           { to: "/learn/bits-numbers/signed-twos-complement", label: "two's complement" },
+        ],
+      },
+    },
+  },
+  "rlc-second-order": {
+    gateSolution: true,
+    bossBonus: RLC_BOSS_BONUS,
+    footer: RLC_FOOTER,
+    badgeTitle: "Damping Tuner",
+    bossNote:
+      "Natural frequency, critical resistance, underdamped ringing, and step response verified. Boss bonus added and Damping Tuner unlocked.",
+    asides: {
+      "resonant-frequency-alpha": {
+        lead: "Builds on first-order RC and RL transients and angular frequency from:",
+        links: [
+          { to: "/learn/storage/rc-play", label: "first-order RC curves" },
+          { to: "/learn/storage/inductors-rl", label: "inductors and RL transients" },
+          { to: "/learn/ac/sine-wave", label: "frequency and ω = 2πf" },
+        ],
+      },
+      "natural-vs-step-rlc": {
+        lead: "Combines capacitor and inductor rate laws with loop and junction checks from:",
+        links: [
+          { to: "/learn/rates/cap-ind-rates", label: "i = C dv/dt and v = L di/dt" },
+          { to: "/learn/kirchhoff/kcl", label: "KCL at one junction" },
+          { to: "/learn/kirchhoff/kvl", label: "walking one loop with KVL" },
         ],
       },
     },

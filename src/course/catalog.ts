@@ -13,6 +13,7 @@ import { kirchhoffChapter } from "./chapters/kirchhoff";
 import { linearSystemsChapter } from "./chapters/linear-systems";
 import { opAmpsChapter } from "./chapters/op-amps";
 import { ratesChapter } from "./chapters/rates";
+import { rlcSecondOrderChapter } from "./chapters/rlc-second-order";
 import { storageChapter } from "./chapters/storage";
 import { superpositionChapter } from "./chapters/superposition";
 import { emPreviewUnlocks } from "./preview";
@@ -1546,6 +1547,7 @@ export const CHAPTERS: Chapter[] = [
   acSteadyStateChapter,
   acPowerChapter,
   bitsNumbersChapter,
+  rlcSecondOrderChapter,
   electricChapter,
   magneticChapter,
   faradayChapter,

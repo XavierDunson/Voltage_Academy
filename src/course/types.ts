@@ -5,6 +5,7 @@ import type { AreaCurveSpec } from "../ui/schematics/accumulation-schematic";
 import type { BitGridSpec } from "../ui/schematics/bits-numbers-schematic";
 import type { OpAmpSpec } from "../ui/schematics/op-amps-schematic";
 import type { SlopeWaveSpec } from "../ui/schematics/rates-schematic";
+import type { RlcResponseSpec } from "../ui/schematics/rlc-second-order-schematic";
 import type { SuperpositionMixSpec } from "../ui/schematics/superposition-schematic";
 
 export type ArtName =
@@ -95,7 +96,12 @@ export type ArtName =
   | "bits-hex"
   | "bits-twos"
   | "bits-overflow"
-  | "bits-boss";
+  | "bits-boss"
+  | "rlc-damping"
+  | "rlc-cases"
+  | "rlc-ringing"
+  | "rlc-step"
+  | "rlc-boss";
 
 export type EmViz = "charges" | "potential" | "wire" | "generator";
 
@@ -147,7 +153,8 @@ export interface SchematicSpec {
     | "opamp"
     | "ac-net"
     | "power-triangle"
-    | "bit-grid";
+    | "bit-grid"
+    | "rlc-response";
   volts: number;
   volts2?: number;
   amps?: number;
@@ -163,6 +170,7 @@ export interface SchematicSpec {
   acNet?: AcNetSpec;
   powerTriangle?: PowerTriangleSpec;
   bitGrid?: BitGridSpec;
+  rlcResponse?: RlcResponseSpec;
   note?: string;
 }
 

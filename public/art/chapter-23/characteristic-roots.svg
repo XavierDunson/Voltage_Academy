@@ -1,0 +1,63 @@
+<svg role="img" aria-label="Complex s-plane root trajectory showing distinct negative real poles when overdamped, a repeated double pole at minus omega zero when critically damped, and complex conjugate poles minus alpha plus or minus j omega d along a semicircle of radius omega zero when underdamped" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M160 24 V256 M320 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">23</text>
+  </g>
+  <!-- Left card: s-plane root trajectory -->
+  <rect x="42" y="64" width="352" height="162" rx="16" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="218" y="82" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink-3)">S-PLANE: s² + 2αs + ω₀² = 0</text>
+  <!-- Axes: real sigma at y=154, imag j*omega at x=344 -->
+  <line x1="64" y1="154" x2="378" y2="154" stroke="var(--ink)" stroke-opacity="0.55" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="344" y1="90" x2="344" y2="216" stroke="var(--ink)" stroke-opacity="0.55" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="352" y="99" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--ink-3)">jω</text>
+  <text x="376" y="146" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--ink-3)">σ</text>
+  <text x="351" y="167" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">0</text>
+  <text x="68" y="104" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">STABLE LHP (σ &lt; 0)</text>
+  <!-- Semicircle of radius omega_0 = 56 centered at (344, 154) -->
+  <path d="M344 98 A56 56 0 0 0 288 154 A56 56 0 0 0 344 210" fill="none" stroke="var(--accent)" stroke-opacity="0.5" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <!-- Radius vector from origin to upper complex pole (310.4, 109.2) -->
+  <line x1="344" y1="154" x2="310.4" y2="109.2" stroke="var(--rule)" stroke-width="1.4"/>
+  <text x="331" y="128" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">ω₀</text>
+  <!-- Conjugate projections -->
+  <line x1="310.4" y1="109.2" x2="310.4" y2="198.8" stroke="var(--accent)" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <line x1="310.4" y1="109.2" x2="344" y2="109.2" stroke="var(--accent)" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <!-- Trajectory direction arrows along real axis -->
+  <path d="M276 154 H164 M172 150 L162 154 L172 158" fill="none" stroke="var(--k-sig)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="298" y1="154" x2="323" y2="154" stroke="var(--k-sig)" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- Overdamped poles s1, s2 -->
+  <g stroke="var(--k-sig)" stroke-width="2.2" stroke-linecap="round">
+    <path d="M144 150 L152 158 M152 150 L144 158"/>
+    <path d="M325 150 L333 158 M333 150 L325 158"/>
+  </g>
+  <text x="148" y="141" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-sig)">s₂</text>
+  <text x="329" y="172" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-sig)">s₁</text>
+  <!-- Critical double pole at (-omega_0, 0) = (288, 154) -->
+  <circle cx="288" cy="154" r="7" fill="var(--paper-hi)" stroke="var(--k-ctl)" stroke-width="1.8"/>
+  <path d="M284.5 150.5 L291.5 157.5 M291.5 150.5 L284.5 157.5" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+  <text x="272" y="174" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--ink)">−ω₀ (2×)</text>
+  <!-- Underdamped complex conjugate pair at (-alpha +- j*omega_d) -->
+  <g stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round">
+    <path d="M306.4 105.2 L314.4 113.2 M314.4 105.2 L306.4 113.2"/>
+    <path d="M306.4 194.8 L314.4 202.8 M314.4 194.8 L306.4 202.8"/>
+  </g>
+  <text x="298" y="105" text-anchor="end" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--accent-ink)">−α + jωd</text>
+  <text x="298" y="207" text-anchor="end" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--accent-ink)">−α − jωd</text>
+  <!-- Right card: Characteristic root summary -->
+  <rect x="410" y="64" width="190" height="162" rx="16" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="1.6"/>
+  <text x="505" y="84" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">THREE ROOT CASES</text>
+  <line x1="424" y1="95" x2="586" y2="95" stroke="var(--rule)"/>
+  <circle cx="428" cy="113" r="3.8" fill="var(--k-sig)"/>
+  <text x="438" y="116" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-sig)">OVER (α &gt; ω₀)</text>
+  <text x="438" y="130" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">two distinct real roots</text>
+  <circle cx="428" cy="151" r="3.8" fill="var(--k-ctl)"/>
+  <text x="438" y="154" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--ink)">CRIT (α = ω₀)</text>
+  <text x="438" y="168" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">repeated double pole −ω₀</text>
+  <circle cx="428" cy="189" r="3.8" fill="var(--accent)"/>
+  <text x="438" y="192" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--accent-ink)">UNDER (α &lt; ω₀)</text>
+  <text x="438" y="206" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">conjugate pair −α ± jωd</text>
+  <text x="320" y="258" text-anchor="middle" font-family="var(--serif)" font-size="18" fill="var(--ink)">As α drops below ω₀, two real poles collide at −ω₀ and split into −α ± jωd.</text>
+</svg>

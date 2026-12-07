@@ -1,0 +1,72 @@
+<svg role="img" aria-label="Continuity at t equals zero plus where an inductor holds initial current and a capacitor holds initial voltage, contrasted with DC steady state as t goes to infinity where the inductor becomes a short and the capacitor becomes an open" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M160 24 V256 M320 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">23</text>
+  </g>
+  <!-- Left card: Continuity at t = 0+ -->
+  <rect x="42" y="64" width="268" height="162" rx="16" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="1.6"/>
+  <text x="176" y="83" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">AT t = 0⁺ (CONTINUITY)</text>
+  <line x1="56" y1="94" x2="296" y2="94" stroke="var(--rule)"/>
+  <!-- Inductor row at t = 0+ -->
+  <path d="M60 124 H66 a5 5 0 0 1 10 0 a5 5 0 0 1 10 0 a5 5 0 0 1 10 0 a5 5 0 0 1 10 0 H112" fill="none" stroke="var(--k-sig)" stroke-width="2.1" stroke-linecap="round"/>
+  <text x="86" y="112" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--k-sig)">L</text>
+  <path d="M118 124 H136 M130 120 L138 124 L130 128" fill="none" stroke="var(--ink-3)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Current source circle -->
+  <line x1="160" y1="104" x2="160" y2="111" stroke="var(--ink)" stroke-width="1.6"/>
+  <line x1="160" y1="137" x2="160" y2="144" stroke="var(--ink)" stroke-width="1.6"/>
+  <circle cx="160" cy="124" r="13" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.8"/>
+  <path d="M160 132 V116 M156 121 L160 115 L164 121" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="182" y="121" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">iL(0⁺) = iL(0⁻)</text>
+  <text x="182" y="136" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">flux cannot jump</text>
+  <line x1="56" y1="156" x2="296" y2="156" stroke="var(--rule)"/>
+  <!-- Capacitor row at t = 0+ -->
+  <line x1="64" y1="186" x2="81" y2="186" stroke="var(--ink)" stroke-width="1.8"/>
+  <line x1="91" y1="186" x2="108" y2="186" stroke="var(--ink)" stroke-width="1.8"/>
+  <line x1="81" y1="173" x2="81" y2="199" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="91" y1="173" x2="91" y2="199" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/>
+  <text x="86" y="169" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--accent-ink)">C</text>
+  <path d="M118 186 H136 M130 182 L138 186 L130 190" fill="none" stroke="var(--ink-3)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Voltage source symbol -->
+  <line x1="160" y1="166" x2="160" y2="177" stroke="var(--ink)" stroke-width="1.6"/>
+  <line x1="160" y1="196" x2="160" y2="207" stroke="var(--ink)" stroke-width="1.6"/>
+  <line x1="149" y1="177" x2="171" y2="177" stroke="var(--k-pwr)" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="154" y1="184" x2="166" y2="184" stroke="var(--k-pwr)" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="149" y1="190" x2="171" y2="190" stroke="var(--k-pwr)" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="154" y1="196" x2="166" y2="196" stroke="var(--k-pwr)" stroke-width="1.6" stroke-linecap="round"/>
+  <text x="182" y="183" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--k-pwr)">vC(0⁺) = vC(0⁻)</text>
+  <text x="182" y="198" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">charge cannot jump</text>
+  <!-- Right card: DC steady state as t -> infinity -->
+  <rect x="330" y="64" width="270" height="162" rx="16" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="465" y="83" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--k-sig)">AS t → ∞ (STEADY STATE)</text>
+  <line x1="344" y1="94" x2="586" y2="94" stroke="var(--rule)"/>
+  <!-- Inductor row at t -> infinity: short -->
+  <path d="M348 124 H354 a5 5 0 0 1 10 0 a5 5 0 0 1 10 0 a5 5 0 0 1 10 0 a5 5 0 0 1 10 0 H400" fill="none" stroke="var(--k-sig)" stroke-width="2.1" stroke-linecap="round"/>
+  <text x="374" y="112" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--k-sig)">L</text>
+  <path d="M406 124 H424 M418 120 L426 124 L418 128" fill="none" stroke="var(--ink-3)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Short wire -->
+  <line x1="436" y1="124" x2="474" y2="124" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="436" cy="124" r="3.4" fill="var(--ink)"/>
+  <circle cx="474" cy="124" r="3.4" fill="var(--ink)"/>
+  <text x="484" y="121" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink)">SHORT (vL = 0)</text>
+  <text x="484" y="136" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">di/dt = 0 → wire</text>
+  <line x1="344" y1="156" x2="586" y2="156" stroke="var(--rule)"/>
+  <!-- Capacitor row at t -> infinity: open -->
+  <line x1="352" y1="186" x2="369" y2="186" stroke="var(--ink)" stroke-width="1.8"/>
+  <line x1="379" y1="186" x2="396" y2="186" stroke="var(--ink)" stroke-width="1.8"/>
+  <line x1="369" y1="173" x2="369" y2="199" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="379" y1="173" x2="379" y2="199" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/>
+  <text x="374" y="169" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--accent-ink)">C</text>
+  <path d="M406 186 H424 M418 182 L426 186 L418 190" fill="none" stroke="var(--ink-3)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Open gap -->
+  <line x1="434" y1="186" x2="447" y2="186" stroke="var(--k-pwr)" stroke-width="2"/>
+  <line x1="463" y1="186" x2="476" y2="186" stroke="var(--k-pwr)" stroke-width="2"/>
+  <circle cx="447" cy="186" r="3.4" fill="var(--paper-hi)" stroke="var(--k-pwr)" stroke-width="1.8"/>
+  <circle cx="463" cy="186" r="3.4" fill="var(--paper-hi)" stroke="var(--k-pwr)" stroke-width="1.8"/>
+  <text x="484" y="183" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--k-pwr)">OPEN (iC = 0)</text>
+  <text x="484" y="198" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">dv/dt = 0 → break</text>
+  <text x="320" y="258" text-anchor="middle" font-family="var(--serif)" font-size="18" fill="var(--ink)">At t = 0⁺ L holds iL and C holds vC; at t → ∞ L shorts and C opens.</text>
+</svg>

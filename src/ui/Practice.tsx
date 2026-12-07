@@ -1,9 +1,9 @@
 import { useMemo, useState, type FormEvent } from "react";
 import type { ChoiceStep, Problem } from "../course/types";
-import { gradeAnswer } from "../lib/answers";
+import { gradeAnswer, toleranceFor } from "../lib/answers";
 import { evalWithVars } from "../lib/expr";
 import { fill } from "../lib/format";
-import { progressStore, solutionUnlocked, xpForHints } from "../lib/progress";
+import { progressStore, solutionUnlocked, starsForHints, xpForHints } from "../lib/progress";
 import { freshSeed, makeRng } from "../lib/rng";
 import { Rich } from "./math";
 import { Schematic } from "./schematic";
@@ -13,13 +13,16 @@ export function Practice({
   problems,
   onClear,
   gateSolution = false,
+  gateHints = false,
   accentCheck = false,
 }: {
   lessonKey: string;
   problems: Problem[];
   onClear: () => void;
-  /** Chapter 5: the solution stays shut until the learner has tried once, and opening it spends the problem's star (no XP). */
+  /** Chapter 5 and the field chapters: the solution stays shut until the learner has tried once, and opening it spends the problem's star (no XP). */
   gateSolution?: boolean;
+  /** Field chapters: hints stay shut until the learner has tried once. */
+  gateHints?: boolean;
   /** The one accent pill in the view. Other buttons stay ink. */
   accentCheck?: boolean;
 }) {
@@ -93,7 +96,12 @@ export function Practice({
       setTone("wrong");
       return;
     }
-    const graded = gradeAnswer(input, expected, { unit: step.unit }, mistakes);
+    const graded = gradeAnswer(
+      input,
+      expected,
+      gateHints ? { unit: step.unit, abs: toleranceFor(expected, step.abs) } : { unit: step.unit },
+      mistakes,
+    );
     if (graded.status === "correct") {
       setFeedback("That's the one.");
       setTone("good");
@@ -117,6 +125,7 @@ export function Practice({
   }
 
   function openHint() {
+    if (gateHints && attempts < 1) return;
     if (hints >= 3) return;
     setHints((n) => n + 1);
     progressStore.noteHint();
@@ -163,6 +172,7 @@ export function Practice({
     );
   }
 
+  const stars = starsForHints(hints, revealed);
   return (
     <section className="practice">
       <header className="practice-head">
@@ -170,6 +180,12 @@ export function Practice({
           {problem.title} · step {stepIndex + 1} of {problem.steps.length}
         </p>
         <h3>{problem.title}</h3>
+        {gateHints ? (
+          <p className="stars" aria-label={`${stars} of 3 stars`}>
+            {"★".repeat(stars)}
+            {"☆".repeat(3 - stars)}
+          </p>
+        ) : null}
         <Rich text={fill(problem.intro, vars)} />
       </header>
       {schematic ? <Schematic spec={schematic} /> : null}
@@ -201,7 +217,7 @@ export function Practice({
         </p>
       ) : null}
       <div className="hint-row">
-        <button type="button" className="btn ghost" onClick={openHint} disabled={hints >= 3}>
+        <button type="button" className="btn ghost" onClick={openHint} disabled={hints >= 3 || (gateHints && attempts < 1)}>
           Hint {Math.min(hints + 1, 3)}
         </button>
         <button type="button" className="btn danger-quiet" onClick={showSolution} disabled={!solutionUnlocked(attempts, gateSolution)}>
@@ -231,7 +247,11 @@ export function Practice({
           ))}
         </ol>
       ) : (
-        <p className="hint-note">Hints narrow it down. The first is how to think, the second names the rule, the third sets up the arithmetic. Each one pays less XP.</p>
+        <p className="hint-note">
+          {gateHints
+            ? "Try an answer before a hint. Hints then go from a nudge, to the rule, to the setup. Each one pays less XP. Show me, after a try, spends the star."
+            : "Hints narrow it down. The first is how to think, the second names the rule, the third sets up the arithmetic. Each one pays less XP."}
+        </p>
       )}
       {revealed ? (
         <div className="solution">

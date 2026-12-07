@@ -115,7 +115,7 @@
 .k5-foot { color: var(--ink-3); font-size: 13.5px; margin-top: 1.2rem; padding-top: 0.8rem; border-top: 1px solid var(--rule); }
 .k5-review { color: var(--ink-2); }
 .k5-review a { color: var(--accent-ink); }
-.k5-award { display: flex; gap: 1rem; align-items: center; }
+.k5-award, .badge-inline { display: flex; gap: 0.7rem; align-items: center; }
 .badge-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 0.8rem; }
 .badge-row figure { margin: 0; background: var(--paper-hi); border: 1px solid var(--rule); border-radius: var(--radius-card); padding: 0.8rem; }
 .badge-row figcaption { font-family: var(--serif); font-weight: 600; margin-top: 0.4rem; }

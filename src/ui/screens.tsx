@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { NavLink, Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { CHAPTERS, findLesson, isLessonOpen, lessonKey, lockHint, playableLessons } from "../course/catalog";
+import { COMPANION_LINE, emPreviewActive } from "../course/preview";
 import type { Chapter, Lesson, ToolId } from "../course/types";
 import { levelFor, progressStore } from "../lib/progress";
 import { useProgress } from "./progress-hook";
@@ -10,6 +11,7 @@ import { Practice } from "./Practice";
 import { Workbench } from "./Workbench";
 import { TriangleTool } from "./TriangleTool";
 import { CircleTools } from "./CircleTools";
+import { EmLab } from "./em-labs";
 import { presentationFor, UNIT_META, unitFor, type UnitId } from "./theme/units";
 import {
   Button,
@@ -256,8 +258,13 @@ export function PathPage() {
         kicker="The path"
         titleAs="h1"
         title="Chapters in the order a first circuits course usually meets them."
-        lead="Chapters 1–5 are built. You play them in order: each lesson opens the next, and the boss opens the next chapter. Later chapters are outlines you can read now. The order is one list, so a program can restack it."
+        lead="Chapters 1–5 are built, and so are the field chapters at the end of the path. You play a chapter in order: each lesson opens the next, and the boss opens the next chapter that has one. Outlines in between can be read now. The order is one list, so a program can restack it."
       />
+      {emPreviewActive() ? (
+        <Card title="Preview is on">
+          <p>The electricity and magnetism chapters are unlocked in this browser. Everyone else still follows the bosses.</p>
+        </Card>
+      ) : null}
       {!progress.introSeen ? (
         <Card accent title="How a lesson works">
           <Steps
@@ -308,7 +315,12 @@ export function PathPage() {
                   <h3>{chapter.title}</h3>
                   <p>{chapter.blurb}</p>
                   <p className="meta">{chapter.college}</p>
-                  {progress.badges.includes(chapter.id) ? <Badge id={chapter.id} earned /> : null}
+                  {progress.badges.includes(chapter.id) ? (
+                    <span className="badge-inline">
+                      <Badge id={chapter.id} earned />
+                      {chapter.badge ? <span>{chapter.badge}</span> : null}
+                    </span>
+                  ) : null}
                   <div>
                     {chapter.lessons.map((lesson, index) => {
                       const open = isLessonOpen(chapter, lesson, progress.lessons);
@@ -399,6 +411,8 @@ export function LessonView({ chapterId, lessonId }: { chapterId: string; lessonI
 
   const index = chapter.lessons.findIndex((item) => item.id === lesson.id);
   const aside = presentation?.asides?.[lesson.id];
+  const field = unitFor(chapter.id) === "I";
+  const badgeTitle = chapter.badge ?? presentation?.badgeTitle ?? `Chapter ${chapter.number} badge`;
   const following = nextOpen(chapter.id, lesson.id, progress.lessons);
   const nextChapter = CHAPTERS[CHAPTERS.findIndex((item) => item.id === chapter.id) + 1];
   const bars: 1 | 2 | 3 = lesson.boss ? 3 : lesson.kind === "outline" ? 1 : 2;
@@ -470,6 +484,7 @@ export function LessonView({ chapterId, lessonId }: { chapterId: string; lessonI
               <Level bars={1} label="Being built" />
             </Card>
           ) : null}
+          {lesson.viz ? <EmLab viz={lesson.viz} /> : null}
           {lesson.tool ? <ToolSlot tool={lesson.tool} onSolved={() => setToolDone(true)} /> : null}
           {lesson.problems ? (
             <Practice
@@ -477,13 +492,14 @@ export function LessonView({ chapterId, lessonId }: { chapterId: string; lessonI
               lessonKey={lessonKey(chapter.id, lesson.id)}
               problems={lesson.problems}
               onClear={() => setProblemsDone(true)}
-              gateSolution={presentation?.gateSolution ?? false}
+              gateSolution={(presentation?.gateSolution ?? false) || field}
+              gateHints={field}
               accentCheck
             />
           ) : null}
           {lesson.bench ? <Workbench missionId={lesson.bench} onPass={() => setBenchDone(true)} /> : null}
           {stored && lesson.boss ? (
-            <Card accent className="k5-award" title={presentation?.badgeTitle ?? `Chapter ${chapter.number} badge`}>
+            <Card accent className="k5-award" title={badgeTitle}>
               <Badge id={chapter.id} earned />
               <p>{presentation?.bossNote ?? "Saved with the progress on this browser. New numbers on the boss still pay XP. The badge stays."}</p>
             </Card>
@@ -504,8 +520,8 @@ export function LessonView({ chapterId, lessonId }: { chapterId: string; lessonI
             </Card>
           ) : null}
         </div>
-        {presentation?.footer ? <p className="k5-foot wrap--read">{presentation.footer}</p> : null}
-        <Dialog open={badgeOpen} title={presentation?.badgeTitle ?? `Chapter ${chapter.number} badge`} onClose={() => setBadgeOpen(false)}>
+        {presentation?.footer || field ? <p className="k5-foot wrap--read">{presentation?.footer ?? COMPANION_LINE}</p> : null}
+        <Dialog open={badgeOpen} title={badgeTitle} onClose={() => setBadgeOpen(false)}>
           <Badge id={chapter.id} earned />
           <p>Next chapter is open.</p>
           {nextChapter ? (
@@ -574,7 +590,7 @@ export function ProgressPage() {
           return (
             <figure key={chapter.id}>
               <Badge id={chapter.id} earned={earned} />
-              <figcaption>{presentation?.badgeTitle ?? chapter.title}</figcaption>
+              <figcaption>{chapter.badge ?? presentation?.badgeTitle ?? chapter.title}</figcaption>
               {earned ? null : <p className="meta">Beat the Ch {chapter.number} boss</p>}
             </figure>
           );
@@ -603,6 +619,30 @@ export function ProgressPage() {
         }}
       >
         Reset this browser's progress
+      </Button>
+    </div>
+  );
+}
+
+export function PreviewGate() {
+  useEffect(() => {
+    try {
+      window.localStorage.setItem("voltage-academy-preview", "em");
+    } catch {
+      /* private mode */
+    }
+  }, []);
+  return (
+    <div className="page">
+      <SectionHead
+        n="01"
+        kicker="Preview"
+        titleAs="h1"
+        title="The field chapters are unlocked on this browser."
+        lead="Lessons still remember what you've finished. This switch only skips the earlier bosses so the electricity and magnetism path can be walked on its own. It isn't linked from the menu."
+      />
+      <Button variant="accent" to="/path">
+        Open the path
       </Button>
     </div>
   );

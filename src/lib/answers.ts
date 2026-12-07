@@ -24,7 +24,7 @@ export type Grade =
   | { status: "unit"; message: string }
   | { status: "unreadable"; message: string };
 
-const BASES = new Set(["A", "V", "Ω", "W", "J", "C", "s", "Hz", "F", "H", "deg", ""]);
+const BASES = new Set(["A", "V", "Ω", "W", "J", "C", "s", "Hz", "F", "H", "deg", "", "N", "T", "Wb", "NC"]);
 
 /** alias, multiplier into the base unit, base unit */
 const SUFFIXES: [string, number, string][] = [
@@ -108,7 +108,43 @@ const SUFFIXES: [string, number, string][] = [
   ["degree", 1, "deg"],
   ["deg", 1, "deg"],
   ["°", 1, "deg"],
+  ["kilonewtons", 1e3, "N"],
+  ["millinewtons", 1e-3, "N"],
+  ["millinewton", 1e-3, "N"],
+  ["micronewtons", 1e-6, "N"],
+  ["micronewton", 1e-6, "N"],
+  ["newtons", 1, "N"],
+  ["newton", 1, "N"],
+  ["kN", 1e3, "N"],
+  ["mN", 1e-3, "N"],
+  ["uN", 1e-6, "N"],
+  ["N", 1, "N"],
+  ["microteslas", 1e-6, "T"],
+  ["microtesla", 1e-6, "T"],
+  ["milliteslas", 1e-3, "T"],
+  ["millitesla", 1e-3, "T"],
+  ["teslas", 1, "T"],
+  ["tesla", 1, "T"],
+  ["uT", 1e-6, "T"],
+  ["mT", 1e-3, "T"],
+  ["T", 1, "T"],
+  ["microwebers", 1e-6, "Wb"],
+  ["microweber", 1e-6, "Wb"],
+  ["milliwebers", 1e-3, "Wb"],
+  ["milliweber", 1e-3, "Wb"],
+  ["webers", 1, "Wb"],
+  ["weber", 1, "Wb"],
+  ["uWb", 1e-6, "Wb"],
+  ["mWb", 1e-3, "Wb"],
+  ["Wb", 1, "Wb"],
+  ["kN/C", 1e3, "NC"],
+  ["kV/m", 1e3, "NC"],
+  ["N/C", 1, "NC"],
+  ["V/m", 1, "NC"],
 ];
+
+/** Single-letter SI symbols where case is the difference between a unit and a prefix. */
+const EXACT_TAIL = new Set(["N", "mN", "uN", "kN", "T", "mT", "uT", "Wb", "mWb", "uWb"]);
 
 const PREFIX_ONLY: Record<string, number> = {
   p: 1e-12,
@@ -122,6 +158,16 @@ const PREFIX_ONLY: Record<string, number> = {
   G: 1e9,
   T: 1e12,
 };
+
+/**
+ * Absolute window for a graded number. The default 1e-9 floor is larger than
+ * a picofarad-scale answer, so small quantities use a pure relative window.
+ */
+export function toleranceFor(expected: number, abs?: number): number {
+  if (abs !== undefined) return abs;
+  if (Math.abs(expected) < 1e-4) return 0;
+  return 1e-9;
+}
 
 export function within(got: number, expected: number, rel = 0.015, abs = 1e-9): boolean {
   if (!Number.isFinite(got) || !Number.isFinite(expected)) return false;
@@ -245,6 +291,14 @@ function unitName(unit: string): string {
       return "henries";
     case "deg":
       return "degrees";
+    case "N":
+      return "newtons";
+    case "T":
+      return "tesla";
+    case "Wb":
+      return "webers";
+    case "NC":
+      return "newtons per coulomb";
     default:
       return "a plain number";
   }
@@ -286,6 +340,8 @@ function peel(input: string): { expr: string; mult: number; unit: string | null 
 function endsWithUnit(input: string, alias: string): boolean {
   if (input.length < alias.length) return false;
   const tail = input.slice(input.length - alias.length);
+  if (alias.includes("/")) return tail.toLowerCase() === alias.toLowerCase();
+  if (EXACT_TAIL.has(alias)) return tail === alias;
   // MΩ is mega; mΩ is milli. Case matters for those symbols.
   if (alias === "Ω" || alias === "°" || alias === "kΩ" || alias === "MΩ" || alias === "mΩ") {
     return tail === alias;

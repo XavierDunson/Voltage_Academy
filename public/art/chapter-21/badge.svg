@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" role="img" aria-label="Power Factor badge">
+  <circle cx="36" cy="36" r="34" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.6"/>
+  <circle cx="36" cy="36" r="28" fill="none" stroke="var(--accent)" stroke-width="1.4"/>
+  <!-- Right power triangle P, Q, S -->
+  <polygon points="21,42 47,42 47,21" fill="var(--accent)" fill-opacity="0.16"/>
+  <path d="M42.5 42 V37.5 H47" fill="none" stroke="var(--ink-3)" stroke-width="1"/>
+  <line x1="21" y1="42" x2="47" y2="42" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="47" y1="42" x2="47" y2="21" stroke="var(--k-sig)" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="21" y1="42" x2="47" y2="21" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M28.5 42 A7.5 7.5 0 0 0 26.8 37.3" fill="none" stroke="var(--accent)" stroke-width="1.2"/>
+  <text x="30" y="28" text-anchor="middle" fill="var(--accent-ink)" font-family="var(--mono)" font-size="6.8" font-weight="600">S</text>
+  <text x="52" y="34" text-anchor="middle" fill="var(--k-sig)" font-family="var(--mono)" font-size="6.8" font-weight="600">Q</text>
+  <text x="34" y="49.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-size="6.5" font-weight="600">P</text>
+  <text x="36" y="59.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-size="7" font-weight="600" letter-spacing="0.6">kVA</text>
+</svg>

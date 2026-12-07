@@ -1,0 +1,54 @@
+<svg role="img" aria-label="Right power triangle showing real power base P, upward inductive plus Q and downward capacitive minus Q legs, apparent power hypotenuse magnitude of S, and cosine theta equals power factor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M160 24 V256 M320 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">21</text>
+  </g>
+  <!-- Left card: Power triangle with +Q lagging and -Q leading -->
+  <rect x="42" y="62" width="346" height="168" rx="16" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="215" y="80" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink-3)">LAGGING (+Q) VS LEADING (−Q)</text>
+  <!-- Shaded upper inductive and lower capacitive triangles -->
+  <polygon points="84,152 268,152 268,94" fill="var(--accent)" fill-opacity="0.12"/>
+  <polygon points="84,152 268,152 268,208" fill="var(--k-ctl)" fill-opacity="0.10"/>
+  <!-- Right-angle markers -->
+  <path d="M256 152 V140 H268" fill="none" stroke="var(--ink-3)" stroke-width="1.3"/>
+  <path d="M256 152 V164 H268" fill="none" stroke="var(--ink-3)" stroke-width="1.3" stroke-dasharray="3 2"/>
+  <!-- Lower capacitive triangle (dashed) -->
+  <line x1="268" y1="152" x2="268" y2="208" stroke="var(--k-ctl)" stroke-width="2.2" stroke-dasharray="5 3"/>
+  <line x1="84" y1="152" x2="268" y2="208" stroke="var(--ink-3)" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="276" y="184" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink)">−Q (C, lead)</text>
+  <text x="164" y="196" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">|S|</text>
+  <!-- Shared horizontal base P -->
+  <line x1="84" y1="152" x2="268" y2="152" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/>
+  <rect x="150" y="142" width="54" height="19" rx="5" fill="var(--paper-hi)" stroke="var(--accent)" stroke-opacity="0.45"/>
+  <text x="177" y="155" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">P (W)</text>
+  <!-- Upper inductive leg +Q and hypotenuse |S| -->
+  <line x1="268" y1="152" x2="268" y2="94" stroke="var(--k-sig)" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="84" y1="152" x2="268" y2="94" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="268" cy="94" r="4.2" fill="var(--accent)" stroke="var(--paper-hi)" stroke-width="1.4"/>
+  <circle cx="268" cy="208" r="3.8" fill="var(--k-ctl)" stroke="var(--paper-hi)" stroke-width="1.4"/>
+  <text x="276" y="126" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--k-sig)">+Q (L, lag)</text>
+  <text x="166" y="114" text-anchor="end" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">|S| (VA)</text>
+  <!-- Angle arcs -->
+  <path d="M120 152 A36 36 0 0 0 118.3 141.2" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
+  <text x="129" y="144" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">+θ</text>
+  <path d="M116 152 A32 32 0 0 1 114.6 161.3" fill="none" stroke="var(--k-ctl)" stroke-width="1.6"/>
+  <text x="126" y="167" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">−θ</text>
+  <!-- Right card: Power triangle relations -->
+  <rect x="404" y="62" width="196" height="168" rx="16" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="1.6"/>
+  <text x="502" y="82" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">POWER TRIANGLE</text>
+  <line x1="418" y1="93" x2="586" y2="93" stroke="var(--rule)"/>
+  <text x="420" y="116" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink)">|S| = √(P² + Q²)</text>
+  <rect x="418" y="127" width="168" height="26" rx="7" fill="var(--accent)" fill-opacity="0.12" stroke="var(--accent)" stroke-opacity="0.45"/>
+  <text x="502" y="144" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--accent-ink)">PF = cos θ = P / |S|</text>
+  <text x="420" y="172" font-family="var(--mono)" font-size="10.5" fill="var(--ink)">tan θ = Q / P</text>
+  <line x1="418" y1="184" x2="586" y2="184" stroke="var(--rule)"/>
+  <circle cx="426" cy="200" r="4" fill="var(--k-sig)"/>
+  <text x="436" y="204" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-sig)">+Q lag</text>
+  <circle cx="512" cy="200" r="4" fill="var(--k-ctl)"/>
+  <text x="522" y="204" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--ink)">−Q lead</text>
+  <text x="320" y="258" text-anchor="middle" font-family="var(--serif)" font-size="18" fill="var(--ink)">Real power P, reactive Q, and apparent |S| form a right triangle with cos θ = PF.</text>
+</svg>

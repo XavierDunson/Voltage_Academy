@@ -1,6 +1,7 @@
 import { CHAPTERS } from "../course/catalog";
 import type { ArtName } from "../course/types";
 import { AcArt, AcBadge, isAcArt, type AcArtName } from "./ac-art";
+import { AcPowerArt, AcPowerBadge, isAcPowerArt, type AcPowerArtName } from "./ac-power-art";
 import {
   AcSteadyStateArt,
   AcSteadyStateBadge,
@@ -37,6 +38,7 @@ type ClassicArt = Exclude<
   | SuperpositionArtName
   | OpAmpsArtName
   | AcSteadyStateArtName
+  | AcPowerArtName
 >;
 
 export function Logo({ size = 28 }: { size?: number }) {
@@ -95,6 +97,7 @@ export function Art({ name }: { name: ArtName }) {
   if (isSuperpositionArt(name)) return <SuperpositionArt name={name} />;
   if (isOpAmpsArt(name)) return <OpAmpsArt name={name} />;
   if (isAcSteadyStateArt(name)) return <AcSteadyStateArt name={name} />;
+  if (isAcPowerArt(name)) return <AcPowerArt name={name} />;
   if (isEmArt(name)) {
     return (
       <div className="art-frame" data-unit="I" data-art={name}>
@@ -385,6 +388,7 @@ export function Badge({ id, earned = true }: { id: string; earned?: boolean }) {
   if (id === "superposition") return <SuperpositionBadge earned={earned} />;
   if (id === "op-amps") return <OpAmpsBadge earned={earned} />;
   if (id === "ac-steady-state") return <AcSteadyStateBadge earned={earned} />;
+  if (id === "ac-power") return <AcPowerBadge earned={earned} />;
   if (id === "efields" || id === "bfields" || id === "faraday") return <EmBadge id={id} />;
   const chapter = CHAPTERS.find((item) => item.id === id);
   const numeral = String(chapter?.number ?? "").padStart(2, "0");

@@ -1,4 +1,5 @@
 import type { Rng } from "../lib/rng";
+import type { PowerTriangleSpec } from "../ui/schematics/ac-power-schematic";
 import type { AcNetSpec } from "../ui/schematics/ac-steady-state-schematic";
 import type { AreaCurveSpec } from "../ui/schematics/accumulation-schematic";
 import type { OpAmpSpec } from "../ui/schematics/op-amps-schematic";
@@ -83,7 +84,12 @@ export type ArtName =
   | "ac-net-series"
   | "ac-net-parallel"
   | "ac-net-thevenin"
-  | "ac-net-boss";
+  | "ac-net-boss"
+  | "acp-instant"
+  | "acp-complex"
+  | "acp-triangle"
+  | "acp-correction"
+  | "acp-boss";
 
 export type EmViz = "charges" | "potential" | "wire" | "generator";
 
@@ -133,7 +139,8 @@ export interface SchematicSpec {
     | "area-curve"
     | "superposition-mix"
     | "opamp"
-    | "ac-net";
+    | "ac-net"
+    | "power-triangle";
   volts: number;
   volts2?: number;
   amps?: number;
@@ -147,6 +154,7 @@ export interface SchematicSpec {
   superpositionMix?: SuperpositionMixSpec;
   opAmp?: OpAmpSpec;
   acNet?: AcNetSpec;
+  powerTriangle?: PowerTriangleSpec;
   note?: string;
 }
 

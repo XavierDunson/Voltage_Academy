@@ -1,0 +1,10 @@
+---
+description: Voltage Academy project plan (read before any work)
+alwaysApply: true
+---
+
+# Project plan
+
+Before starting work, read [AGENTS.md](../../AGENTS.md). It points to the rules, the live status, the approved roadmap, the design rules, and the chapter job template.
+
+Do not build a chapter that STATUS.md, an open PR, or a branch (including `antigravity/*`) already covers. Update `docs/plan/STATUS.md` in the same PR when you start or finish a chapter. Xavier merges all PRs.

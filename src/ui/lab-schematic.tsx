@@ -1,6 +1,7 @@
 import { useId } from "react";
 import type { SchematicSpec, ScopeSpec } from "../course/types";
 import { formatNum, formatQty } from "../lib/format";
+import { SlopeWaveSchematic } from "./schematics/rates-schematic";
 
 const INK = "var(--ink)";
 const ACCENT = "var(--accent)";
@@ -28,7 +29,8 @@ export function isLabSchematic(kind: SchematicSpec["kind"]): boolean {
     kind === "current-src" ||
     kind === "rc-loop" ||
     kind === "rl-loop" ||
-    kind === "scope"
+    kind === "scope" ||
+    kind === "slope-wave"
   );
 }
 
@@ -63,6 +65,7 @@ export function LabSchematic({ spec }: { spec: SchematicSpec }) {
         {spec.kind === "rc-loop" ? <RcLoop spec={spec} /> : null}
         {spec.kind === "rl-loop" ? <RlLoop spec={spec} /> : null}
         {spec.kind === "scope" && spec.scope ? <Scope scope={spec.scope} clipId={clipId} /> : null}
+        {spec.kind === "slope-wave" && spec.slopeWave ? <SlopeWaveSchematic spec={spec.slopeWave} /> : null}
       </svg>
     </figure>
   );

@@ -3,6 +3,7 @@ import { EQUIVALENTS_BOSS_BONUS, EQUIVALENTS_FOOTER } from "../../course/chapter
 import { FLIP_FLOPS_BOSS_BONUS, FLIP_FLOPS_FOOTER } from "../../course/chapters/flip-flops-fsm";
 import { KIRCHHOFF_BOSS_BONUS, KIRCHHOFF_FOOTER } from "../../course/chapters/kirchhoff";
 import { LINEAR_SYSTEMS_BOSS_BONUS, LINEAR_SYSTEMS_FOOTER } from "../../course/chapters/linear-systems";
+import { RATES_BOSS_BONUS, RATES_FOOTER } from "../../course/chapters/rates";
 import { STORAGE_BOSS_BONUS, STORAGE_FOOTER } from "../../course/chapters/storage";
 
 export type UnitId = "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "I";
@@ -33,6 +34,7 @@ const UNITS: Record<string, UnitId> = {
   phasors: "E",
   preview: "D",
   "flip-flops-fsm": "C",
+  rates: "D",
   efields: "I",
   bfields: "I",
   faraday: "I",
@@ -179,6 +181,26 @@ const PRESENTATION: Record<string, ChapterPresentation> = {
           { to: "/learn/flip-flops-fsm/edge-triggered-dff", label: "edge-triggered timing" },
           { to: "/learn/flip-flops-fsm/t-jk-counters", label: "T/JK counters and log₂ sizing" },
         ],
+      },
+    },
+  },
+  rates: {
+    gateSolution: true,
+    bossBonus: RATES_BOSS_BONUS,
+    footer: RATES_FOOTER,
+    badgeTitle: "Slope Finder",
+    bossNote: "All piecewise ramps, inductor slopes, and sinusoidal rates solved. Boss bonus added and Slope Finder unlocked.",
+    asides: {
+      "trig-exp-rates": {
+        lead: "Builds on sine waves and exponential decay from earlier chapters:",
+        links: [
+          { to: "/learn/ac/sine-wave", label: "sine frequency and ω = 2πf" },
+          { to: "/learn/storage/discharge-and-time", label: "exponential decay and τ" },
+        ],
+      },
+      "cap-ind-rates": {
+        lead: "Turns the rate laws introduced conceptually in:",
+        links: [{ to: "/learn/storage/capacitor-charge", label: "charge and current in a capacitor" }],
       },
     },
   },

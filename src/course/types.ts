@@ -1,4 +1,5 @@
 import type { Rng } from "../lib/rng";
+import type { SlopeWaveSpec } from "../ui/schematics/rates-schematic";
 
 export type ArtName =
   | "prefixes"
@@ -53,7 +54,12 @@ export type ArtName =
   | "ff-edge"
   | "ff-counters"
   | "ff-fsm"
-  | "ff-boss";
+  | "ff-boss"
+  | "rates-secant"
+  | "rates-power"
+  | "rates-trig"
+  | "rates-cap-ind"
+  | "rates-boss";
 
 export type EmViz = "charges" | "potential" | "wire" | "generator";
 
@@ -98,7 +104,8 @@ export interface SchematicSpec {
     | "current-src"
     | "rc-loop"
     | "rl-loop"
-    | "scope";
+    | "scope"
+    | "slope-wave";
   volts: number;
   volts2?: number;
   amps?: number;
@@ -107,6 +114,7 @@ export interface SchematicSpec {
   resistors: { label: string; ohms: number }[];
   branches?: SchematicBranch[];
   scope?: ScopeSpec;
+  slopeWave?: SlopeWaveSpec;
   note?: string;
 }
 

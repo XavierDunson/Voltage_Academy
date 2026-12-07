@@ -1,0 +1,54 @@
+<svg role="img" aria-label="A quadratic voltage parabola with tangents growing steeper beside a linear graph of its derivative dv over dt equals 2 a t" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M160 24 V256 M320 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">16</text>
+  </g>
+  <!-- Left card: Quadratic ramp v(t) = a t^2 -->
+  <rect x="42" y="64" width="260" height="164" rx="16" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="172" y="84" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">QUADRATIC: v(t) = a·t²</text>
+  <path d="M78 198 H282 M78 198 V94" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round"/>
+  <text x="71" y="102" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">v</text>
+  <text x="278" y="213" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">t</text>
+  <!-- Parabola -->
+  <path d="M78.0 198.0 L85.8 197.8 L93.5 197.3 L101.3 196.5 L109.0 195.4 L116.8 193.9 L124.5 192.1 L132.3 190.0 L140.0 187.5 L147.8 184.7 L155.5 181.6 L163.3 178.1 L171.0 174.4 L178.8 170.3 L186.5 165.8 L194.3 161.1 L202.0 156.0 L209.8 150.6 L217.5 144.8 L225.3 138.8 L233.0 132.4 L240.8 125.6 L248.5 118.6 L256.3 111.2 L264.0 103.5" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Tangents at t=0, t=1, t=2.4 -->
+  <line x1="72" y1="198" x2="108" y2="198" stroke="var(--ink-3)" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="108" y1="198.3" x2="176" y2="175.3" stroke="var(--k-sig)" stroke-width="2" stroke-linecap="round"/>
+  <line x1="196.8" y1="161.9" x2="256.8" y2="113.1" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Tangent dots -->
+  <circle cx="78" cy="198" r="3.6" fill="var(--paper-hi)" stroke="var(--ink-3)" stroke-width="1.8"/>
+  <circle cx="140" cy="187.5" r="4.2" fill="var(--paper-hi)" stroke="var(--k-sig)" stroke-width="2"/>
+  <circle cx="226.8" cy="137.5" r="4.6" fill="var(--accent)" stroke="var(--paper-hi)" stroke-width="1.5"/>
+  <!-- Labels on parabola -->
+  <text x="102" y="213" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">slope 0</text>
+  <text x="148" y="168" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-sig)">t₁</text>
+  <text x="208" y="130" text-anchor="end" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--accent-ink)">t₂ steeper</text>
+  <!-- Center derivative arrow -->
+  <path d="M306 146 H332 M325 141 L334 146 L325 151" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="320" y="134" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">d/dt</text>
+  <!-- Right card: Linear slope dv/dt = 2at -->
+  <rect x="338" y="64" width="262" height="164" rx="16" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="1.6"/>
+  <text x="469" y="84" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--accent-ink)">LINEAR SLOPE: dv/dt = 2a·t</text>
+  <path d="M376 198 H580 M376 198 V94" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round"/>
+  <text x="369" y="102" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">dv/dt</text>
+  <text x="576" y="213" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">t</text>
+  <!-- Drop guides -->
+  <line x1="438" y1="166" x2="438" y2="198" stroke="var(--k-sig)" stroke-width="1.3" stroke-dasharray="3 3"/>
+  <line x1="524.8" y1="121.2" x2="524.8" y2="198" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="3 3"/>
+  <!-- Straight slope line -->
+  <line x1="376" y1="198" x2="562" y2="102" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Matching dots -->
+  <circle cx="376" cy="198" r="3.6" fill="var(--paper-hi)" stroke="var(--ink-3)" stroke-width="1.8"/>
+  <circle cx="438" cy="166" r="4.2" fill="var(--paper-hi)" stroke="var(--k-sig)" stroke-width="2"/>
+  <circle cx="524.8" cy="121.2" r="4.6" fill="var(--accent)" stroke="var(--paper-hi)" stroke-width="1.5"/>
+  <!-- Labels -->
+  <text x="438" y="213" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-sig)">t₁</text>
+  <text x="525" y="213" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--accent-ink)">t₂</text>
+  <rect x="384" y="100" width="126" height="22" rx="6" fill="var(--paper)" stroke="var(--rule)"/>
+  <text x="447" y="115" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--ink)">d/dt(tⁿ) = n·tⁿ⁻¹</text>
+  <text x="320" y="258" text-anchor="middle" font-family="var(--serif)" font-size="18" fill="var(--ink)">Power rule drops the exponent: a quadratic ramp gives a linear slope.</text>
+</svg>

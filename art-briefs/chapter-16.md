@@ -1,0 +1,20 @@
+# Chapter 16 art briefs
+
+Shown #16 / Plan #16 — **Rates of Change** (Unit D — Calculus Pit Stops).
+
+For Violet. These are the shipping SVGs for Chapter 16 (Rates of Change). Replacing the file at any path below swaps the illustration drop-in; the lesson code only knows the art key.
+
+Palette uses the design-system tokens only (no baked-in hex or rgb values). This chapter is Unit D (Calculus pit stops), so tangent lines, derivative curves, capacitor current highlights, and active waveform segments use `--accent` / `--accent-ink`; secant lines, reference waveforms, and inductor current/voltage curves use `--k-sig`; steepest negative markers and source coupling accents use `--k-pwr`; secondary comparison lines use `--k-ctl`; paper surfaces are `--paper` and `--paper-hi`; and ink is `--ink` / `--ink-3`. The SVGs inline those CSS custom properties so `<UnitTheme>` sets the Unit D palette. Type is Source Serif 4 (`--serif`) for captions and JetBrains Mono (`--mono`) for numbers, axes, and formulas. Mood: a calm lab notebook, warm paper, thin ink lines.
+
+Heroes are `640×280` with a `16` corner chip. The badge is `72×72`.
+
+| File | Where it shows | Scene | Visual focal point | Mood |
+|---|---|---|---|---|
+| `public/art/chapter-16/secant-tangent.svg` | Chapter 16 card (`art: "rates-secant"`), and Lesson 1 (From average slope to instantaneous rate) | A smooth rising curve `v(t)` with fixed point `P` and two secant chords from `Q₁` and `Q₂` rotating down into the tangent line at `P` as `Δt → 0`, beside an `AVERAGE → INSTANT` summary card. | The glowing purple tangent line kissing `P` while dashed secants converge toward it. | Deliberate, geometric, calm notebook clarity. |
+| `public/art/chapter-16/power-rule.svg` | Lesson 2 (Power rule on voltage ramps) | Side-by-side panels linked by a `d/dt` arrow: a quadratic parabola `v(t) = a·t²` with tangents at `0`, `t₁`, and `t₂` growing steeper beside the linear derivative plot `dv/dt = 2a·t` with the rule pill `d/dt(tⁿ) = n·tⁿ⁻¹`. | The paired dots at `t₁` and `t₂` showing curved slope turning into a straight line. | Clean cause-and-effect contrast. |
+| `public/art/chapter-16/sine-cosine-slope.svg` | Lesson 3 (Derivatives of sine and cosine) | Vertically aligned plots of `sin(ωt)` above `d/dt sin = ω cos`, with quarter-period guide lines and slope bars showing `steepest +`, `slope 0`, and `steepest −`. | Dashed vertical alignment connecting zero-crossings to cosine peaks and peaks to zero. | Harmonic, rhythmic, clear phase alignment. |
+| `public/art/chapter-16/cap-ind-rates.svg` | Lesson 4 (Capacitor `i = C dv/dt` and inductor `v = L di/dt`) | Two side-by-side part cards: Capacitor (`i = C dv/dt`) and Inductor (`v = L di/dt`), each showing its circuit symbol above paired mini-plots of a linear ramp waveform turning into a flat step waveform. | The dual ramp-to-step pairs directly beneath each component symbol. | Balanced, symmetrical, practical bench intuition. |
+| `public/art/chapter-16/boss-ramp-driver.svg` | Lesson 5 (Boss: piecewise ramp & pulse driver) | A piecewise ramp/pulse driver waveform (rising `+m`, flat `0`, falling `−2m`, flat) on the left feeding a two-branch `C & L OUTPUT STAGE` (`i = C dv/dt` and `v = L di/dt`) on the right. | The highlighted falling ramp segment `−2m` driving the coupled capacitor and inductor stage. | Focused, diagnostic, ready for multi-step verification. |
+| `public/art/chapter-16/badge.svg` | Path (once earned), Progress, and the boss award dialog | Circle medal on `--paper-hi` with `--accent` inner ring, mini axes, smooth curve, tangent line kissing the curve dot, and label `d/dt`. The screen name is **Slope Finder**. | The tangent line and dot resting cleanly on the curve above `d/dt`. | Crisp keepsake medal matching the set. |
+
+Dynamic problem piecewise-waveform diagrams are rendered in code (`src/ui/schematics/rates-schematic.tsx`, `SlopeWaveSchematic`) on a `640×230` canvas so generated `[tMs, val]` breakpoints, labels, and highlighted segments update on every attempt using the same CSS token palette.

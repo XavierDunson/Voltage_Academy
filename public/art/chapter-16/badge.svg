@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" role="img" aria-label="Slope Finder badge">
+  <circle cx="36" cy="36" r="34" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.6"/>
+  <circle cx="36" cy="36" r="28" fill="none" stroke="var(--accent)" stroke-width="1.4"/>
+  <!-- Mini axes, smooth curve, and exact tangent line at (35.5, 38.25) -->
+  <line x1="18" y1="47" x2="54" y2="47" stroke="var(--ink)" stroke-opacity="0.28" stroke-width="1.1" stroke-linecap="round"/>
+  <line x1="18" y1="47" x2="18" y2="20" stroke="var(--ink)" stroke-opacity="0.28" stroke-width="1.1" stroke-linecap="round"/>
+  <path d="M20 44 Q37 45 49 20" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="22.4" y1="48.9" x2="51.4" y2="24.9" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="35.75" cy="38.5" r="3" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="2"/>
+  <text x="36" y="60" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-size="7.5" font-weight="600" letter-spacing="0.6">d/dt</text>
+</svg>

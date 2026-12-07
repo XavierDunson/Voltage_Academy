@@ -16,7 +16,7 @@ The repo-root `ROADMAP.md` is a separate running note of the path. For chapter 9
 
 ## How `main` differs from the plan
 
-`CHAPTERS` order on `main`: 1 Math warm-up, 2 Charge voltage Ohm, 3 Power, 4 Series/parallel, 5 Kirchhoff, 6 Linear systems, 7 Thévenin and Norton, 8 Capacitors and the exponential, 9 Sine waves (mounted playable), 10 Phasors (partial), 11 Calculus preview (outline), 15 Flip-flops and state machines (built on branch `antigravity/ch15-flip-flops-fsm`), then 35 Electric fields, 36 Magnetic fields, 37 Changing fields.
+`CHAPTERS` order on `main`: 1 Math warm-up, 2 Charge voltage Ohm, 3 Power, 4 Series/parallel, 5 Kirchhoff, 6 Linear systems, 7 Thévenin and Norton, 8 Capacitors and the exponential, 9 Sine waves (mounted playable), 10 Phasors (partial), 11 Calculus preview (outline), 15 Flip-flops and state machines (built on branch `antigravity/ch15-flip-flops-fsm`), 16 Rates of change (built on branch `antigravity/ch16-rates`), then 35 Electric fields, 36 Magnetic fields, 37 Changing fields.
 
 Against [ROADMAP.md](ROADMAP.md):
 
@@ -49,7 +49,7 @@ Against [ROADMAP.md](ROADMAP.md):
 | 13 | Karnaugh Maps & Combinational Design | Not started. |
 | 14 | Building Blocks & a Taste of HDL | Not started. |
 | 15 | Flip-Flops & Finite-State Machines | Built on branch `antigravity/ch15-flip-flops-fsm` as chapter 15 `flip-flops-fsm` (Unit C, 5 playable lessons + `FsmLab` + boss). |
-| 16 | Rates of Change | Outline only, inside main chapter 11 `preview`. PR #14 makes a playable rates lesson there. |
+| 16 | Rates of Change | Built on branch `antigravity/ch16-rates` as chapter 16 `rates` (Unit D, 5 playable lessons + `SlopeWaveSchematic` + boss). |
 | 17 | Accumulation, e and ln | Not its own chapter. Exponentials and ln for RC are inside main chapter 8. |
 | 18 | Capacitors & Inductors | Live on main as chapter 8 `storage` (merged PR #11, branch `antigravity/ch08-storage`), including a short inductor lesson. |
 | 19 | Complex Numbers & Phasors | Partial on main as chapter 10 `phasors`: 3 playable tool lessons, 3 outlines. Open PR #13. |
@@ -88,6 +88,7 @@ Against [ROADMAP.md](ROADMAP.md):
 | 10 | `phasors` | Phasors and impedance | Partial on main (3 playable, 3 outline). Open PR #13. |
 | 11 | `preview` | Calculus preview and devices | Outline only. Open PR #14. |
 | 15 | `flip-flops-fsm` | Flip-flops and state machines | Built on `antigravity/ch15-flip-flops-fsm`. Playable (5 lessons + `FsmLab` + boss). |
+| 16 | `rates` | Rates of change | Built on `antigravity/ch16-rates`. Playable (5 lessons + `SlopeWaveSchematic` + boss). |
 | 35 | `efields` | Electric fields and potential | Live on main. Merged PR #3. Playable. |
 | 36 | `bfields` | Magnetic fields | Live on main. Merged PR #3. Playable. |
 | 37 | `faraday` | Changing fields | Live on main. Merged PR #3. Playable. |

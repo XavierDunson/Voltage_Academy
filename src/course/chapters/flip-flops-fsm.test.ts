@@ -76,7 +76,7 @@ describe("chapter 15 metadata, placement, and tone", () => {
     const ids = CHAPTERS.map((chapter) => chapter.id);
     expect(ids.filter((id) => id === "flip-flops-fsm")).toEqual(["flip-flops-fsm"]);
     expect(ids.indexOf("flip-flops-fsm")).toBe(ids.indexOf("preview") + 1);
-    expect(ids.indexOf("efields")).toBe(ids.indexOf("flip-flops-fsm") + 1);
+    expect(ids.indexOf("efields")).toBeGreaterThan(ids.indexOf("flip-flops-fsm"));
     expect(flipFlopsFsmChapter.number).toBe(15);
     expect(flipFlopsFsmChapter.art).toBe("ff-fsm");
     expect(flipFlopsFsmChapter.badge).toBe("State Keeper");
@@ -117,13 +117,14 @@ describe("chapter 15 metadata, placement, and tone", () => {
     expect(corpus).not.toMatch(/\*\*|`/);
   });
 
-  it("opens after ac/boss-scope and gates electricChapter behind boss-traffic-fsm", () => {
+  it("opens after ac/boss-scope and gates the next chapter behind boss-traffic-fsm", () => {
     const first = flipFlopsFsmChapter.lessons[0]!;
-    const electric = CHAPTERS.find((c) => c.id === "efields")!;
+    const idx = CHAPTERS.findIndex((c) => c.id === "flip-flops-fsm");
+    const nextChapter = CHAPTERS[idx + 1]!;
     expect(isLessonOpen(flipFlopsFsmChapter, first, [])).toBe(false);
     expect(isLessonOpen(flipFlopsFsmChapter, first, ["ac/boss-scope"])).toBe(true);
-    expect(isLessonOpen(electric, electric.lessons[0]!, ["ac/boss-scope"])).toBe(false);
-    expect(isLessonOpen(electric, electric.lessons[0]!, ["flip-flops-fsm/boss-traffic-fsm"])).toBe(true);
+    expect(isLessonOpen(nextChapter, nextChapter.lessons[0]!, ["ac/boss-scope"])).toBe(false);
+    expect(isLessonOpen(nextChapter, nextChapter.lessons[0]!, ["flip-flops-fsm/boss-traffic-fsm"])).toBe(true);
   });
 });
 

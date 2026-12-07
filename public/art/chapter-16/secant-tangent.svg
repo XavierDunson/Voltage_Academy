@@ -1,0 +1,53 @@
+<svg role="img" aria-label="A curve with a fixed point P and two secant lines from Q1 and Q2 rotating down into the purple tangent line as delta t shrinks toward zero" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M160 24 V256 M320 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">16</text>
+  </g>
+  <!-- Left plot card: secants converging to tangent -->
+  <rect x="42" y="64" width="380" height="164" rx="16" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.5"/>
+  <path d="M82 196 H402 M82 196 V80" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round"/>
+  <text x="74" y="88" text-anchor="end" font-family="var(--mono)" font-size="10.5" fill="var(--ink-3)">v(t)</text>
+  <text x="398" y="210" text-anchor="end" font-family="var(--mono)" font-size="10.5" fill="var(--ink-3)">t</text>
+  <!-- Rise/run triangle for outer secant P -> Q1 -->
+  <path d="M154 187.8 H286 V99.1" fill="none" stroke="var(--rule)" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <text x="294" y="172" font-family="var(--mono)" font-size="10.5" fill="var(--ink-3)">Δv</text>
+  <!-- Time drop ticks + shrinking arrow -->
+  <line x1="154" y1="187.8" x2="154" y2="215" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="3 3"/>
+  <line x1="214" y1="159.6" x2="214" y2="203" stroke="var(--k-sig)" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <line x1="286" y1="187.8" x2="286" y2="215" stroke="var(--k-ctl)" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <path d="M278 213 H164 M172 209 L162 213 L172 217" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="195" y="203" width="58" height="16" rx="4" fill="var(--paper-hi)"/>
+  <text x="224" y="215" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--accent-ink)">Δt → 0</text>
+  <!-- Distant secant P -> Q1 (amber dashed) -->
+  <line x1="138" y1="198.6" x2="304" y2="87.0" stroke="var(--k-ctl)" stroke-width="1.8" stroke-dasharray="5 4"/>
+  <!-- Closer secant P -> Q2 (signal blue dashed) -->
+  <line x1="132" y1="198.2" x2="338" y2="101.3" stroke="var(--k-sig)" stroke-width="2" stroke-dasharray="5 3"/>
+  <!-- Tangent line at P (accent solid) -->
+  <line x1="116" y1="199.3" x2="370" y2="122.5" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Smooth curve v(t) -->
+  <path d="M100.0 196.0 L106.0 195.9 L112.0 195.6 L118.0 195.1 L124.0 194.4 L130.0 193.5 L136.0 192.4 L142.0 191.1 L148.0 189.5 L154.0 187.8 L160.0 185.9 L166.0 183.8 L172.0 181.5 L178.0 179.0 L184.0 176.2 L190.0 173.3 L196.0 170.2 L202.0 166.9 L208.0 163.3 L214.0 159.6 L220.0 155.7 L226.0 151.5 L232.0 147.2 L238.0 142.7 L244.0 137.9 L250.0 133.0 L256.0 127.9 L262.0 122.5 L268.0 117.0 L274.0 111.2 L280.0 105.3 L286.0 99.1 L292.0 92.8 L298.0 86.2" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Points P, Q2, Q1 -->
+  <circle cx="286" cy="99.1" r="4.2" fill="var(--paper-hi)" stroke="var(--k-ctl)" stroke-width="2"/>
+  <circle cx="214" cy="159.6" r="4.2" fill="var(--paper-hi)" stroke="var(--k-sig)" stroke-width="2"/>
+  <circle cx="154" cy="187.8" r="5" fill="var(--accent)" stroke="var(--paper-hi)" stroke-width="1.6"/>
+  <!-- Point & line labels -->
+  <text x="144" y="177" text-anchor="end" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--accent-ink)">P</text>
+  <text x="204" y="148" text-anchor="end" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--k-sig)">Q₂</text>
+  <text x="275" y="92" text-anchor="end" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">Q₁</text>
+  <text x="348" y="88" font-family="var(--mono)" font-size="10.5" fill="var(--k-sig)">secants</text>
+  <text x="352" y="144" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--accent-ink)">tangent</text>
+  <!-- Right card: limit summary -->
+  <rect x="440" y="64" width="160" height="164" rx="16" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="1.6"/>
+  <text x="520" y="86" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">AVERAGE → INSTANT</text>
+  <line x1="456" y1="98" x2="584" y2="98" stroke="var(--rule)"/>
+  <text x="520" y="122" text-anchor="middle" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--k-sig)">secant = Δv / Δt</text>
+  <path d="M500 133 V154 M495 148 L500 156 L505 148" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="514" y="149" font-family="var(--mono)" font-size="10.5" fill="var(--ink-3)">Δt → 0</text>
+  <text x="520" y="178" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="600" fill="var(--accent-ink)">tangent = dv / dt</text>
+  <text x="520" y="204" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">slope at one point</text>
+  <text x="320" y="258" text-anchor="middle" font-family="var(--serif)" font-size="18" fill="var(--ink)">Shrink Δt toward zero and the secant becomes the tangent.</text>
+</svg>

@@ -25,7 +25,9 @@ export function isLabSchematic(kind: SchematicSpec["kind"]): boolean {
     kind === "two-loops" ||
     kind === "two-sources" ||
     kind === "thevenin-div" ||
-    kind === "current-src"
+    kind === "current-src" ||
+    kind === "rc-loop" ||
+    kind === "rl-loop"
   );
 }
 
@@ -55,6 +57,8 @@ export function LabSchematic({ spec }: { spec: SchematicSpec }) {
         {spec.kind === "two-sources" ? <TwoSources spec={spec} marker={marker} /> : null}
         {spec.kind === "thevenin-div" ? <TheveninDiv spec={spec} /> : null}
         {spec.kind === "current-src" ? <CurrentSrc spec={spec} /> : null}
+        {spec.kind === "rc-loop" ? <RcLoop spec={spec} /> : null}
+        {spec.kind === "rl-loop" ? <RlLoop spec={spec} /> : null}
       </svg>
     </figure>
   );
@@ -408,6 +412,64 @@ function CurrentSrc({ spec }: { spec: SchematicSpec }) {
         b
       </text>
       <Ground x={248} y={192} />
+    </g>
+  );
+}
+
+function RcLoop({ spec }: { spec: SchematicSpec }) {
+  const [res] = spec.resistors;
+  const charging = spec.volts > 0;
+  const v0 = spec.volts2 ?? 0;
+  return (
+    <g>
+      {charging ? (
+        <>
+          <path d="M132 58 V106 M132 140 V190 H492 V136 M132 58 H274 M338 58 H492 V114" fill="none" stroke={INK} strokeWidth="2" strokeLinecap="round" />
+          <CellV x={132} y={118} label={formatQty(spec.volts, "V")} />
+        </>
+      ) : (
+        <>
+          <path d="M164 58 V190 H492 V136 M164 58 H274 M338 58 H492 V114" fill="none" stroke={INK} strokeWidth="2" strokeLinecap="round" />
+          <text x="150" y="128" textAnchor="end" fill={FAINT} fontSize="12" fontFamily={MONO}>
+            discharging
+          </text>
+        </>
+      )}
+      {res ? <Zig x={274} y={58} label={`${res.label} ${formatQty(res.ohms, "Ω")}`} /> : null}
+      <line x1="470" y1="114" x2="514" y2="114" stroke={ACCENT} strokeWidth="3" strokeLinecap="round" />
+      <line x1="470" y1="136" x2="514" y2="136" stroke={ACCENT} strokeWidth="3" strokeLinecap="round" />
+      <text x="524" y="122" fill={ACCENT_INK} fontSize="13" fontFamily={MONO}>
+        {`C ${formatQty(spec.farads ?? 0, "F")}`}
+      </text>
+      <text x="524" y="140" fill={FAINT} fontSize="11.5" fontFamily={MONO}>
+        {charging ? "starts at 0 V" : `starts at ${formatQty(v0, "V")}`}
+      </text>
+      <Ground x={312} y={190} />
+    </g>
+  );
+}
+
+function RlLoop({ spec }: { spec: SchematicSpec }) {
+  const [res] = spec.resistors;
+  return (
+    <g>
+      <path d="M132 58 V106 M132 140 V190 H492 V158 M132 58 H274 M338 58 H492 V94" fill="none" stroke={INK} strokeWidth="2" strokeLinecap="round" />
+      <CellV x={132} y={118} label={formatQty(spec.volts, "V")} />
+      {res ? <Zig x={274} y={58} label={`${res.label} ${formatQty(res.ohms, "Ω")}`} /> : null}
+      <path
+        d="M492 94 a8 8 0 0 1 0 16 a8 8 0 0 1 0 16 a8 8 0 0 1 0 16 a8 8 0 0 1 0 16"
+        fill="none"
+        stroke={ACCENT}
+        strokeWidth="2.6"
+        strokeLinecap="round"
+      />
+      <text x="514" y="124" fill={ACCENT_INK} fontSize="13" fontFamily={MONO}>
+        {`L ${formatQty(spec.henries ?? 0, "H")}`}
+      </text>
+      <text x="514" y="142" fill={FAINT} fontSize="11.5" fontFamily={MONO}>
+        starts at 0 A
+      </text>
+      <Ground x={312} y={190} />
     </g>
   );
 }

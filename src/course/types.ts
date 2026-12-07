@@ -41,7 +41,11 @@ export type ArtName =
   | "eq-original"
   | "eq-voc"
   | "eq-rth"
-  | "eq-blackbox";
+  | "eq-blackbox"
+  | "cap-charge"
+  | "rc-discharge"
+  | "rl-curve"
+  | "rc-boss";
 
 export type EmViz = "charges" | "potential" | "wire" | "generator";
 
@@ -64,10 +68,14 @@ export interface SchematicSpec {
     | "two-loops"
     | "two-sources"
     | "thevenin-div"
-    | "current-src";
+    | "current-src"
+    | "rc-loop"
+    | "rl-loop";
   volts: number;
   volts2?: number;
   amps?: number;
+  farads?: number;
+  henries?: number;
   resistors: { label: string; ohms: number }[];
   branches?: SchematicBranch[];
   note?: string;

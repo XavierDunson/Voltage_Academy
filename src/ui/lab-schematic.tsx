@@ -11,19 +11,35 @@ const FAINT = "var(--ink-3)";
 const MONO = "var(--mono)";
 const SERIF = "var(--serif)";
 
+const SIG = "var(--k-sig)";
+const GND = "var(--k-gnd)";
+
 export function isLabSchematic(kind: SchematicSpec["kind"]): boolean {
-  return kind === "junction" || kind === "loop" || kind === "vsplit" || kind === "isplit" || kind === "strip";
+  return (
+    kind === "junction" ||
+    kind === "loop" ||
+    kind === "vsplit" ||
+    kind === "isplit" ||
+    kind === "strip" ||
+    kind === "two-nodes" ||
+    kind === "two-loops" ||
+    kind === "two-sources"
+  );
 }
 
 export function LabSchematic({ spec }: { spec: SchematicSpec }) {
   const raw = useId().replace(/:/g, "");
   const marker = `arr-${raw}`;
+  const markerSig = `arr-sig-${raw}`;
   return (
     <figure className="schematic k5-schematic">
       <svg viewBox="0 0 640 230" role="img" aria-label={spec.note ?? "Circuit diagram"}>
         <defs>
           <marker id={marker} markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
             <path d="M0 0 L7 3 L0 6 Z" fill={ACCENT} />
+          </marker>
+          <marker id={markerSig} markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+            <path d="M0 0 L7 3 L0 6 Z" fill={SIG} />
           </marker>
         </defs>
         <rect width="640" height="230" rx="18" fill={PAPER} />
@@ -32,6 +48,9 @@ export function LabSchematic({ spec }: { spec: SchematicSpec }) {
         {spec.kind === "vsplit" ? <VSplit spec={spec} /> : null}
         {spec.kind === "isplit" ? <ISplit spec={spec} marker={marker} /> : null}
         {spec.kind === "strip" ? <Strip spec={spec} marker={marker} /> : null}
+        {spec.kind === "two-nodes" ? <TwoNodes spec={spec} /> : null}
+        {spec.kind === "two-loops" ? <TwoLoops spec={spec} marker={marker} markerSig={markerSig} /> : null}
+        {spec.kind === "two-sources" ? <TwoSources spec={spec} marker={marker} /> : null}
       </svg>
     </figure>
   );
@@ -175,6 +194,151 @@ function Zig({ x, y, label }: { x: number; y: number; label: string }) {
       <text x="33" y="-16" textAnchor="middle" fill={FAINT} fontSize="12" fontFamily={MONO}>
         {label}
       </text>
+    </g>
+  );
+}
+
+function ZigV({ x, y, label, align = "right", accent = false }: { x: number; y: number; label: string; align?: "left" | "right"; accent?: boolean }) {
+  const stroke = accent ? ACCENT : INK;
+  const textFill = accent ? ACCENT_INK : FAINT;
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <path d="M0 0 v8 l11 6 -22 12 22 12 -22 12 11 6 v8" fill="none" stroke={stroke} strokeWidth={accent ? 2.4 : 2} strokeLinejoin="round" />
+      <text
+        x={align === "left" ? -18 : 18}
+        y="36"
+        textAnchor={align === "left" ? "end" : "start"}
+        fill={textFill}
+        fontSize="12"
+        fontFamily={MONO}
+      >
+        {label}
+      </text>
+    </g>
+  );
+}
+
+function CellV({ x, y, label, align = "left" }: { x: number; y: number; label: string; align?: "left" | "right" }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <g stroke={PWR} fill="none">
+        <line x1="-16" y1="-12" x2="16" y2="-12" strokeWidth="2.8" />
+        <line x1="-9" y1="0" x2="9" y2="0" strokeWidth="1.8" />
+        <line x1="-16" y1="10" x2="16" y2="10" strokeWidth="2.8" />
+        <line x1="-9" y1="22" x2="9" y2="22" strokeWidth="1.8" />
+      </g>
+      <text x={align === "left" ? -24 : 24} y="8" textAnchor={align === "left" ? "end" : "start"} fill={PWR} fontSize="13" fontFamily={MONO}>
+        {label}
+      </text>
+    </g>
+  );
+}
+
+function Ground({ x, y }: { x: number; y: number }) {
+  return (
+    <g transform={`translate(${x} ${y})`} stroke={GND} strokeWidth="2" strokeLinecap="round">
+      <line x1="0" y1="0" x2="0" y2="10" />
+      <line x1="-10" y1="10" x2="10" y2="10" />
+      <line x1="-6" y1="15" x2="6" y2="15" />
+      <line x1="-2" y1="20" x2="2" y2="20" />
+    </g>
+  );
+}
+
+function TwoNodes({ spec }: { spec: SchematicSpec }) {
+  const [r1, ra, r2, rb] = spec.resistors;
+  return (
+    <g>
+      <path d="M96 58 V106 M96 140 V192 H524" fill="none" stroke={INK} strokeWidth="2" />
+      <CellV x={96} y={118} label={formatQty(spec.volts, "V")} />
+      <path d="M96 58 H144" fill="none" stroke={INK} strokeWidth="2" />
+      {r1 ? <Zig x={144} y={58} label={`${r1.label} ${formatQty(r1.ohms, "Ω")}`} /> : null}
+      <path d="M208 58 H274 H352" fill="none" stroke={INK} strokeWidth="2" />
+      {r2 ? <Zig x={352} y={58} label={`${r2.label} ${formatQty(r2.ohms, "Ω")}`} /> : null}
+      <path d="M416 58 H496" fill="none" stroke={INK} strokeWidth="2" />
+      <path d="M274 58 V94 M274 158 V192" fill="none" stroke={INK} strokeWidth="2" />
+      {ra ? <ZigV x={274} y={94} label={`${ra.label} ${formatQty(ra.ohms, "Ω")}`} align="left" /> : null}
+      <path d="M496 58 V94 M496 158 V192" fill="none" stroke={INK} strokeWidth="2" />
+      {rb ? <ZigV x={496} y={94} label={`${rb.label} ${formatQty(rb.ohms, "Ω")}`} align="right" /> : null}
+      <circle cx="274" cy="58" r="6" fill={ACCENT} />
+      <circle cx="496" cy="58" r="6" fill={ACCENT} />
+      <text x="274" y="34" textAnchor="middle" fill={ACCENT_INK} fontSize="13" fontFamily={MONO}>
+        V1
+      </text>
+      <text x="496" y="34" textAnchor="middle" fill={ACCENT_INK} fontSize="13" fontFamily={MONO}>
+        V2
+      </text>
+      <Ground x={386} y={192} />
+    </g>
+  );
+}
+
+function TwoLoops({ spec, marker, markerSig }: { spec: SchematicSpec; marker: string; markerSig: string }) {
+  const [r1, rm, r2, r3] = spec.resistors;
+  return (
+    <g>
+      <path d="M104 56 V106 M104 140 V192 H536 V158 M536 94 V56 H450 M104 56 H162 M226 56 H386" fill="none" stroke={INK} strokeWidth="2" />
+      <CellV x={104} y={118} label={formatQty(spec.volts, "V")} />
+      {r1 ? <Zig x={162} y={56} label={`${r1.label} ${formatQty(r1.ohms, "Ω")}`} /> : null}
+      <path d="M320 56 V94 M320 158 V192" fill="none" stroke={ACCENT} strokeWidth="2.4" />
+      {rm ? <ZigV x={320} y={94} label={`${rm.label} ${formatQty(rm.ohms, "Ω")}`} align="right" accent /> : null}
+      {r3 ? (
+        <>
+          {r2 ? <Zig x={386} y={56} label={`${r2.label} ${formatQty(r2.ohms, "Ω")}`} /> : null}
+          <ZigV x={536} y={94} label={`${r3.label} ${formatQty(r3.ohms, "Ω")}`} align="right" />
+        </>
+      ) : (
+        <>
+          <path d="M386 56 H536" fill="none" stroke={INK} strokeWidth="2" />
+          {r2 ? <ZigV x={536} y={94} label={`${r2.label} ${formatQty(r2.ohms, "Ω")}`} align="right" /> : null}
+        </>
+      )}
+      <path d="M178 106 A32 32 0 1 1 178 144" fill="none" stroke={ACCENT} strokeWidth="1.8" strokeDasharray="5 4" markerEnd={`url(#${marker})`} />
+      <text x="206" y="130" textAnchor="middle" fill={ACCENT_INK} fontSize="13" fontFamily={MONO}>
+        I1
+      </text>
+      <path d="M412 106 A32 32 0 1 1 412 144" fill="none" stroke={SIG} strokeWidth="1.8" strokeDasharray="5 4" markerEnd={`url(#${markerSig})`} />
+      <text x="440" y="130" textAnchor="middle" fill={SIG} fontSize="13" fontFamily={MONO}>
+        I2
+      </text>
+    </g>
+  );
+}
+
+function TwoSources({ spec, marker }: { spec: SchematicSpec; marker: string }) {
+  const [r1, rm, r2] = spec.resistors;
+  const rightIntoNode = spec.branches?.[1]?.into ?? false;
+  const rightLabel = spec.branches?.[1]?.label ?? "I2";
+  return (
+    <g>
+      <path d="M104 60 V106 M104 140 V192 H536 V140 M536 106 V60 H450 M104 60 H164 M228 60 H386" fill="none" stroke={INK} strokeWidth="2" />
+      <CellV x={104} y={118} label={formatQty(spec.volts, "V")} align="left" />
+      <CellV x={536} y={118} label={formatQty(spec.volts2 ?? 0, "V")} align="right" />
+      {r1 ? <Zig x={164} y={60} label={`${r1.label} ${formatQty(r1.ohms, "Ω")}`} /> : null}
+      {r2 ? <Zig x={386} y={60} label={`${r2.label} ${formatQty(r2.ohms, "Ω")}`} /> : null}
+      <path d="M320 60 V94 M320 158 V192" fill="none" stroke={ACCENT} strokeWidth="2.4" />
+      {rm ? <ZigV x={320} y={94} label={`${rm.label} ${formatQty(rm.ohms, "Ω")}`} align="right" accent /> : null}
+      <circle cx="320" cy="60" r="6" fill={ACCENT} />
+      <text x="320" y="34" textAnchor="middle" fill={ACCENT_INK} fontSize="13" fontFamily={MONO}>
+        Vn
+      </text>
+      <path d="M136 86 H184" fill="none" stroke={ACCENT} strokeWidth="2" markerEnd={`url(#${marker})`} />
+      <text x="158" y="102" textAnchor="middle" fill={ACCENT_INK} fontSize="12" fontFamily={MONO}>
+        I1
+      </text>
+      <path d={rightIntoNode ? "M500 86 H452" : "M452 86 H500"} fill="none" stroke={SIG} strokeWidth="2" />
+      <path
+        d={rightIntoNode ? "M460 82 L451 86 L460 90" : "M492 82 L501 86 L492 90"}
+        fill="none"
+        stroke={SIG}
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <text x="476" y="102" textAnchor="middle" fill={SIG} fontSize="12" fontFamily={MONO}>
+        {rightLabel}
+      </text>
+      <Ground x={320} y={192} />
     </g>
   );
 }

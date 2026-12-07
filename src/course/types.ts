@@ -32,7 +32,12 @@ export type ArtName =
   | "solenoid"
   | "faraday"
   | "flux"
-  | "maxwell";
+  | "maxwell"
+  | "two-nodes"
+  | "two-loops"
+  | "solve-pair"
+  | "row-matrix"
+  | "two-sources";
 
 export type EmViz = "charges" | "potential" | "wire" | "generator";
 
@@ -42,8 +47,20 @@ export interface SchematicBranch {
 }
 
 export interface SchematicSpec {
-  kind: "series" | "parallel" | "combo" | "junction" | "loop" | "vsplit" | "isplit" | "strip";
+  kind:
+    | "series"
+    | "parallel"
+    | "combo"
+    | "junction"
+    | "loop"
+    | "vsplit"
+    | "isplit"
+    | "strip"
+    | "two-nodes"
+    | "two-loops"
+    | "two-sources";
   volts: number;
+  volts2?: number;
   resistors: { label: string; ohms: number }[];
   branches?: SchematicBranch[];
   note?: string;

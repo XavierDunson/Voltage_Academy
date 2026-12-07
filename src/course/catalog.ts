@@ -3,6 +3,7 @@ import { electricChapter } from "./chapters/em-fields";
 import { faradayChapter } from "./chapters/em-faraday";
 import { magneticChapter } from "./chapters/em-magnetic";
 import { kirchhoffChapter } from "./chapters/kirchhoff";
+import { linearSystemsChapter } from "./chapters/linear-systems";
 import { emPreviewUnlocks } from "./preview";
 import type { Chapter, Lesson } from "./types";
 
@@ -1352,13 +1353,7 @@ export const CHAPTERS: Chapter[] = [
     ],
   },
   kirchhoffChapter,
-  outlineChapter(6, "linear-systems", "Linear systems", "kvl", "DC circuits, after one-unknown junctions and loops. Algebra of two equations at a time.", ["Substitution", "Elimination", "A first matrix"], "Two or three unknowns, written as a system, solved without guessing.", [
-    ["KCL with more than one unknown", "One node and one unknown is already done. Here two node voltages show up together.", "Each branch current is a voltage difference over a resistance."],
-    ["Two loops that share a resistor", "KVL on each loop. The shared resistor sees both loop currents.", "Keep the signs from the loop-walking chapter."],
-    ["Substitution, then elimination", "Solve one equation for a letter and put it into the other.", "Check by putting the pair back into both equations."],
-    ["The same work, written as rows", "What a matrix is doing, without turning this into a linear-algebra course.", "Why a later pass writes the pattern instead of the letters."],
-    ["Boss: two sources", "A circuit with two batteries, which one loop can't swallow.", "Report both currents and one node voltage."],
-  ]),
+  linearSystemsChapter,
   outlineChapter(7, "equivalents", "Thévenin and Norton", "thevenin", "Intro DC circuits, equivalent circuits", ["Thévenin voltage", "Thévenin resistance", "Norton current", "Source transformation"], "Replace everything the load sees with one source and one resistor.", [
     ["Voltage with the load removed", "Voc is the Thévenin voltage.", "Find it with the divider and KVL tools you already have."],
     ["Resistance with sources off", "Voltage sources become shorts, current sources become opens.", "Rth from the load's point of view."],

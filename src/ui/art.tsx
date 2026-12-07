@@ -1,6 +1,7 @@
 import { CHAPTERS } from "../course/catalog";
 import type { ArtName } from "../course/types";
 import { AcArt, AcBadge, isAcArt, type AcArtName } from "./ac-art";
+import { DigitalBlocksArt, DigitalBlocksBadge, isDigitalBlocksArt, type DigitalBlocksArtName } from "./digital-blocks-art";
 import { BooleanGatesArt, BooleanGatesBadge, isBooleanGatesArt, type BooleanGatesArtName } from "./boolean-gates-art";
 import { EmBadge, emLabel, emScene, isEmArt, type EmArtName } from "./em-art";
 import { EquivalentsArt, EquivalentsBadge, isEquivalentsArt, type EquivalentsArtName } from "./equivalents-art";
@@ -11,6 +12,7 @@ import { isStorageArt, StorageArt, StorageBadge, type StorageArtName } from "./s
 
 type ClassicArt = Exclude<
   ArtName,
+  KirchhoffArtName | EmArtName | LinearSystemsArtName | EquivalentsArtName | StorageArtName | AcArtName | DigitalBlocksArtName
   KirchhoffArtName | EmArtName | LinearSystemsArtName | EquivalentsArtName | StorageArtName | AcArtName | BooleanGatesArtName
 >;
 

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" role="img" aria-label="Block Architect badge">
+  <circle cx="36" cy="36" r="34" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.6"/>
+  <circle cx="36" cy="36" r="28" fill="none" stroke="var(--accent)" stroke-width="1.4"/>
+  <!-- Miniature 2:1 MUX + select tap -->
+  <line x1="16" y1="27" x2="26" y2="27" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="16" y1="39" x2="26" y2="39" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+  <polygon points="26,20 46,26 46,40 26,46" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <line x1="46" y1="33" x2="56" y2="33" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="36" y1="43" x2="36" y2="50" stroke="var(--k-ctl)" stroke-width="1.6" stroke-linecap="round"/>
+  <text x="36" y="61" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-size="7.5" font-weight="600" letter-spacing="0.8">HDL</text>
+</svg>

@@ -1,4 +1,5 @@
 import { AC_BOSS_BONUS, AC_FOOTER } from "../../course/chapters/ac";
+import { DIGITAL_BLOCKS_BOSS_BONUS, DIGITAL_BLOCKS_FOOTER } from "../../course/chapters/digital-blocks";
 import { BOOLEAN_GATES_BOSS_BONUS, BOOLEAN_GATES_FOOTER } from "../../course/chapters/boolean-gates";
 import { EQUIVALENTS_BOSS_BONUS, EQUIVALENTS_FOOTER } from "../../course/chapters/equivalents";
 import { KIRCHHOFF_BOSS_BONUS, KIRCHHOFF_FOOTER } from "../../course/chapters/kirchhoff";
@@ -33,6 +34,7 @@ const UNITS: Record<string, UnitId> = {
   ac: "E",
   phasors: "E",
   preview: "D",
+  "digital-blocks": "C",
   kmaps: "C",
   "boolean-gates": "C",
   efields: "I",
@@ -164,6 +166,21 @@ const PRESENTATION: Record<string, ChapterPresentation> = {
       },
     },
   },
+  "digital-blocks": {
+    gateSolution: true,
+    bossBonus: DIGITAL_BLOCKS_BOSS_BONUS,
+    footer: DIGITAL_BLOCKS_FOOTER,
+    badgeTitle: "Block Architect",
+    bossNote: "Both 4-bit mini-ALU test vectors verified. Boss bonus added and Block Architect unlocked.",
+    asides: {
+      "taste-of-hdl": {
+        lead: "Builds on the switchboard and arithmetic blocks earlier in this chapter:",
+        links: [
+          { to: "/learn/digital-blocks/mux-and-select", label: "multiplexers as truth tables" },
+          { to: "/learn/digital-blocks/adders-ripple", label: "full adders and ripple carry" },
+        ],
+      },
+    },
   kmaps: {
     gateSolution: true,
     bossBonus: KMAPS_BOSS_BONUS,

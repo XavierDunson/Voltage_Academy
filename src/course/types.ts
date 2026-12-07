@@ -49,6 +49,11 @@ export type ArtName =
   | "ac-phase"
   | "ac-peak"
   | "ac-scope"
+  | "digital-mux"
+  | "digital-decoder"
+  | "digital-adder"
+  | "digital-hdl"
+  | "digital-boss";
   | "logic-gates"
   | "boolean-laws"
   | "demorgan"
@@ -183,7 +188,7 @@ export interface Block {
 }
 
 export type BenchMissionId = "ohm" | "target-current" | "heat" | "combo" | "rc" | "kcl-probe" | "kvl-probe" | "divider-probe" | "current-probe" | "node-probe" | "strip-boss";
-export type ToolId = "triangle" | "unit" | "convert" | "demoivre" | "graph" | "sine" | "rc-preview";
+export type ToolId = "triangle" | "unit" | "convert" | "demoivre" | "graph" | "sine" | "rc-preview" | "hdl";
 
 export interface Lesson {
   id: string;

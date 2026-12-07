@@ -115,6 +115,9 @@ describe("field chapter content", () => {
     expect(isLessonOpen(electric, first, ["equivalents/boss-black-box"])).toBe(false);
     expect(isLessonOpen(electric, first, ["storage/boss-rc-time"])).toBe(false);
     expect(isLessonOpen(electric, first, ["ac/boss-scope"])).toBe(false);
+    expect(isLessonOpen(electric, first, ["digital-blocks/boss-mini-alu"])).toBe(true);
+    expect(isLessonOpen(electric, second, ["digital-blocks/boss-mini-alu"])).toBe(false);
+    expect(isLessonOpen(magnetic, magnetic.lessons[0]!, ["digital-blocks/boss-mini-alu"])).toBe(false);
     expect(isLessonOpen(electric, first, ["boolean-gates/boss-alarm-panel"])).toBe(true);
     expect(isLessonOpen(electric, second, ["boolean-gates/boss-alarm-panel"])).toBe(false);
     expect(isLessonOpen(magnetic, magnetic.lessons[0]!, ["boolean-gates/boss-alarm-panel"])).toBe(false);

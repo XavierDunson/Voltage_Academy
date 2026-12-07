@@ -33,6 +33,7 @@ export function Practice({
   const [attempts, setAttempts] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [voided, setVoided] = useState(false);
+  const [earnedAny, setEarnedAny] = useState(false);
   const [bank, setBank] = useState(0);
   const [earnedSteps, setEarnedSteps] = useState(0);
   const [input, setInput] = useState("");
@@ -55,6 +56,9 @@ export function Practice({
   }
 
   function finishStep(countThis: boolean, voidedNow: boolean) {
+    const earnedThisStep = countThis && !revealed;
+    const earnedNow = earnedAny || earnedThisStep;
+    if (earnedThisStep) setEarnedAny(true);
     const gained = !voidedNow && countThis ? xpForHints(hints, false) : 0;
     const total = voidedNow ? 0 : bank + gained;
     const nextEarned = countThis && !voidedNow ? earnedSteps + 1 : earnedSteps;
@@ -79,6 +83,7 @@ export function Practice({
     setCleared(true);
     setFeedback(voidedNow ? "No XP for this one. New numbers are there when you want the points." : `Problem clear. +${total} XP.`);
     setTone("good");
+    onClear(earnedNow);
     onClear({ earnedSteps: nextEarned });
   }
 
@@ -166,6 +171,7 @@ export function Practice({
             setBank(0);
             setEarnedSteps(0);
             setVoided(false);
+            setEarnedAny(false);
             setCleared(false);
             resetStep();
           }}
@@ -237,6 +243,7 @@ export function Practice({
             setBank(0);
             setEarnedSteps(0);
             setVoided(false);
+            setEarnedAny(false);
             resetStep();
           }}
         >

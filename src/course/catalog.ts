@@ -1,5 +1,6 @@
 import type { Rng } from "../lib/rng";
 import { acChapter } from "./chapters/ac";
+import { digitalBlocksChapter } from "./chapters/digital-blocks";
 import { booleanGatesChapter } from "./chapters/boolean-gates";
 import { electricChapter } from "./chapters/em-fields";
 import { faradayChapter } from "./chapters/em-faraday";
@@ -1532,6 +1533,7 @@ export const CHAPTERS: Chapter[] = [
       ["A little digital logic", "AND, OR, NOT, and why boolean algebra is a circuit.", "A truth table for a small gate network."],
     ],
   ),
+  digitalBlocksChapter,
   booleanGatesChapter,
   electricChapter,
   magneticChapter,

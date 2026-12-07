@@ -5,6 +5,7 @@ import { BooleanGatesArt, BooleanGatesBadge, isBooleanGatesArt, type BooleanGate
 import { EmBadge, emLabel, emScene, isEmArt, type EmArtName } from "./em-art";
 import { EquivalentsArt, EquivalentsBadge, isEquivalentsArt, type EquivalentsArtName } from "./equivalents-art";
 import { isKirchhoffArt, KirchhoffArt, KirchhoffBadge, type KirchhoffArtName } from "./kirchhoff-art";
+import { isKmapsArt, KmapsArt, KmapsBadge, type KmapsArtName } from "./kmaps-art";
 import { isLinearSystemsArt, LinearSystemsArt, LinearSystemsBadge, type LinearSystemsArtName } from "./linear-systems-art";
 import { isStorageArt, StorageArt, StorageBadge, type StorageArtName } from "./storage-art";
 

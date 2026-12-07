@@ -370,6 +370,7 @@ export function LessonView({ chapterId, lessonId }: { chapterId: string; lessonI
   const found = findLesson(chapterId, lessonId);
   const progress = useProgress();
   const [problemsDone, setProblemsDone] = useState(false);
+  const [earnedBossSteps, setEarnedBossSteps] = useState(0);
   const [benchDone, setBenchDone] = useState(false);
   const [toolDone, setToolDone] = useState(false);
   const [badgeOpen, setBadgeOpen] = useState(false);
@@ -389,13 +390,16 @@ export function LessonView({ chapterId, lessonId }: { chapterId: string; lessonI
     const needsTool = lesson.tool === "triangle";
     const ready = (!needsProblems || problemsDone) && (!needsBench || benchDone) && (!needsTool || toolDone);
     if (!ready) return;
+    progressStore.completeLesson(lessonKey(chapter.id, lesson.id), lesson.boss ? chapter.id : undefined);
+    if (lesson.boss && presentation?.bossBonus && (!needsProblems || bossBonusEligible(earnedBossSteps))) {
+      progressStore.award(`${lessonKey(chapter.id, lesson.id)}:boss-bonus`, presentation.bossBonus);
     const key = lessonKey(chapter.id, lesson.id);
     progressStore.completeLesson(key, lesson.boss ? chapter.id : undefined);
     if (lesson.boss && presentation?.bossBonus && bossBonusEligible(progressStore.get(), key)) {
       progressStore.award(`${key}:boss-bonus`, presentation.bossBonus);
     }
     if (lesson.boss) setBadgeOpen(true);
-  }, [problemsDone, benchDone, toolDone, stored, open, chapter, lesson, presentation]);
+  }, [problemsDone, earnedBossSteps, benchDone, toolDone, stored, open, chapter, lesson, presentation]);
 
   if (!chapter || !lesson) return <p className="page">That lesson isn't on the path.</p>;
   if (!open) {
@@ -492,7 +496,10 @@ export function LessonView({ chapterId, lessonId }: { chapterId: string; lessonI
               key={practiceEpoch}
               lessonKey={lessonKey(chapter.id, lesson.id)}
               problems={lesson.problems}
-              onClear={() => setProblemsDone(true)}
+              onClear={(summary) => {
+                setEarnedBossSteps(summary?.earnedSteps ?? 1);
+                setProblemsDone(true);
+              }}
               gateSolution={(presentation?.gateSolution ?? false) || field}
               gateHints={field}
               accentCheck

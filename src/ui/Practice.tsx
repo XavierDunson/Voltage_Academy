@@ -18,7 +18,7 @@ export function Practice({
 }: {
   lessonKey: string;
   problems: Problem[];
-  onClear: () => void;
+  onClear: (summary?: { earnedSteps: number }) => void;
   /** Chapter 5 and the field chapters: the solution stays shut until the learner has tried once, and opening it spends the problem's star (no XP). */
   gateSolution?: boolean;
   /** Field chapters: hints stay shut until the learner has tried once. */
@@ -34,6 +34,7 @@ export function Practice({
   const [revealed, setRevealed] = useState(false);
   const [voided, setVoided] = useState(false);
   const [bank, setBank] = useState(0);
+  const [earnedSteps, setEarnedSteps] = useState(0);
   const [input, setInput] = useState("");
   const [feedback, setFeedback] = useState<string | null>(null);
   const [tone, setTone] = useState<"wrong" | "good" | null>(null);
@@ -56,6 +57,8 @@ export function Practice({
   function finishStep(countThis: boolean, voidedNow: boolean) {
     const gained = !voidedNow && countThis ? xpForHints(hints, false) : 0;
     const total = voidedNow ? 0 : bank + gained;
+    const nextEarned = countThis && !voidedNow ? earnedSteps + 1 : earnedSteps;
+    setEarnedSteps(nextEarned);
     const lastStep = stepIndex + 1 >= problem.steps.length;
     if (!lastStep) {
       setBank(total);
@@ -76,7 +79,7 @@ export function Practice({
     setCleared(true);
     setFeedback(voidedNow ? "No XP for this one. New numbers are there when you want the points." : `Problem clear. +${total} XP.`);
     setTone("good");
-    onClear();
+    onClear({ earnedSteps: nextEarned });
   }
 
   function submitNumber(event: FormEvent) {
@@ -161,6 +164,7 @@ export function Practice({
             setProblemIndex(0);
             setStepIndex(0);
             setBank(0);
+            setEarnedSteps(0);
             setVoided(false);
             setCleared(false);
             resetStep();
@@ -231,6 +235,7 @@ export function Practice({
             setProblemIndex(0);
             setStepIndex(0);
             setBank(0);
+            setEarnedSteps(0);
             setVoided(false);
             resetStep();
           }}

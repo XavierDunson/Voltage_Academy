@@ -100,6 +100,7 @@ Against [ROADMAP.md](ROADMAP.md):
 | [#7](https://github.com/XavierDunson/Voltage_Academy/pull/7) | `cursor/chapter-6-dependent-sources-9231` | Dependent sources, calling itself chapter 6. |
 | [#13](https://github.com/XavierDunson/Voltage_Academy/pull/13) | `antigravity/ch10-phasors` | Full phasors chapter. |
 | [#14](https://github.com/XavierDunson/Voltage_Academy/pull/14) | `antigravity/ch11-preview` | Playable preview chapter. |
+| pending | `antigravity/ch13-kmaps` | Playable Chapter 13 (`kmaps`, Unit C): Karnaugh maps and combinational design (branched from PR #16). |
 
 Merged branches still on the remote, already on `main`: `antigravity/ch06-linear-systems`, `antigravity/ch07-thevenin-norton`, `antigravity/ch08-storage`, `antigravity/ch09-ac`, `cursor/kirchhoff-laws-b2a6`, `cursor/electromagnetics-unit-1020`, `cursor/reskin-paper-lab-3c2c`, `cursor/voltage-academy-ea37`, `cursor/add-funding-yml-0204`, `design-ruleset`. Do not reuse them for a new chapter.
 

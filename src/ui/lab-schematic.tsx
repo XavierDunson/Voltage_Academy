@@ -1,12 +1,19 @@
 import { useId } from "react";
 import type { LogicGateKind, LogicSchematicSpec, SchematicSpec, ScopeSpec } from "../course/types";
 import { formatNum, formatQty } from "../lib/format";
+import { buildKMapGrid, cellToMinterm, kmapDimensions } from "../lib/kmap";
 
 const INK = "var(--ink)";
 const ACCENT = "var(--accent)";
 const ACCENT_INK = "var(--accent-ink)";
+const ACCENT_SOFT = "var(--accent-soft)";
 const PWR = "var(--k-pwr)";
+const ANA = "var(--k-ana)";
+const CTL = "var(--k-ctl)";
+const HINT = "var(--hint)";
+const HINT_SOFT = "var(--hint-soft)";
 const PAPER = "var(--paper-hi)";
+const PAPER_BASE = "var(--paper)";
 const FAINT = "var(--ink-3)";
 const MONO = "var(--mono)";
 const SERIF = "var(--serif)";
@@ -29,6 +36,7 @@ export function isLabSchematic(kind: SchematicSpec["kind"]): boolean {
     kind === "rc-loop" ||
     kind === "rl-loop" ||
     kind === "scope" ||
+    kind === "kmap"
     kind === "logic-gates"
   );
 }
@@ -38,7 +46,7 @@ export function LabSchematic({ spec }: { spec: SchematicSpec }) {
   const marker = `arr-${raw}`;
   const markerSig = `arr-sig-${raw}`;
   const clipId = `scope-clip-${raw}`;
-  const height = spec.kind === "scope" ? 276 : 230;
+  const height = spec.kind === "scope" || spec.kind === "kmap" ? 276 : 230;
   return (
     <figure className="schematic k5-schematic">
       <svg viewBox={`0 0 640 ${height}`} role="img" aria-label={spec.note ?? "Circuit diagram"}>
@@ -64,6 +72,7 @@ export function LabSchematic({ spec }: { spec: SchematicSpec }) {
         {spec.kind === "rc-loop" ? <RcLoop spec={spec} /> : null}
         {spec.kind === "rl-loop" ? <RlLoop spec={spec} /> : null}
         {spec.kind === "scope" && spec.scope ? <Scope scope={spec.scope} clipId={clipId} /> : null}
+        {spec.kind === "kmap" && spec.kmap ? <KMapDiagram kmap={spec.kmap} /> : null}
         {spec.kind === "logic-gates" && spec.logic ? <LogicGates logic={spec.logic} /> : null}
       </svg>
     </figure>
@@ -622,6 +631,158 @@ function Scope({ scope, clipId }: { scope: ScopeSpec; clipId: string }) {
   );
 }
 
+function grayLabels(bits: number): string[] {
+  return bits === 1 ? ["0", "1"] : ["00", "01", "11", "10"];
+}
+
+function loopStroke(tone: KMapLoopOverlay["tone"]): string {
+  switch (tone) {
+    case "ana":
+      return ANA;
+    case "ctl":
+      return CTL;
+    case "pwr":
+      return PWR;
+    default:
+      return ACCENT;
+  }
+}
+
+/** Group sorted indices into contiguous runs, recognizing wrap-around [0, n-1] for length-4 axes. */
+function axisSpans(indices: readonly number[], axisLen: number): { start: number; len: number; wrapLeft: boolean; wrapRight: boolean }[] {
+  const uniq = [...new Set(indices)].sort((a, b) => a - b);
+  if (uniq.length === 0) return [];
+  if (uniq.length === axisLen) return [{ start: 0, len: axisLen, wrapLeft: false, wrapRight: false }];
+  // Wrap-around on a 4-element axis: [0, 3]
+  if (axisLen === 4 && uniq.length === 2 && uniq[0] === 0 && uniq[1] === 3) {
+    return [
+      { start: 0, len: 1, wrapLeft: true, wrapRight: false },
+      { start: 3, len: 1, wrapLeft: false, wrapRight: true },
+    ];
+  }
+  return [{ start: uniq[0]!, len: uniq.length, wrapLeft: false, wrapRight: false }];
+}
+
+function KMapDiagram({ kmap }: { kmap: KMapSchematicSpec }) {
+  const dim = kmapDimensions(kmap.vars);
+  const grid = buildKMapGrid(kmap);
+  const rowLabels = grayLabels(dim.rowBits);
+  const colLabels = grayLabels(dim.colBits);
+  const rowVarTitle = kmap.varNames.slice(0, dim.rowBits).join("");
+  const colVarTitle = kmap.varNames.slice(dim.rowBits).join("");
+  const showIndices = kmap.showIndices !== false;
+  const hasDontCares = (kmap.dontCares?.length ?? 0) > 0;
+
+  const cw = kmap.vars === 4 ? 76 : kmap.vars === 3 ? 84 : 96;
+  const ch = kmap.vars === 4 ? 42 : 62;
+  const gw = dim.cols * cw;
+  const gh = dim.rows * ch;
+  const gx = Math.round((640 - gw) / 2) + 14;
+  const gy = kmap.vars === 4 ? 72 : 90;
+
+  return (
+    <g>
+      {/* Top bezel readouts */}
+      {kmap.title ? (
+        <text x="36" y="27" fill={ACCENT_INK} fontSize="12" fontWeight="600" fontFamily={MONO}>
+          {kmap.title}
+        </text>
+      ) : null}
+      <text x="604" y="27" textAnchor="end" fill={FAINT} fontSize="11.5" fontFamily={MONO}>
+        {kmap.subtitle ?? (kmap.vars >= 3 ? "Gray order: 00 · 01 · 11 · 10" : "2-variable K-map")}
+      </text>
+
+      {/* Diagonal axis split at top-left corner of grid */}
+      <line x1={gx - 42} y1={gy - 26} x2={gx} y2={gy} stroke={INK} strokeOpacity="0.6" strokeWidth="1.3" />
+      <text x={gx - 12} y={gy - 16} textAnchor="middle" fill={INK} fontSize="11.5" fontWeight="600" fontFamily={MONO}>
+        {colVarTitle}
+      </text>
+      <text x={gx - 34} y={gy - 3} textAnchor="middle" fill={INK} fontSize="11.5" fontWeight="600" fontFamily={MONO}>
+        {rowVarTitle}
+      </text>
+
+      {/* Column Gray headers */}
+      {colLabels.map((lbl, c) => (
+        <text
+          key={`ch-${c}`}
+          x={gx + c * cw + cw / 2}
+          y={gy - 10}
+          textAnchor="middle"
+          fill={INK}
+          fontSize="12.5"
+          fontWeight="600"
+          fontFamily={MONO}
+        >
+          {lbl}
+        </text>
+      ))}
+
+      {/* Row Gray headers */}
+      {rowLabels.map((lbl, r) => (
+        <text
+          key={`rh-${r}`}
+          x={gx - 12}
+          y={gy + r * ch + ch / 2 + 4}
+          textAnchor="end"
+          fill={INK}
+          fontSize="12.5"
+          fontWeight="600"
+          fontFamily={MONO}
+        >
+          {lbl}
+        </text>
+      ))}
+
+      {/* Grid base and cell highlights */}
+      <rect x={gx} y={gy} width={gw} height={gh} rx="6" fill={PAPER_BASE} stroke={INK} strokeOpacity="0.65" strokeWidth="1.6" />
+      {grid.map((row, r) =>
+        row.map((cell, c) => {
+          const x = gx + c * cw;
+          const y = gy + r * ch;
+          const fill = cell === 1 ? ACCENT_SOFT : cell === "X" ? HINT_SOFT : PAPER;
+          return <rect key={`bg-${r}-${c}`} x={x + 1} y={y + 1} width={cw - 2} height={ch - 2} fill={fill} />;
+        }),
+      )}
+
+      {/* Internal grid hairlines */}
+      <g stroke={INK} strokeOpacity="0.22" strokeWidth="1">
+        {Array.from({ length: dim.cols - 1 }, (_, i) => {
+          const x = gx + (i + 1) * cw;
+          return <line key={`vc-${i}`} x1={x} y1={gy} x2={x} y2={gy + gh} />;
+        })}
+        {Array.from({ length: dim.rows - 1 }, (_, i) => {
+          const y = gy + (i + 1) * ch;
+          return <line key={`hr-${i}`} x1={gx} y1={y} x2={gx + gw} y2={y} />;
+        })}
+      </g>
+
+      {/* Optional loop overlays (contiguous, edge-wrap, and 4-corner wrap) */}
+      {(kmap.loops ?? []).map((loop, idx) => {
+        const stroke = loopStroke(loop.tone);
+        const rSpans = axisSpans(loop.rows, dim.rows);
+        const cSpans = axisSpans(loop.cols, dim.cols);
+        const pad = 5 + (idx % 3) * 2;
+        return (
+          <g key={`loop-${idx}`} fill="none" stroke={stroke} strokeWidth="2.2" strokeDasharray={idx > 0 ? "5 3" : undefined}>
+            {rSpans.map((rs, ri) =>
+              cSpans.map((cs, ci) => {
+                const x1 = cs.wrapLeft ? gx : gx + cs.start * cw + pad;
+                const x2 = cs.wrapRight ? gx + gw : gx + (cs.start + cs.len) * cw - pad;
+                const y1 = rs.wrapLeft ? gy : gy + rs.start * ch + pad;
+                const y2 = rs.wrapRight ? gy + gh : gy + (rs.start + rs.len) * ch - pad;
+                const openAny = cs.wrapLeft || cs.wrapRight || rs.wrapLeft || rs.wrapRight;
+                if (!openAny) {
+                  return <rect key={`lp-${ri}-${ci}`} x={x1} y={y1} width={x2 - x1} height={y2 - y1} rx="8" />;
+                }
+                // Draw only the interior sides for wrapped rectangles so open edges signal wrap-around
+                const segs: string[] = [];
+                if (!rs.wrapLeft) segs.push(`M${x1} ${y1} H${x2}`);
+                if (!rs.wrapRight) segs.push(`M${x1} ${y2} H${x2}`);
+                if (!cs.wrapLeft) segs.push(`M${x1} ${y1} V${y2}`);
+                if (!cs.wrapRight) segs.push(`M${x2} ${y1} V${y2}`);
+                return <path key={`lp-${ri}-${ci}`} d={segs.join(" ")} strokeLinecap="round" strokeLinejoin="round" />;
+              }),
+            )}
 function LogicGateSymbol({
   x,
   y,
@@ -798,6 +959,44 @@ function LogicGates({ logic }: { logic: LogicSchematicSpec }) {
         );
       })}
 
+      {/* Cell values and corner minterm indices */}
+      {grid.map((row, r) =>
+        row.map((cell, c) => {
+          const x = gx + c * cw;
+          const y = gy + r * ch;
+          const mIdx = cellToMinterm(kmap.vars, r, c);
+          const textColor = cell === 1 ? ACCENT_INK : cell === "X" ? HINT : FAINT;
+          const weight = cell === 0 ? "400" : "600";
+          const size = kmap.vars === 4 ? "17" : "20";
+          return (
+            <g key={`val-${r}-${c}`}>
+              {showIndices ? (
+                <text x={x + 6} y={y + 13} fill={FAINT} fontSize="9.5" fontFamily={MONO} opacity="0.78">
+                  {mIdx}
+                </text>
+              ) : null}
+              <text
+                x={x + cw / 2}
+                y={y + ch / 2 + (kmap.vars === 4 ? 6 : 7)}
+                textAnchor="middle"
+                fill={textColor}
+                fontSize={size}
+                fontWeight={weight}
+                fontFamily={MONO}
+              >
+                {String(cell)}
+              </text>
+            </g>
+          );
+        }),
+      )}
+
+      {/* Bottom caption / legend */}
+      <text x="320" y="262" textAnchor="middle" fill={FAINT} fontSize="11.5" fontFamily={MONO}>
+        {hasDontCares
+          ? "1 = HIGH   ·   0 = LOW   ·   X = don't-care (optional helper)   ·   corner numbers = minterm index"
+          : "1 = HIGH   ·   0 = LOW   ·   corner numbers = minterm index"}
+      </text>
       {/* Stage 1 gates + outputs */}
       {logic.stage1.map((g, gIdx) => {
         const gy = s1Ys[gIdx] ?? 110;

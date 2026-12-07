@@ -84,7 +84,7 @@ New UI should use the kit in `src/ui/kit/`. A chapter screen can look like this:
 
 ## Tests
 
-`npm test` covers the nodal solver (series, parallel, combination, switches, current sources), KCL/KVL and the divider rules, RC charging and discharge against the exponential, answer checking with units and prefixes, De Moivre, the triangle cases including ambiguous SSA, the workbench netlist, and the field-chapter solvers (Coulomb, potential, capacitance, long-wire field, Faraday, generators, transformers) plus a scripted play-through of those chapters. Chapter 5 lives in `src/course/chapters/kirchhoff.ts`. Its illustrations are the SVG files in `public/art/chapter-05/`, described in `art-briefs/chapter-05.md`. Placeholder art for the field chapters is described in `art-briefs/chapter-35.md` and the two chapters after it.
+`npm test` covers the nodal solver (series, parallel, combination, switches, current sources), KCL/KVL and the divider rules, RC charging and discharge against the exponential, answer checking with units and prefixes, De Moivre, the triangle cases including ambiguous SSA, the workbench netlist, the Karnaugh-map solver and Quine-McCluskey truth-table verifier (`src/lib/kmap.ts`, Chapter 13 in `src/course/chapters/kmaps.ts`, SVG art in `public/art/chapter-13/`, brief in `art-briefs/chapter-13.md`), and the field-chapter solvers (Coulomb, potential, capacitance, long-wire field, Faraday, generators, transformers) plus scripted play-throughs. Chapter 5 lives in `src/course/chapters/kirchhoff.ts`. Its illustrations are the SVG files in `public/art/chapter-05/`, described in `art-briefs/chapter-05.md`. Placeholder art for the field chapters is described in `art-briefs/chapter-35.md` and the two chapters after it.
 
 ## License
 

@@ -1,6 +1,7 @@
 import { CHAPTERS } from "../course/catalog";
 import type { ArtName } from "../course/types";
 import { AcArt, AcBadge, isAcArt, type AcArtName } from "./ac-art";
+import { BooleanGatesArt, BooleanGatesBadge, isBooleanGatesArt, type BooleanGatesArtName } from "./boolean-gates-art";
 import { EmBadge, emLabel, emScene, isEmArt, type EmArtName } from "./em-art";
 import { EquivalentsArt, EquivalentsBadge, isEquivalentsArt, type EquivalentsArtName } from "./equivalents-art";
 import { isKirchhoffArt, KirchhoffArt, KirchhoffBadge, type KirchhoffArtName } from "./kirchhoff-art";
@@ -9,7 +10,7 @@ import { isStorageArt, StorageArt, StorageBadge, type StorageArtName } from "./s
 
 type ClassicArt = Exclude<
   ArtName,
-  KirchhoffArtName | EmArtName | LinearSystemsArtName | EquivalentsArtName | StorageArtName | AcArtName
+  KirchhoffArtName | EmArtName | LinearSystemsArtName | EquivalentsArtName | StorageArtName | AcArtName | BooleanGatesArtName
 >;
 
 export function Logo({ size = 28 }: { size?: number }) {
@@ -62,6 +63,7 @@ export function Art({ name }: { name: ArtName }) {
   if (isEquivalentsArt(name)) return <EquivalentsArt name={name} />;
   if (isStorageArt(name)) return <StorageArt name={name} />;
   if (isAcArt(name)) return <AcArt name={name} />;
+  if (isBooleanGatesArt(name)) return <BooleanGatesArt name={name} />;
   if (isEmArt(name)) {
     return (
       <div className="art-frame" data-unit="I" data-art={name}>
@@ -346,6 +348,7 @@ export function Badge({ id, earned = true }: { id: string; earned?: boolean }) {
   if (id === "equivalents") return <EquivalentsBadge earned={earned} />;
   if (id === "storage") return <StorageBadge earned={earned} />;
   if (id === "ac") return <AcBadge earned={earned} />;
+  if (id === "boolean-gates") return <BooleanGatesBadge earned={earned} />;
   if (id === "efields" || id === "bfields" || id === "faraday") return <EmBadge id={id} />;
   const chapter = CHAPTERS.find((item) => item.id === id);
   const numeral = String(chapter?.number ?? "").padStart(2, "0");

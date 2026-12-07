@@ -48,7 +48,12 @@ export type ArtName =
   | "rc-boss"
   | "ac-phase"
   | "ac-peak"
-  | "ac-scope";
+  | "ac-scope"
+  | "logic-gates"
+  | "boolean-laws"
+  | "demorgan"
+  | "gate-circuit"
+  | "boss-interlock";
 
 export type EmViz = "charges" | "potential" | "wire" | "generator";
 
@@ -76,6 +81,32 @@ export interface ScopeSpec {
   refLabel?: string;
 }
 
+export type LogicGateKind = "NOT" | "AND" | "OR" | "NAND" | "NOR" | "XOR" | "XNOR";
+
+export interface LogicStageGate {
+  id: string;
+  gate: LogicGateKind;
+  /** Input names/labels (1 for NOT, 2 for binary gates). */
+  inputs: string[];
+  /** Optional small inversion bubble drawn on each input pin (for De Morgan bubble pushing). */
+  invertInputs?: boolean[];
+  /** Optional output wire label (e.g. "P" or "Y"). */
+  outLabel?: string;
+}
+
+export interface LogicSchematicSpec {
+  /** Input pin labels shown on the left (2 or 3 pins). */
+  inputs: { name: string; value?: 0 | 1 }[];
+  /** Stage 1 gates (1 or 2 gates). */
+  stage1: LogicStageGate[];
+  /** Optional Stage 2 output gate (when multi-stage). */
+  stage2?: LogicStageGate;
+  /** Output pin label (defaults to "Y"). */
+  outputLabel?: string;
+  /** Short bottom caption. */
+  caption?: string;
+}
+
 export interface SchematicSpec {
   kind:
     | "series"
@@ -93,7 +124,8 @@ export interface SchematicSpec {
     | "current-src"
     | "rc-loop"
     | "rl-loop"
-    | "scope";
+    | "scope"
+    | "logic-gates";
   volts: number;
   volts2?: number;
   amps?: number;
@@ -102,6 +134,7 @@ export interface SchematicSpec {
   resistors: { label: string; ohms: number }[];
   branches?: SchematicBranch[];
   scope?: ScopeSpec;
+  logic?: LogicSchematicSpec;
   note?: string;
 }
 

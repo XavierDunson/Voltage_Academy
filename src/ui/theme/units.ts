@@ -1,4 +1,5 @@
 import { AC_BOSS_BONUS, AC_FOOTER } from "../../course/chapters/ac";
+import { BOOLEAN_GATES_BOSS_BONUS, BOOLEAN_GATES_FOOTER } from "../../course/chapters/boolean-gates";
 import { EQUIVALENTS_BOSS_BONUS, EQUIVALENTS_FOOTER } from "../../course/chapters/equivalents";
 import { KIRCHHOFF_BOSS_BONUS, KIRCHHOFF_FOOTER } from "../../course/chapters/kirchhoff";
 import { LINEAR_SYSTEMS_BOSS_BONUS, LINEAR_SYSTEMS_FOOTER } from "../../course/chapters/linear-systems";
@@ -31,6 +32,7 @@ const UNITS: Record<string, UnitId> = {
   ac: "E",
   phasors: "E",
   preview: "D",
+  "boolean-gates": "C",
   efields: "I",
   bfields: "I",
   faraday: "I",
@@ -159,6 +161,13 @@ const PRESENTATION: Record<string, ChapterPresentation> = {
         links: [{ to: "/learn/power/three-forms", label: "P = V²/R in a resistor" }],
       },
     },
+  },
+  "boolean-gates": {
+    gateSolution: true,
+    bossBonus: BOOLEAN_GATES_BOSS_BONUS,
+    footer: BOOLEAN_GATES_FOOTER,
+    badgeTitle: "Gate Keeper",
+    bossNote: "Both safety interlock stages verified. Boss bonus added and Gate Keeper unlocked.",
   },
 };
 

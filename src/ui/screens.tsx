@@ -3,7 +3,7 @@ import { NavLink, Link, useLocation, useNavigate, useParams } from "react-router
 import { CHAPTERS, findLesson, isLessonOpen, lessonKey, lockHint, playableLessons } from "../course/catalog";
 import { COMPANION_LINE, emPreviewActive } from "../course/preview";
 import type { Chapter, Lesson, ToolId } from "../course/types";
-import { levelFor, progressStore } from "../lib/progress";
+import { bossBonusEligible, levelFor, progressStore } from "../lib/progress";
 import { useProgress } from "./progress-hook";
 import { Art, Badge, HeroBench, Logo } from "./art";
 import { Rich, Tex } from "./math";
@@ -389,9 +389,10 @@ export function LessonView({ chapterId, lessonId }: { chapterId: string; lessonI
     const needsTool = lesson.tool === "triangle";
     const ready = (!needsProblems || problemsDone) && (!needsBench || benchDone) && (!needsTool || toolDone);
     if (!ready) return;
-    progressStore.completeLesson(lessonKey(chapter.id, lesson.id), lesson.boss ? chapter.id : undefined);
-    if (lesson.boss && presentation?.bossBonus) {
-      progressStore.award(`${lessonKey(chapter.id, lesson.id)}:boss-bonus`, presentation.bossBonus);
+    const key = lessonKey(chapter.id, lesson.id);
+    progressStore.completeLesson(key, lesson.boss ? chapter.id : undefined);
+    if (lesson.boss && presentation?.bossBonus && bossBonusEligible(progressStore.get(), key)) {
+      progressStore.award(`${key}:boss-bonus`, presentation.bossBonus);
     }
     if (lesson.boss) setBadgeOpen(true);
   }, [problemsDone, benchDone, toolDone, stored, open, chapter, lesson, presentation]);

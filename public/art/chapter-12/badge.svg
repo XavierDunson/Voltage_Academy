@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" role="img" aria-label="Gate Keeper badge">
+  <circle cx="36" cy="36" r="34" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.6"/>
+  <circle cx="36" cy="36" r="28" fill="none" stroke="var(--accent)" stroke-width="1.4"/>
+  <!-- Miniature NAND gate symbol -->
+  <line x1="15" y1="25" x2="24" y2="25" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="15" y1="37" x2="24" y2="37" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M24 19 H35 A12 12 0 0 1 35 43 H24 Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="50.5" cy="31" r="3.4" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="2"/>
+  <line x1="54" y1="31" x2="58" y2="31" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+  <text x="36" y="58" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-size="7" font-weight="600" letter-spacing="0.8">GATE</text>
+</svg>

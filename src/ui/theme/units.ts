@@ -3,6 +3,7 @@ import { AC_POWER_BOSS_BONUS, AC_POWER_FOOTER } from "../../course/chapters/ac-p
 import { AC_STEADY_BOSS_BONUS, AC_STEADY_FOOTER } from "../../course/chapters/ac-steady-state";
 import { ACCUMULATION_BOSS_BONUS, ACCUMULATION_FOOTER } from "../../course/chapters/accumulation";
 import { BITS_BOSS_BONUS, BITS_FOOTER } from "../../course/chapters/bits-numbers";
+import { BJTS_BOSS_BONUS, BJTS_FOOTER } from "../../course/chapters/bjts";
 import {
   DESIGN_MINI_PROJECT_BOSS_BONUS,
   DESIGN_MINI_PROJECT_FOOTER,
@@ -58,6 +59,7 @@ const UNITS: Record<string, UnitId> = {
   "design-mini-project": "F",
   semiconductors: "G",
   diodes: "G",
+  bjts: "G",
   efields: "I",
   bfields: "I",
   faraday: "I",
@@ -532,6 +534,36 @@ const PRESENTATION: Record<string, ChapterPresentation> = {
         links: [
           { to: "/learn/equivalents/voc-open-circuit", label: "Thévenin open-circuit voltage" },
           { to: "/learn/kirchhoff/kcl", label: "KCL at one junction" },
+        ],
+      },
+    },
+  },
+  bjts: {
+    gateSolution: true,
+    bossBonus: BJTS_BOSS_BONUS,
+    footer: BJTS_FOOTER,
+    badgeTitle: "Current Valve",
+    bossNote: "Relay coil switch overdrive and divider-biased pre-driver Q-point verified. Boss bonus added and Current Valve unlocked.",
+    asides: {
+      "operating-regions": {
+        lead: "Builds on KVL loops and BJT current gain from:",
+        links: [
+          { to: "/learn/kirchhoff/kvl", label: "walking one loop with KVL" },
+          { to: "/learn/bjts/bjt-currents-beta", label: "collector and base currents" },
+        ],
+      },
+      "bjt-as-switch": {
+        lead: "Applies the saturation limits and Ohm's law from:",
+        links: [
+          { to: "/learn/bjts/operating-regions", label: "cutoff, active, and saturation" },
+          { to: "/learn/ohm/ohms-law", label: "Ohm's law" },
+        ],
+      },
+      "voltage-divider-bias": {
+        lead: "Uses Thévenin equivalents and divider scaling from:",
+        links: [
+          { to: "/learn/kirchhoff/voltage-divider", label: "voltage divider" },
+          { to: "/learn/equivalents/voc-open-circuit", label: "Thévenin equivalents" },
         ],
       },
     },

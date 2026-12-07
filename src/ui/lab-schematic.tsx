@@ -5,6 +5,7 @@ import { PowerTriangleSchematic } from "./schematics/ac-power-schematic";
 import { AcNetSchematic } from "./schematics/ac-steady-state-schematic";
 import { AreaCurveSchematic } from "./schematics/accumulation-schematic";
 import { BitGridSchematic } from "./schematics/bits-numbers-schematic";
+import { BjtCircuitSchematic } from "./schematics/bjt-circuit-schematic";
 import { DesignSpecSchematic } from "./schematics/design-spec-schematic";
 import { DiodeCircuitSchematic } from "./schematics/diode-circuit-schematic";
 import { OpAmpSchematic } from "./schematics/op-amps-schematic";
@@ -50,7 +51,8 @@ export function isLabSchematic(kind: SchematicSpec["kind"]): boolean {
     kind === "rlc-response" ||
     kind === "design-spec" ||
     kind === "pn-junction" ||
-    kind === "diode-circuit"
+    kind === "diode-circuit" ||
+    kind === "bjt-circuit"
   );
 }
 
@@ -77,6 +79,13 @@ export function LabSchematic({ spec }: { spec: SchematicSpec }) {
     return (
       <figure className="schematic k5-schematic">
         <DiodeCircuitSchematic spec={spec.diodeCircuit} />
+      </figure>
+    );
+  }
+  if (spec.kind === "bjt-circuit" && spec.bjtCircuit) {
+    return (
+      <figure className="schematic k5-schematic">
+        <BjtCircuitSchematic spec={spec.bjtCircuit} />
       </figure>
     );
   }

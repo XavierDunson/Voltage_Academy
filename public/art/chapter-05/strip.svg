@@ -1,0 +1,33 @@
+<svg role="img" aria-label="A dorm power strip feeding a lamp, a phone charger, and a string of lights" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M160 24 V256 M320 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">05</text>
+  </g>
+  <rect x="78" y="118" width="70" height="52" rx="8" fill="var(--paper-hi)" stroke="var(--k-pwr)" stroke-width="2"/>
+  <text x="113" y="148" text-anchor="middle" font-family="var(--mono)" font-size="13" fill="var(--ink)">12 V</text>
+  <path d="M148 144 H190" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+  <rect x="190" y="108" width="360" height="72" rx="16" fill="var(--k-gnd)"/>
+  <g fill="var(--paper-hi)">
+    <rect x="230" y="126" width="36" height="28" rx="4"/>
+    <rect x="340" y="126" width="36" height="28" rx="4"/>
+    <rect x="450" y="126" width="36" height="28" rx="4"/>
+  </g>
+  <g stroke="var(--accent)" fill="none" stroke-width="2">
+    <path d="M248 126 V86"/>
+    <path d="M230 70 h36 l16 16 h-68 z" fill="var(--paper-hi)"/>
+    <path d="M358 126 V96 h40"/>
+    <rect x="398" y="74" width="28" height="46" rx="4" fill="var(--paper-hi)"/>
+    <path d="M468 126 V100"/>
+    <circle cx="456" cy="92" r="5" fill="var(--accent)" stroke="none"/>
+    <circle cx="476" cy="84" r="5" fill="var(--accent)" stroke="none"/>
+    <circle cx="492" cy="96" r="5" fill="var(--accent)" stroke="none"/>
+  </g>
+  <text x="248" y="214" text-anchor="middle" font-family="var(--mono)" font-size="13" fill="var(--ink)">lamp</text>
+  <text x="358" y="214" text-anchor="middle" font-family="var(--mono)" font-size="13" fill="var(--ink)">charger</text>
+  <text x="476" y="214" text-anchor="middle" font-family="var(--mono)" font-size="13" fill="var(--ink)">lights</text>
+  <text x="360" y="256" text-anchor="middle" font-family="var(--serif)" font-size="18" fill="var(--ink)">One cord. Three loads. Both laws.</text>
+</svg>

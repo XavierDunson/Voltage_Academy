@@ -142,6 +142,11 @@ const TITLES = [
   "Phasor curious",
 ];
 
+/** Gated lessons (Kirchhoff) keep the worked solution shut until one real try. */
+export function solutionUnlocked(attempts: number, gated: boolean): boolean {
+  return !gated || attempts >= 1;
+}
+
 export function xpForHints(hints: number, revealed: boolean): number {
   if (revealed) return 0;
   if (hints <= 0) return 24;

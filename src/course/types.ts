@@ -1,4 +1,5 @@
 import type { Rng } from "../lib/rng";
+import type { AcNetSpec } from "../ui/schematics/ac-steady-state-schematic";
 import type { AreaCurveSpec } from "../ui/schematics/accumulation-schematic";
 import type { OpAmpSpec } from "../ui/schematics/op-amps-schematic";
 import type { SlopeWaveSpec } from "../ui/schematics/rates-schematic";
@@ -77,7 +78,12 @@ export type ArtName =
   | "oa-inverting"
   | "oa-noninverting"
   | "oa-summing"
-  | "oa-boss";
+  | "oa-boss"
+  | "ac-net-z"
+  | "ac-net-series"
+  | "ac-net-parallel"
+  | "ac-net-thevenin"
+  | "ac-net-boss";
 
 export type EmViz = "charges" | "potential" | "wire" | "generator";
 
@@ -126,7 +132,8 @@ export interface SchematicSpec {
     | "slope-wave"
     | "area-curve"
     | "superposition-mix"
-    | "opamp";
+    | "opamp"
+    | "ac-net";
   volts: number;
   volts2?: number;
   amps?: number;
@@ -139,6 +146,7 @@ export interface SchematicSpec {
   areaCurve?: AreaCurveSpec;
   superpositionMix?: SuperpositionMixSpec;
   opAmp?: OpAmpSpec;
+  acNet?: AcNetSpec;
   note?: string;
 }
 

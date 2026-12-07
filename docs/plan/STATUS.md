@@ -16,7 +16,7 @@ The repo-root `ROADMAP.md` is a separate running note of the path. For chapter 9
 
 ## How `main` differs from the plan
 
-`CHAPTERS` order on `main`: 1 Math warm-up, 2 Charge voltage Ohm, 3 Power, 4 Series/parallel, 5 Kirchhoff, 6 Linear systems, 7 Thévenin and Norton, 8 Capacitors and the exponential, 9 Sine waves (mounted playable), 10 Phasors (partial), 11 Calculus preview (outline), 15 Flip-flops and state machines (built on branch `antigravity/ch15-flip-flops-fsm`), 16 Rates of change (built on branch `antigravity/ch16-rates`), 17 Accumulation, e and ln (built on branch `antigravity/ch17-accumulation`), 18 Superposition and source transforms (built on branch `antigravity/ch18-superposition`), 19 Operational amplifiers (built on branch `antigravity/ch19-op-amps`), then 35 Electric fields, 36 Magnetic fields, 37 Changing fields.
+`CHAPTERS` order on `main`: 1 Math warm-up, 2 Charge voltage Ohm, 3 Power, 4 Series/parallel, 5 Kirchhoff, 6 Linear systems, 7 Thévenin and Norton, 8 Capacitors and the exponential, 9 Sine waves (mounted playable), 10 Phasors (partial), 11 Calculus preview (outline), 15 Flip-flops and state machines (built on branch `antigravity/ch15-flip-flops-fsm`), 16 Rates of change (built on branch `antigravity/ch16-rates`), 17 Accumulation, e and ln (built on branch `antigravity/ch17-accumulation`), 18 Superposition and source transforms (built on branch `antigravity/ch18-superposition`), 19 Operational amplifiers (built on branch `antigravity/ch19-op-amps`), 20 AC steady-state analysis (built on branch `antigravity/ch20-ac-steady-state`), then 35 Electric fields, 36 Magnetic fields, 37 Changing fields.
 
 Against [ROADMAP.md](ROADMAP.md):
 
@@ -53,7 +53,7 @@ Against [ROADMAP.md](ROADMAP.md):
 | 17 | Accumulation, e and ln | Built on branch `antigravity/ch17-accumulation` as chapter 17 `accumulation` (Unit D, 5 playable lessons + `AreaCurveSchematic` + boss). |
 | 18 | Capacitors & Inductors | Live on main as chapter 8 `storage` (merged PR #11, branch `antigravity/ch08-storage`), including a short inductor lesson. |
 | 19 | Complex Numbers & Phasors | Partial on main as chapter 10 `phasors`: 3 playable tool lessons, 3 outlines. Open PR #13. |
-| 20 | Impedance & AC Steady-State Analysis | Outline only, inside main chapter 10. Open PR #13 builds impedance and series RC into that same chapter. |
+| 20 | Impedance & AC Steady-State Analysis | Built on branch `antigravity/ch20-ac-steady-state` as chapter 20 `ac-steady-state` (Unit E, 5 playable lessons + `AcNetSchematic` + boss). Outline also sits in main chapter 10 / open PR #13. |
 | 21 | AC Power | Not started. RMS appears in the main chapter 9 sine lessons. |
 | 22 | First-Order Circuits: RC & RL Transients | Not its own chapter. RC and RL step responses are inside main chapter 8. |
 | 23 | Second-Order Circuits: RLC | Not started. |
@@ -92,6 +92,7 @@ Against [ROADMAP.md](ROADMAP.md):
 | 17 | `accumulation` | Accumulation, e and ln | Built on `antigravity/ch17-accumulation`. Playable (5 lessons + `AreaCurveSchematic` + boss). |
 | 18 | `superposition` | Superposition and source transforms | Built on `antigravity/ch18-superposition`. Playable (5 lessons + `SuperpositionMixSchematic` + boss). |
 | 19 | `op-amps` | Operational amplifiers | Built on `antigravity/ch19-op-amps`. Playable (5 lessons + `OpAmpSchematic` + boss). |
+| 20 | `ac-steady-state` | AC steady-state analysis | Built on `antigravity/ch20-ac-steady-state`. Playable (5 lessons + `AcNetSchematic` + boss). |
 | 35 | `efields` | Electric fields and potential | Live on main. Merged PR #3. Playable. |
 | 36 | `bfields` | Magnetic fields | Live on main. Merged PR #3. Playable. |
 | 37 | `faraday` | Changing fields | Live on main. Merged PR #3. Playable. |

@@ -1,6 +1,7 @@
 import { useId } from "react";
 import type { SchematicSpec, ScopeSpec } from "../course/types";
 import { formatNum, formatQty } from "../lib/format";
+import { AcNetSchematic } from "./schematics/ac-steady-state-schematic";
 import { AreaCurveSchematic } from "./schematics/accumulation-schematic";
 import { OpAmpSchematic } from "./schematics/op-amps-schematic";
 import { SlopeWaveSchematic } from "./schematics/rates-schematic";
@@ -36,7 +37,8 @@ export function isLabSchematic(kind: SchematicSpec["kind"]): boolean {
     kind === "slope-wave" ||
     kind === "area-curve" ||
     kind === "superposition-mix" ||
-    kind === "opamp"
+    kind === "opamp" ||
+    kind === "ac-net"
   );
 }
 
@@ -77,6 +79,7 @@ export function LabSchematic({ spec }: { spec: SchematicSpec }) {
           <SuperpositionMixSchematic spec={spec.superpositionMix} />
         ) : null}
         {spec.kind === "opamp" && spec.opAmp ? <OpAmpSchematic spec={spec.opAmp} /> : null}
+        {spec.kind === "ac-net" && spec.acNet ? <AcNetSchematic spec={spec.acNet} /> : null}
       </svg>
     </figure>
   );

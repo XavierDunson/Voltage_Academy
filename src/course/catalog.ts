@@ -1,5 +1,6 @@
 import type { Rng } from "../lib/rng";
 import { acChapter } from "./chapters/ac";
+import { acSteadyStateChapter } from "./chapters/ac-steady-state";
 import { accumulationChapter } from "./chapters/accumulation";
 import { electricChapter } from "./chapters/em-fields";
 import { faradayChapter } from "./chapters/em-faraday";
@@ -1540,6 +1541,7 @@ export const CHAPTERS: Chapter[] = [
   accumulationChapter,
   superpositionChapter,
   opAmpsChapter,
+  acSteadyStateChapter,
   electricChapter,
   magneticChapter,
   faradayChapter,

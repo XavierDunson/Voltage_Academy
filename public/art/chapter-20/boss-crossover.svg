@@ -1,0 +1,64 @@
+<svg role="img" aria-label="Two-way AC audio crossover splitting an amplifier source through a capacitor to a tweeter and an inductor to a woofer beside reactance versus frequency curves crossing at frequency f_c" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M160 24 V256 M320 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">20</text>
+  </g>
+  <!-- Left card: Two-way speaker crossover schematic -->
+  <rect x="42" y="62" width="318" height="166" rx="16" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="201" y="81" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink-3)">2-WAY AUDIO CROSSOVER</text>
+  <!-- Source loop -->
+  <path d="M96 114 V142 M96 172 V198 H326 V114" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+  <path d="M96 114 H134 V168" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+  <!-- AC Amp source -->
+  <circle cx="96" cy="157" r="15" fill="var(--paper-hi)" stroke="var(--k-pwr)" stroke-width="2.2"/>
+  <path d="M89 157 C92 151, 94 151, 96 157 C98 163, 100 163, 103 157" fill="none" stroke="var(--k-pwr)" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="76" y="161" text-anchor="end" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--k-pwr)">Vs(f)</text>
+  <!-- Split node -->
+  <circle cx="134" cy="114" r="4" fill="var(--ink)"/>
+  <!-- High-pass tweeter branch (top, y=114) -->
+  <path d="M134 114 H168 M178 114 H238 M266 114 H326" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="168" y1="101" x2="168" y2="127" stroke="var(--accent)" stroke-width="2.8" stroke-linecap="round"/>
+  <line x1="178" y1="101" x2="178" y2="127" stroke="var(--accent)" stroke-width="2.8" stroke-linecap="round"/>
+  <text x="173" y="96" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--accent-ink)">C (−j/ωC)</text>
+  <!-- Tweeter speaker icon -->
+  <rect x="238" y="106" width="12" height="16" rx="2" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/>
+  <polygon points="250,106 266,98 266,130 250,122" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="276" y="106" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--accent-ink)">Tweeter</text>
+  <text x="276" y="128" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">R_H</text>
+  <!-- Low-pass woofer branch (bottom, y=168) -->
+  <path d="M134 168 H148 a5.5 5.5 0 0 1 11 0 a5.5 5.5 0 0 1 11 0 a5.5 5.5 0 0 1 11 0 a5.5 5.5 0 0 1 11 0 H238 M266 168 H326" fill="none" stroke="var(--k-sig)" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="173" y="152" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-sig)">L (+jωL)</text>
+  <!-- Woofer speaker icon -->
+  <rect x="238" y="160" width="12" height="16" rx="2" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/>
+  <polygon points="250,160 266,152 266,184 250,176" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="276" y="160" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-sig)">Woofer</text>
+  <text x="276" y="182" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">R_L</text>
+  <text x="201" y="216" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">at crossover f_c: |X_L| = |X_C| = R</text>
+  <!-- Right card: Reactance vs frequency crossover -->
+  <rect x="376" y="62" width="222" height="166" rx="16" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="1.6"/>
+  <text x="487" y="81" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">IMPEDANCE vs f</text>
+  <!-- Axes -->
+  <path d="M412 192 H580 M412 192 V94" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round"/>
+  <text x="404" y="102" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">|Z|</text>
+  <text x="580" y="206" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">f</text>
+  <!-- Constant R reference -->
+  <line x1="412" y1="146" x2="576" y2="146" stroke="var(--rule)" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="404" y="150" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">R</text>
+  <!-- |X_L| rising line -->
+  <path d="M412 192 L494 146 L576 100" fill="none" stroke="var(--k-sig)" stroke-width="2.3" stroke-linecap="round"/>
+  <text x="556" y="102" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-sig)">|X_L|</text>
+  <!-- |X_C| falling hyperbola through (494, 146) -->
+  <path d="M424 98 C440 120, 464 136, 494 146 C524 156, 550 170, 576 184" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="448" y="106" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--accent-ink)">|X_C|</text>
+  <!-- Crossover drop line and dot -->
+  <line x1="494" y1="146" x2="494" y2="192" stroke="var(--k-ctl)" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <circle cx="494" cy="146" r="4.4" fill="var(--paper-hi)" stroke="var(--k-pwr)" stroke-width="2.2"/>
+  <text x="494" y="206" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--k-pwr)">f_c</text>
+  <text x="444" y="218" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--k-sig)">low → L</text>
+  <text x="544" y="218" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--accent-ink)">high → C</text>
+  <text x="320" y="258" text-anchor="middle" font-family="var(--serif)" font-size="18" fill="var(--ink)">Frequency steers the split: lows take the inductor, highs take the cap.</text>
+</svg>

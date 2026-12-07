@@ -1,6 +1,6 @@
 import { useId } from "react";
 import type { SchematicSpec } from "../course/types";
-import { formatQty } from "../lib/format";
+import { formatNum, formatQty } from "../lib/format";
 
 const INK = "var(--ink)";
 const ACCENT = "var(--accent)";
@@ -25,7 +25,10 @@ export function isLabSchematic(kind: SchematicSpec["kind"]): boolean {
     kind === "two-loops" ||
     kind === "two-sources" ||
     kind === "thevenin-div" ||
-    kind === "current-src"
+    kind === "current-src" ||
+    kind === "diode-loop" ||
+    kind === "opamp-noninv" ||
+    kind === "opamp-inv"
   );
 }
 
@@ -55,6 +58,9 @@ export function LabSchematic({ spec }: { spec: SchematicSpec }) {
         {spec.kind === "two-sources" ? <TwoSources spec={spec} marker={marker} /> : null}
         {spec.kind === "thevenin-div" ? <TheveninDiv spec={spec} /> : null}
         {spec.kind === "current-src" ? <CurrentSrc spec={spec} /> : null}
+        {spec.kind === "diode-loop" ? <DiodeLoop spec={spec} marker={marker} /> : null}
+        {spec.kind === "opamp-noninv" ? <OpampNoninv spec={spec} /> : null}
+        {spec.kind === "opamp-inv" ? <OpampInv spec={spec} /> : null}
       </svg>
     </figure>
   );
@@ -408,6 +414,139 @@ function CurrentSrc({ spec }: { spec: SchematicSpec }) {
         b
       </text>
       <Ground x={248} y={192} />
+    </g>
+  );
+}
+
+function DiodeLoop({ spec, marker }: { spec: SchematicSpec; marker: string }) {
+  const [res] = spec.resistors;
+  const reverse = spec.branches?.[0]?.into === false;
+  const diodeLabel = spec.branches?.[0]?.label ?? (spec.volts2 ? `VD = ${formatNum(spec.volts2)} V` : "VD");
+  const rLabel = res ? (res.ohms > 0 ? `${res.label} ${formatQty(res.ohms, "Ω")}` : `${res.label} = ?`) : "R";
+  return (
+    <g>
+      <path d="M132 58 V106 M132 140 V192 H472 V146 M472 104 V58 H332 M132 58 H268" fill="none" stroke={INK} strokeWidth="2" />
+      <CellV x={132} y={118} label={`Vs ${formatQty(spec.volts, "V")}`} />
+      <Zig x={268} y={58} label={rLabel} />
+      {reverse ? (
+        <g>
+          <polygon points="454,146 490,146 472,108" fill={PAPER} stroke={PWR} strokeWidth="2.4" strokeLinejoin="round" />
+          <line x1="454" y1="108" x2="490" y2="108" stroke={PWR} strokeWidth="2.8" strokeLinecap="round" />
+          <text x="504" y="128" fill={PWR} fontSize="13" fontFamily={MONO}>
+            {diodeLabel}
+          </text>
+          <text x="504" y="146" fill={FAINT} fontSize="11.5" fontFamily={MONO}>
+            reverse bias
+          </text>
+        </g>
+      ) : (
+        <g>
+          <polygon points="454,104 490,104 472,142" fill={PAPER} stroke={ACCENT} strokeWidth="2.4" strokeLinejoin="round" />
+          <line x1="454" y1="142" x2="490" y2="142" stroke={ACCENT} strokeWidth="2.8" strokeLinecap="round" />
+          <text x="504" y="128" fill={ACCENT_INK} fontSize="13" fontFamily={MONO}>
+            {diodeLabel}
+          </text>
+          <path d="M362 58 H420" fill="none" stroke={ACCENT} strokeWidth="2.2" markerEnd={`url(#${marker})`} />
+          <text x="390" y="46" textAnchor="middle" fill={ACCENT_INK} fontSize="12" fontFamily={MONO}>
+            I
+          </text>
+        </g>
+      )}
+      <Ground x={300} y={192} />
+    </g>
+  );
+}
+
+function OpampNoninv({ spec }: { spec: SchematicSpec }) {
+  const [r1, rf] = spec.resistors;
+  const rail = spec.volts2 ?? 12;
+  return (
+    <g>
+      {/* Op-amp supply rails */}
+      <line x1="336" y1="30" x2="336" y2="54" stroke={PWR} strokeWidth="1.8" />
+      <text x="348" y="38" fill={PWR} fontSize="12" fontFamily={MONO}>
+        +{formatQty(rail, "V")}
+      </text>
+      <line x1="336" y1="118" x2="336" y2="140" stroke={PWR} strokeWidth="1.8" />
+      <text x="348" y="138" fill={PWR} fontSize="12" fontFamily={MONO}>
+        −{formatQty(rail, "V")}
+      </text>
+      {/* Op-amp body */}
+      <polygon points="292,42 392,86 292,130" fill={PAPER} stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
+      <text x="304" y="72" fill={SIG} fontSize="14" fontFamily={MONO} fontWeight="600">
+        +
+      </text>
+      <text x="304" y="112" fill={INK} fontSize="14" fontFamily={MONO} fontWeight="600">
+        −
+      </text>
+      {/* Vin into + */}
+      <line x1="146" y1="68" x2="292" y2="68" stroke={SIG} strokeWidth="2.2" />
+      <circle cx="142" cy="68" r="4.5" fill={PAPER} stroke={SIG} strokeWidth="2" />
+      <text x="130" y="72" textAnchor="end" fill={SIG} fontSize="13" fontFamily={MONO}>
+        Vin = {formatQty(spec.volts, "V")}
+      </text>
+      {/* Vout */}
+      <line x1="392" y1="86" x2="536" y2="86" stroke={ACCENT} strokeWidth="2.4" />
+      <circle cx="542" cy="86" r="5" fill={PAPER} stroke={ACCENT} strokeWidth="2.2" />
+      <text x="556" y="90" fill={ACCENT_INK} fontSize="13" fontFamily={MONO}>
+        Vout
+      </text>
+      {/* Feedback loop: Rf from Vout to node v-, R1 from v- to ground */}
+      <path d="M484 86 V176 H416 M352 176 H248 V106 H292" fill="none" stroke={INK} strokeWidth="2" />
+      <circle cx="484" cy="86" r="4" fill={ACCENT} />
+      <circle cx="248" cy="176" r="4" fill={INK} />
+      {rf ? <Zig x={352} y={176} label={`${rf.label} ${formatQty(rf.ohms, "Ω")}`} /> : null}
+      <path d="M248 176 H204 M140 176 H96 V196" fill="none" stroke={INK} strokeWidth="2" />
+      {r1 ? <Zig x={140} y={176} label={`${r1.label} ${formatQty(r1.ohms, "Ω")}`} /> : null}
+      <Ground x={96} y={196} />
+    </g>
+  );
+}
+
+function OpampInv({ spec }: { spec: SchematicSpec }) {
+  const [rin, rf] = spec.resistors;
+  const rail = spec.volts2 ?? 12;
+  return (
+    <g>
+      {/* Op-amp supply rails */}
+      <line x1="352" y1="84" x2="352" y2="104" stroke={PWR} strokeWidth="1.8" />
+      <text x="364" y="94" fill={PWR} fontSize="12" fontFamily={MONO}>
+        +{formatQty(rail, "V")}
+      </text>
+      <line x1="352" y1="170" x2="352" y2="192" stroke={PWR} strokeWidth="1.8" />
+      <text x="364" y="190" fill={PWR} fontSize="12" fontFamily={MONO}>
+        −{formatQty(rail, "V")}
+      </text>
+      {/* Op-amp body */}
+      <polygon points="308,94 408,138 308,182" fill={PAPER} stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
+      <text x="320" y="124" fill={INK} fontSize="14" fontFamily={MONO} fontWeight="600">
+        −
+      </text>
+      <text x="320" y="164" fill={SIG} fontSize="14" fontFamily={MONO} fontWeight="600">
+        +
+      </text>
+      {/* Vin -> Rin -> v- */}
+      <line x1="126" y1="118" x2="176" y2="118" stroke={SIG} strokeWidth="2.2" />
+      <circle cx="122" cy="118" r="4.5" fill={PAPER} stroke={SIG} strokeWidth="2" />
+      <text x="110" y="122" textAnchor="end" fill={SIG} fontSize="13" fontFamily={MONO}>
+        Vin = {formatQty(spec.volts, "V")}
+      </text>
+      {rin ? <Zig x={176} y={118} label={`${rin.label} ${formatQty(rin.ohms, "Ω")}`} /> : null}
+      <line x1="240" y1="118" x2="308" y2="118" stroke={INK} strokeWidth="2" />
+      <circle cx="268" cy="118" r="4" fill={INK} />
+      {/* Feedback Rf over the top */}
+      <path d="M268 118 V48 H338 M402 48 H478 V138" fill="none" stroke={INK} strokeWidth="2" />
+      {rf ? <Zig x={338} y={48} label={`${rf.label} ${formatQty(rf.ohms, "Ω")}`} /> : null}
+      {/* + pin tied to ground */}
+      <path d="M308 158 H258 V192" fill="none" stroke={INK} strokeWidth="2" />
+      <Ground x={258} y={192} />
+      {/* Vout */}
+      <line x1="408" y1="138" x2="536" y2="138" stroke={ACCENT} strokeWidth="2.4" />
+      <circle cx="478" cy="138" r="4" fill={ACCENT} />
+      <circle cx="542" cy="138" r="5" fill={PAPER} stroke={ACCENT} strokeWidth="2.2" />
+      <text x="556" y="142" fill={ACCENT_INK} fontSize="13" fontFamily={MONO}>
+        Vout
+      </text>
     </g>
   );
 }

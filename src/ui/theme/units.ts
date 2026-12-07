@@ -1,6 +1,7 @@
 import { EQUIVALENTS_BOSS_BONUS, EQUIVALENTS_FOOTER } from "../../course/chapters/equivalents";
 import { KIRCHHOFF_BOSS_BONUS, KIRCHHOFF_FOOTER } from "../../course/chapters/kirchhoff";
 import { LINEAR_SYSTEMS_BOSS_BONUS, LINEAR_SYSTEMS_FOOTER } from "../../course/chapters/linear-systems";
+import { PREVIEW_BOSS_BONUS, PREVIEW_FOOTER } from "../../course/chapters/preview";
 
 export type UnitId = "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "I";
 
@@ -115,6 +116,30 @@ const PRESENTATION: Record<string, ChapterPresentation> = {
           { to: "/learn/kirchhoff/current-divider", label: "current divider" },
           { to: "/learn/linear-systems/boss-two-sources", label: "two-source systems" },
         ],
+      },
+    },
+  },
+  preview: {
+    gateSolution: false,
+    bossBonus: PREVIEW_BOSS_BONUS,
+    footer: PREVIEW_FOOTER,
+    badgeTitle: "Device Scout",
+    bossNote: "Signal to switch verified end to end. Boss bonus added and Device Scout unlocked.",
+    asides: {
+      "rates-in-words": {
+        lead: "Connects directly to the RC charging curve in:",
+        links: [{ to: "/learn/storage/rc-play", label: "watch one time constant" }],
+      },
+      diodes: {
+        lead: "Uses loop KVL and Ohm's law from earlier chapters:",
+        links: [
+          { to: "/learn/ohm/ohms-law", label: "Ohm's law" },
+          { to: "/learn/kirchhoff/kvl", label: "walking one loop with KVL" },
+        ],
+      },
+      "transistors-opamps": {
+        lead: "Builds on the divider idea from:",
+        links: [{ to: "/learn/kirchhoff/voltage-divider", label: "voltage divider" }],
       },
     },
   },

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" role="img" aria-label="Device Scout badge">
+  <circle cx="36" cy="36" r="34" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.6"/>
+  <circle cx="36" cy="36" r="28" fill="none" stroke="var(--accent)" stroke-width="1.4"/>
+  <!-- Active amplifier triangle + diode bar emblem -->
+  <line x1="16" y1="30" x2="24" y2="30" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="16" y1="40" x2="24" y2="40" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round"/>
+  <polygon points="24,22 48,35 24,48" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <line x1="48" y1="26" x2="48" y2="44" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="48" y1="35" x2="56" y2="35" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="32" cy="35" r="2.6" fill="var(--k-pwr)"/>
+  <text x="36" y="63" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-size="7" font-weight="600" letter-spacing="0.8">SCOUT</text>
+</svg>

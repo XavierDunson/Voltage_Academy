@@ -1,0 +1,52 @@
+<svg role="img" aria-label="Piecewise-linear capacitor voltage ramp rising from 0 to 5 volts, holding flat, and falling back to 0 volts, above its stepped current waveform showing +250 mA, 0 mA, and -100 mA" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M160 24 V256 M320 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">11</text>
+  </g>
+  <!-- Plot container -->
+  <rect x="74" y="34" width="356" height="196" rx="16" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.5"/>
+  <!-- Shared vertical time guides: t=0 (118), t=2ms (182), t=5ms (278), t=10ms (402) -->
+  <g stroke="var(--rule)" stroke-dasharray="4 4">
+    <line x1="182" y1="44" x2="182" y2="218"/>
+    <line x1="278" y1="44" x2="278" y2="218"/>
+    <line x1="402" y1="44" x2="402" y2="218"/>
+  </g>
+  <!-- Top plot: v(t) -->
+  <line x1="118" y1="110" x2="412" y2="110" stroke="var(--ink)" stroke-width="1.4"/>
+  <line x1="118" y1="50" x2="118" y2="112" stroke="var(--ink)" stroke-width="1.4"/>
+  <polyline points="118,110 182,60 278,60 402,110" fill="none" stroke="var(--k-sig)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="110" y="64" text-anchor="end" font-family="var(--mono)" font-size="10.5" fill="var(--k-sig)">5 V</text>
+  <text x="110" y="113" text-anchor="end" font-family="var(--mono)" font-size="10.5" fill="var(--ink-3)">0</text>
+  <text x="132" y="54" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--k-sig)">v(t)</text>
+  <text x="230" y="54" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">flat (dv/dt = 0)</text>
+  <!-- Bottom plot: i(t) = C dv/dt -->
+  <line x1="118" y1="184" x2="412" y2="184" stroke="var(--ink)" stroke-width="1.4"/>
+  <line x1="118" y1="132" x2="118" y2="216" stroke="var(--ink)" stroke-width="1.4"/>
+  <polyline points="118,144 182,144 182,184 278,184 278,202 402,202" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="110" y="148" text-anchor="end" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--accent-ink)">+250</text>
+  <text x="110" y="188" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">0</text>
+  <text x="110" y="206" text-anchor="end" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-pwr)">−100</text>
+  <text x="150" y="138" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--accent-ink)">+mA</text>
+  <text x="230" y="176" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">0 mA</text>
+  <text x="340" y="197" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-pwr)">−100 mA</text>
+  <!-- Time ticks -->
+  <text x="118" y="226" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">0</text>
+  <text x="182" y="226" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">2 ms</text>
+  <text x="278" y="226" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">5 ms</text>
+  <text x="402" y="226" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">10 ms</text>
+  <!-- Right formula card -->
+  <rect x="444" y="34" width="166" height="196" rx="16" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="1.8"/>
+  <text x="527" y="58" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--accent-ink)">SLOPE LAWS</text>
+  <text x="527" y="84" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="600" fill="var(--ink)">i = C · Δv/Δt</text>
+  <text x="527" y="104" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="var(--ink-3)">C = 100 µF</text>
+  <line x1="462" y1="120" x2="592" y2="120" stroke="var(--rule)"/>
+  <text x="527" y="146" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="600" fill="var(--ink)">v = L · Δi/Δt</text>
+  <text x="527" y="166" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="var(--ink-3)">inductor twin</text>
+  <line x1="462" y1="182" x2="592" y2="182" stroke="var(--rule)"/>
+  <text x="527" y="206" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--k-ana)">flat slope → 0</text>
+  <text x="320" y="258" text-anchor="middle" font-family="var(--serif)" font-size="18" fill="var(--ink)">Steeper slope means larger current; flat voltage means zero.</text>
+</svg>

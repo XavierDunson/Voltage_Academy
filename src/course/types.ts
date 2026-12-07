@@ -41,7 +41,11 @@ export type ArtName =
   | "eq-original"
   | "eq-voc"
   | "eq-rth"
-  | "eq-blackbox";
+  | "eq-blackbox"
+  | "rates-ramps"
+  | "diode-curve"
+  | "transistor-opamp"
+  | "logic-gates";
 
 export type EmViz = "charges" | "potential" | "wire" | "generator";
 
@@ -64,7 +68,10 @@ export interface SchematicSpec {
     | "two-loops"
     | "two-sources"
     | "thevenin-div"
-    | "current-src";
+    | "current-src"
+    | "diode-loop"
+    | "opamp-noninv"
+    | "opamp-inv";
   volts: number;
   volts2?: number;
   amps?: number;

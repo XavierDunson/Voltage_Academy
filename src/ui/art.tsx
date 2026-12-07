@@ -4,8 +4,9 @@ import { EmBadge, emLabel, emScene, isEmArt, type EmArtName } from "./em-art";
 import { EquivalentsArt, EquivalentsBadge, isEquivalentsArt, type EquivalentsArtName } from "./equivalents-art";
 import { isKirchhoffArt, KirchhoffArt, KirchhoffBadge, type KirchhoffArtName } from "./kirchhoff-art";
 import { isLinearSystemsArt, LinearSystemsArt, LinearSystemsBadge, type LinearSystemsArtName } from "./linear-systems-art";
+import { isPreviewArt, PreviewArt, PreviewBadge, type PreviewArtName } from "./preview-art";
 
-type ClassicArt = Exclude<ArtName, KirchhoffArtName | EmArtName | LinearSystemsArtName | EquivalentsArtName>;
+type ClassicArt = Exclude<ArtName, KirchhoffArtName | EmArtName | LinearSystemsArtName | EquivalentsArtName | PreviewArtName>;
 
 export function Logo({ size = 28 }: { size?: number }) {
   return (
@@ -55,6 +56,7 @@ export function Art({ name }: { name: ArtName }) {
   if (isKirchhoffArt(name)) return <KirchhoffArt name={name} />;
   if (isLinearSystemsArt(name)) return <LinearSystemsArt name={name} />;
   if (isEquivalentsArt(name)) return <EquivalentsArt name={name} />;
+  if (isPreviewArt(name)) return <PreviewArt name={name} />;
   if (isEmArt(name)) {
     return (
       <div className="art-frame" data-unit="I" data-art={name}>
@@ -104,8 +106,6 @@ function label(name: ClassicArt): string {
       return "A unit-circle point drawing a sine wave";
     case "phasor":
       return "A phasor arrow and its rectangular components";
-    case "devices":
-      return "A diode, a transistor, and a logic gate sketched as symbols";
     case "triangle":
       return "An oblique triangle with sides and opposite angles";
   }
@@ -295,23 +295,6 @@ function scene(name: ClassicArt) {
           </text>
         </g>
       );
-    case "devices":
-      return (
-        <g>
-          <path d="M80 150 h40 l20 -28 v56 l20 -28 h40" className="trace" fill="none" />
-          <text x="140" y="210" textAnchor="middle" className="art-faint">
-            diode
-          </text>
-          <path d="M300 90 v120 M300 130 h50 M300 110 l40 -20 M300 150 l40 20" className="trace" fill="none" />
-          <text x="330" y="230" textAnchor="middle" className="art-faint">
-            transistor
-          </text>
-          <path d="M470 110 h40 l30 40 l-30 40 h-40 v-80" className="trace" fill="none" />
-          <text x="510" y="230" textAnchor="middle" className="art-faint">
-            gate
-          </text>
-        </g>
-      );
     case "triangle":
       return (
         <g>
@@ -365,6 +348,7 @@ export function Badge({ id, earned = true }: { id: string; earned?: boolean }) {
   if (id === "kirchhoff") return <KirchhoffBadge />;
   if (id === "linear-systems") return <LinearSystemsBadge earned={earned} />;
   if (id === "equivalents") return <EquivalentsBadge earned={earned} />;
+  if (id === "preview") return <PreviewBadge earned={earned} />;
   if (id === "efields" || id === "bfields" || id === "faraday") return <EmBadge id={id} />;
   const chapter = CHAPTERS.find((item) => item.id === id);
   const numeral = String(chapter?.number ?? "").padStart(2, "0");

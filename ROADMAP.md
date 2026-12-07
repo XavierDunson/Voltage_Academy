@@ -16,7 +16,7 @@ flowchart TD
   ch08["08 storage · Capacitors and the exponential (Unit F · partial: 1 playable, 4 outline)"]
   ch09["09 ac · Sine waves and the unit circle (Unit E · partial: 2 playable, 3 outline)"]
   ch10["10 phasors · Phasors and impedance (Unit E · partial: 3 playable, 3 outline)"]
-  ch11["11 preview · Calculus preview and devices (Unit D · outline)"]
+  ch11["11 preview · Calculus preview and devices (Unit D · playable)"]
   ch35["35 efields · Electric fields and potential (Unit I · playable)"]
   ch36["36 bfields · Magnetic fields (Unit I · playable)"]
   ch37["37 faraday · Changing fields (Unit I · playable)"]
@@ -27,18 +27,17 @@ flowchart TD
   ch04 -->|networks/boss-combo| ch05
   ch05 -->|kirchhoff/boss-strip| ch06
   ch06 -->|linear-systems/boss-two-sources| ch07
-  ch07 -->|equivalents/boss-black-box| ch35
+  ch07 -->|equivalents/boss-black-box| ch11
+  ch11 -->|preview/boss-device-bench| ch35
   ch07 -. "next in path (earlyAccess & outline open now)" .-> ch08
   ch08 -. "outline (no boss yet)" .-> ch09
   ch09 -. "outline (no boss yet)" .-> ch10
-  ch10 -. "outline (no boss yet)" .-> ch11
   ch35 -->|efields/boss-poster| ch36
   ch36 -->|bfields/boss-compass| ch37
 
   style ch08 stroke-dasharray: 5 5
   style ch09 stroke-dasharray: 5 5
   style ch10 stroke-dasharray: 5 5
-  style ch11 stroke-dasharray: 5 5
 ```
 
 Solid arrows show active boss gates enforced by `isLessonOpen` in `src/course/catalog.ts`. Dashed arrows and dashed boxes mark chapters that are still `partial` or `outline` (their `earlyAccess` and `outline` lessons stay readable now, and they do not have bosses yet).
@@ -167,18 +166,20 @@ Solid arrows show active boss gates enforced by `isLessonOpen` in `src/course/ca
 
 ### 11. `preview` — Calculus preview and devices
 - **Unit:** D (Calculus pit stops)
-- **Status:** outline (4 outline lessons)
-- **Unlocked by:** Open now (`outline` lessons stay readable; no boss yet)
+- **Status:** playable
+- **Unlocked by:** `equivalents/boss-black-box` (highest-numbered prior chapter with a boss)
+- **Boss:** `preview/boss-device-bench`
 - **Lessons:**
-  - `outline-1` — *Rates, in words* (`outline`): i = C dv/dt means current is capacitance times how fast voltage is changing; matching inductor law v = L di/dt.
-  - `outline-2` — *Diodes* (`outline`): One-way parts, the 0.7 V sketch versus the exponential curve, and what the bench LED approximates.
-  - `outline-3` — *Transistors and op-amps* (`outline`): A switch with a control pin; an op-amp as a very high-gain difference; the golden rules and where they fail.
-  - `outline-4` — *A little digital logic* (`outline`): AND, OR, NOT, why boolean algebra is a circuit, and a truth table for a small gate network.
+  - `rates-in-words` — *Rates, in words*: i = C dv/dt means current is capacitance times how fast voltage is changing, and v = L di/dt is the matching inductor law; piecewise-linear ramps and flat plateaus.
+  - `diodes` — *Diodes*: One-way conduction, 0.7 V silicon and ~2 V bench LED sketches versus the exponential Shockley curve, current-limiting resistor sizing, and reverse bias.
+  - `transistors-opamps` — *Transistors and op-amps*: Transistors as controlled switches (cutoff vs. saturation), op-amp golden rules under negative feedback (non-inverting and inverting gain), and rail saturation clipping.
+  - `digital-logic` — *A little digital logic*: High/low voltages as 1/0, AND/OR/NOT/NAND gates, switches as Boolean algebra, and truth tables for small gate networks.
+  - `boss-device-bench` — *Boss: signal to switch* (`boss`): Follow a signal from a ramping sensor capacitor through an op-amp stage (with rail check), status LED resistor, and digital enable interlock into a transistor load switch; Device Scout badge.
 
 ### 35. `efields` — Electric fields and potential
 - **Unit:** I (Electromagnetics)
 - **Status:** playable
-- **Unlocked by:** `equivalents/boss-black-box` (or dev-only `/#/preview`)
+- **Unlocked by:** `preview/boss-device-bench` (or dev-only `/#/preview`)
 - **Boss:** `efields/boss-poster`
 - **Lessons:**
   - `coulomb` — *Like charges shove*: Coulomb's law: the force falls as 1/r², and the sign only picks the direction.
@@ -218,9 +219,8 @@ Solid arrows show active boss gates enforced by `isLessonOpen` in `src/course/ca
 
 ## Recommended build order
 
-With Unit B (DC circuits, Chapters 2–7) now complete, the remaining work is finishing the three `partial` chapters (`storage`, `ac`, `phasors`) and the one `outline` chapter (`preview`):
+With Unit B (DC circuits, Chapters 2–7) and Unit D (Calculus preview and devices, Chapter 11) now playable, the remaining work is finishing the three `partial` chapters (`storage`, `ac`, `phasors`):
 
 1. **Chapter 8 (`storage` — Capacitors and the exponential) first.** It directly extends Chapter 7: any resistive network driving a capacitor collapses to its Thévenin equivalent $(V_{\text{th}}, R_{\text{th}})$, giving $\tau = R_{\text{th}} C$. The transient solver (`simulateTransient`, `rcChargeVoltage`, `rcDischargeVoltage` in `src/lib/solver.ts`) and the `rc` bench mission are already implemented, so finishing the 4 outline lessons and boss completes Unit F cleanly.
 2. **Chapter 9 (`ac` — Sine waves and the unit circle) second.** The interactive `unit` and `sine` tools already exist in `src/ui/CircleTools.tsx`; finishing the 3 remaining lessons (phase lead/lag, average vs. peak-to-peak, and the scope-reading boss) builds the bridge from precalc trigonometry into AC circuits.
 3. **Chapter 10 (`phasors` — Phasors and impedance) third.** It depends on Chapter 9's sine-wave vocabulary and builds directly on the existing `convert`, `demoivre`, and `graph` tools plus `src/lib/complex.ts` to add impedance, series RC in AC, and the series-impedance boss, completing Unit E.
-4. **Chapter 11 (`preview` — Calculus preview and devices) fourth.** It is a broad look-ahead survey across rates, diodes, transistors, op-amps, and boolean logic (Unit D) that sits best after the core DC, transient, and AC sequence is playable end to end.

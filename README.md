@@ -2,6 +2,8 @@
 
 A browser companion for a first electrical-engineering course, written for someone who knows precalculus and is heading into circuits. It is practice for the class, not a substitute for it. College is still where you show up, work with people, and stay with a hard thing longer than a tab will.
 
+**Design rules:** every UI change must follow [DESIGN.md](DESIGN.md), the project's hard design ruleset.
+
 Chapters 1–4 are playable: units, Ohm's law, power, and series-parallel networks, each with short readings, step-by-step problems, hints, and a boss. Later chapters are outlines, plus playable tools for the unit circle, polar form, De Moivre, and an RC charging curve. Progress, XP, levels, and the daily streak stay in `localStorage`.
 
 The unit-circle explorer, polar converter, De Moivre roots, and polar grapher are based on Xavier's original [unit_circle_polar](https://github.com/XavierDunson/unit_circle_polar). The oblique-triangle practice, including the ambiguous SSA case, is based on Xavier's original Oblique Triangle Builder. Both were private desktop or single-file tools. This repo ports the ideas and the math into TypeScript and SVG. It does not include those repositories' other files.

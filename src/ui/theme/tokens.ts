@@ -11,7 +11,10 @@ export const tokens = {
   okInk: "#1f5c38",
   bad: "#b24a2c",
   badInk: "#8a3519",
-  hint: "#8a6415",
+  hint: "#7f5e13",
+  /** 0.62 composites to 4.37:1 on paper-lo. 0.66 stays at least 4.5:1 on both papers. */
+  ink2Alpha: 0.78,
+  ink3Alpha: 0.66,
   codeBg: "#211f1a",
   codeInk: "#ece5d6",
   kPwr: "#c8402f",

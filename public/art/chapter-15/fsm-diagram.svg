@@ -1,0 +1,55 @@
+<svg role="img" aria-label="Moore finite-state machine block diagram next to a four-state bubble ring labeled 00 through 11" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 136 H600 M40 202 H600 M120 24 V246 M240 24 V246 M360 24 V246 M480 24 V246"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">15</text>
+  </g>
+
+  <!-- Moore architecture block diagram on left -->
+  <text x="72" y="102" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">X</text>
+  <line x1="84" y1="98" x2="104" y2="98" stroke="var(--ink)" stroke-width="1.8"/>
+  <rect x="104" y="72" width="66" height="56" rx="10" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.6"/>
+  <text x="137" y="96" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--ink)">Next</text>
+  <text x="137" y="111" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--ink)">Logic</text>
+
+  <line x1="170" y1="100" x2="196" y2="100" stroke="var(--accent)" stroke-width="2.2"/>
+  <rect x="196" y="72" width="66" height="56" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+  <text x="229" y="96" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">State</text>
+  <text x="229" y="112" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--accent-ink)">Q1, Q0</text>
+
+  <line x1="262" y1="100" x2="288" y2="100" stroke="var(--k-sig)" stroke-width="2"/>
+  <rect x="288" y="72" width="64" height="56" rx="10" fill="var(--paper-hi)" stroke="var(--k-sig)" stroke-width="1.6"/>
+  <text x="320" y="96" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--k-sig)">Output</text>
+  <text x="320" y="111" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--k-sig)">Decode</text>
+
+  <!-- State feedback wire -->
+  <path d="M275 100 V156 H137 V128" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
+  <circle cx="275" cy="100" r="3.4" fill="var(--accent)"/>
+  <text x="206" y="172" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="var(--ink-3)">current state feeds back</text>
+
+  <!-- 4-state bubble ring on right -->
+  <rect x="382" y="44" width="220" height="176" rx="16" fill="var(--paper-hi)" stroke="var(--rule)" stroke-width="1.4"/>
+  <!-- Connecting ring arrows -->
+  <path d="M462 84 H522" stroke="var(--ink)" stroke-width="1.6"/>
+  <path d="M548 110 V152" stroke="var(--ink)" stroke-width="1.6"/>
+  <path d="M522 178 H462" stroke="var(--accent)" stroke-width="2.2"/>
+  <path d="M436 152 V110" stroke="var(--ink)" stroke-width="1.6"/>
+
+  <!-- State circles -->
+  <circle cx="436" cy="84" r="24" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/>
+  <text x="436" y="88" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="600" fill="var(--ink)">00</text>
+
+  <circle cx="548" cy="84" r="24" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/>
+  <text x="548" y="88" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="600" fill="var(--ink)">01</text>
+
+  <circle cx="548" cy="178" r="24" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.4"/>
+  <text x="548" y="182" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="600" fill="var(--accent-ink)">10</text>
+
+  <circle cx="436" cy="178" r="24" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/>
+  <text x="436" y="182" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="600" fill="var(--ink)">11</text>
+
+  <text x="320" y="256" text-anchor="middle" font-family="var(--serif)" font-size="18" fill="var(--ink)">Moore outputs depend only on the current state inside the register.</text>
+</svg>

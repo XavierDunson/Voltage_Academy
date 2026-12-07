@@ -1,0 +1,169 @@
+/* Campus Crosswalk Moore FSM explorer. Tokens only: zero raw hex, rgb, rgba, or custom radii/shadows/fonts. */
+
+.fsm-lab {
+  margin-top: 1.1rem;
+}
+
+.fsm-sub {
+  margin: 0.1rem 0 0.6rem;
+  color: var(--ink-2);
+}
+
+.fsm-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(270px, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.fsm-stage {
+  padding: 0;
+  min-width: 0;
+}
+
+.fsm-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.fsm-bg {
+  fill: var(--paper-hi);
+}
+
+.fsm-grid {
+  stroke: var(--grid-line);
+  stroke-width: 1;
+}
+
+.fsm-edge {
+  fill: none;
+  stroke: var(--trace-dim);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  transition: stroke var(--t);
+}
+
+.fsm-edge.is-next {
+  stroke: var(--accent);
+  stroke-width: 2.6;
+}
+
+.fsm-edge-label {
+  fill: var(--ink-3);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.fsm-edge-label.is-next {
+  fill: var(--accent-ink);
+  font-weight: 600;
+}
+
+.fsm-bubble {
+  fill: var(--paper-hi);
+  stroke: var(--ink);
+  stroke-width: 1.8;
+  transition: fill var(--t), stroke var(--t);
+}
+
+.fsm-bubble.is-active {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 2.8;
+}
+
+.fsm-bubble-code {
+  fill: var(--ink);
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.fsm-bubble-code.is-active {
+  fill: var(--accent-ink);
+}
+
+.fsm-bubble-name {
+  fill: var(--ink-2);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.fsm-bubble-out {
+  fill: var(--ink-3);
+  font-family: var(--mono);
+  font-size: 10px;
+}
+
+.fsm-center-card {
+  fill: var(--paper);
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+.fsm-center-title {
+  fill: var(--ink-3);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+
+.fsm-center-val {
+  fill: var(--ink);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.fsm-panel {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.fsm-controls {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.fsm-controls .seg {
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+
+.fsm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.fsm-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.fsm-chip-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+@media (max-width: 980px) {
+  .fsm-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .fsm-actions .btn-kit {
+    flex: 1 1 auto;
+  }
+}

@@ -3,7 +3,7 @@ import { NavLink, Link, useLocation, useNavigate, useParams } from "react-router
 import { CHAPTERS, findLesson, isLessonOpen, lessonKey, lockHint, playableLessons } from "../course/catalog";
 import { COMPANION_LINE, emPreviewActive } from "../course/preview";
 import type { Chapter, Lesson, ToolId } from "../course/types";
-import { levelFor, progressStore } from "../lib/progress";
+import { bossBonusFor, levelFor, progressStore } from "../lib/progress";
 import { useProgress } from "./progress-hook";
 import { Art, Badge, HeroBench, Logo } from "./art";
 import { Rich, Tex } from "./math";
@@ -11,6 +11,7 @@ import { Practice } from "./Practice";
 import { Workbench } from "./Workbench";
 import { TriangleTool } from "./TriangleTool";
 import { CircleTools } from "./CircleTools";
+import { FsmLab } from "./FsmLab";
 import { EmLab } from "./em-labs";
 import { presentationFor, UNIT_META, unitFor, type UnitId } from "./theme/units";
 import {
@@ -370,6 +371,7 @@ export function LessonView({ chapterId, lessonId }: { chapterId: string; lessonI
   const found = findLesson(chapterId, lessonId);
   const progress = useProgress();
   const [problemsDone, setProblemsDone] = useState(false);
+  const [earnedBossStep, setEarnedBossStep] = useState(false);
   const [benchDone, setBenchDone] = useState(false);
   const [toolDone, setToolDone] = useState(false);
   const [badgeOpen, setBadgeOpen] = useState(false);
@@ -391,10 +393,11 @@ export function LessonView({ chapterId, lessonId }: { chapterId: string; lessonI
     if (!ready) return;
     progressStore.completeLesson(lessonKey(chapter.id, lesson.id), lesson.boss ? chapter.id : undefined);
     if (lesson.boss && presentation?.bossBonus) {
-      progressStore.award(`${lessonKey(chapter.id, lesson.id)}:boss-bonus`, presentation.bossBonus);
+      const bonus = bossBonusFor(presentation.bossBonus, !needsProblems || earnedBossStep);
+      if (bonus > 0) progressStore.award(`${lessonKey(chapter.id, lesson.id)}:boss-bonus`, bonus);
     }
     if (lesson.boss) setBadgeOpen(true);
-  }, [problemsDone, benchDone, toolDone, stored, open, chapter, lesson, presentation]);
+  }, [problemsDone, earnedBossStep, benchDone, toolDone, stored, open, chapter, lesson, presentation]);
 
   if (!chapter || !lesson) return <p className="page">That lesson isn't on the path.</p>;
   if (!open) {
@@ -491,7 +494,10 @@ export function LessonView({ chapterId, lessonId }: { chapterId: string; lessonI
               key={practiceEpoch}
               lessonKey={lessonKey(chapter.id, lesson.id)}
               problems={lesson.problems}
-              onClear={() => setProblemsDone(true)}
+              onClear={(earned = true) => {
+                setEarnedBossStep(earned);
+                setProblemsDone(true);
+              }}
               gateSolution={(presentation?.gateSolution ?? false) || field}
               gateHints={field}
               accentCheck
@@ -540,6 +546,7 @@ export function LessonView({ chapterId, lessonId }: { chapterId: string; lessonI
 
 function ToolSlot({ tool, onSolved }: { tool: ToolId; onSolved: () => void }) {
   if (tool === "triangle") return <TriangleTool onSolved={onSolved} />;
+  if (tool === "fsm") return <FsmLab onSolved={onSolved} />;
   if (tool === "rc-preview") return null;
   return <CircleTools mode={tool} onSolved={onSolved} />;
 }
@@ -568,7 +575,7 @@ export function ProgressPage() {
   const playable = playableLessons();
   const done = playable.filter(({ chapter, lesson }) => progress.lessons.includes(lessonKey(chapter.id, lesson.id))).length;
   const span = Math.max(1, level.next - level.floor);
-  const bands = unitBands();
+  const groups = unitGroups();
   return (
     <div className="page">
       <SectionHead n="01" kicker="Your record" titleAs="h1" title={`Level ${level.level}, ${level.title}`} />
@@ -597,7 +604,7 @@ export function ProgressPage() {
         })}
       </div>
       <h2>By unit</h2>
-      {bands.map((band) => {
+      {groups.map((band) => {
         const cleared = band.chapters.filter((chapter) => {
           const playableInChapter = chapter.lessons.filter((lesson) => lesson.kind === "play");
           return playableInChapter.length > 0 && playableInChapter.every((lesson) => progress.lessons.includes(lessonKey(chapter.id, lesson.id)));
@@ -721,6 +728,17 @@ function unitBands() {
     else bands.push({ unit, chapters: [chapter] });
   }
   return bands;
+}
+
+function unitGroups() {
+  const groups = new Map<UnitId, Chapter[]>();
+  for (const chapter of CHAPTERS) {
+    const unit = unitFor(chapter.id);
+    const list = groups.get(unit);
+    if (list) list.push(chapter);
+    else groups.set(unit, [chapter]);
+  }
+  return [...groups.entries()].map(([unit, chapters]) => ({ unit, chapters }));
 }
 
 function chapterLocked(chapter: Chapter, done: string[]) {

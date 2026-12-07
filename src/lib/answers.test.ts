@@ -67,4 +67,48 @@ describe("gradeAnswer", () => {
     expect(within(0, 0)).toBe(true);
     expect(within(1e-6, 0)).toBe(false);
   });
+
+  it("parses and grades VA, var, rad/s, dB, and S while disambiguating ms vs mS", () => {
+    const cases: [string, number, string][] = [
+      ["2.5 kVA", 2500, "VA"],
+      ["500 VA", 500, "VA"],
+      ["250 mVA", 0.25, "VA"],
+      ["1.2 kvar", 1200, "var"],
+      ["400 var", 400, "var"],
+      ["250 mvar", 0.25, "var"],
+      ["2 Mrad/s", 2e6, "rad/s"],
+      ["5 krad/s", 5e3, "rad/s"],
+      ["120 rad/s", 120, "rad/s"],
+      ["25 mrad/s", 0.025, "rad/s"],
+      ["-3 dB", -3, "dB"],
+      ["20 db", 20, "dB"],
+      ["2 S", 2, "S"],
+      ["10 mS", 0.01, "S"],
+      ["50 uS", 50e-6, "S"],
+      ["50 µS", 50e-6, "S"],
+      ["12 millisiemens", 0.012, "S"],
+      ["40 microsiemens", 40e-6, "S"],
+      ["3 siemens", 3, "S"],
+      ["15 mA/V", 0.015, "S"],
+      ["2 A/V", 2, "S"],
+      ["10 ms", 0.01, "s"],
+      ["25 us", 25e-6, "s"],
+      ["20 ns", 20e-9, "s"],
+      ["2 s", 2, "s"],
+    ];
+    for (const [sample, si, unit] of cases) {
+      const parsed = parseQuantity(sample);
+      expect("error" in parsed, sample).toBe(false);
+      if (!("error" in parsed)) {
+        expect(parsed.si, sample).toBeCloseTo(si, 9);
+        expect(parsed.unit, sample).toBe(unit);
+      }
+      expect(gradeAnswer(sample, si, { unit, abs: 0 }).status, sample).toBe("correct");
+    }
+
+    expect(gradeAnswer("10 ms", 0.01, { unit: "S" }).status).toBe("unit");
+    expect(gradeAnswer("10 mS", 0.01, { unit: "s" }).status).toBe("unit");
+    expect(gradeAnswer("10 s", 10, { unit: "S" }).status).toBe("unit");
+    expect(gradeAnswer("10 S", 10, { unit: "s" }).status).toBe("unit");
+  });
 });

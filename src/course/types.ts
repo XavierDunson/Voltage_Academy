@@ -48,7 +48,12 @@ export type ArtName =
   | "rc-boss"
   | "ac-phase"
   | "ac-peak"
-  | "ac-scope";
+  | "ac-scope"
+  | "ff-latches"
+  | "ff-edge"
+  | "ff-counters"
+  | "ff-fsm"
+  | "ff-boss";
 
 export type EmViz = "charges" | "potential" | "wire" | "generator";
 
@@ -150,7 +155,7 @@ export interface Block {
 }
 
 export type BenchMissionId = "ohm" | "target-current" | "heat" | "combo" | "rc" | "kcl-probe" | "kvl-probe" | "divider-probe" | "current-probe" | "node-probe" | "strip-boss";
-export type ToolId = "triangle" | "unit" | "convert" | "demoivre" | "graph" | "sine" | "rc-preview";
+export type ToolId = "triangle" | "unit" | "convert" | "demoivre" | "graph" | "sine" | "rc-preview" | "fsm";
 
 export interface Lesson {
   id: string;

@@ -1,5 +1,6 @@
 import { AC_BOSS_BONUS, AC_FOOTER } from "../../course/chapters/ac";
 import { EQUIVALENTS_BOSS_BONUS, EQUIVALENTS_FOOTER } from "../../course/chapters/equivalents";
+import { FLIP_FLOPS_BOSS_BONUS, FLIP_FLOPS_FOOTER } from "../../course/chapters/flip-flops-fsm";
 import { KIRCHHOFF_BOSS_BONUS, KIRCHHOFF_FOOTER } from "../../course/chapters/kirchhoff";
 import { LINEAR_SYSTEMS_BOSS_BONUS, LINEAR_SYSTEMS_FOOTER } from "../../course/chapters/linear-systems";
 import { STORAGE_BOSS_BONUS, STORAGE_FOOTER } from "../../course/chapters/storage";
@@ -31,6 +32,7 @@ const UNITS: Record<string, UnitId> = {
   ac: "E",
   phasors: "E",
   preview: "D",
+  "flip-flops-fsm": "C",
   efields: "I",
   bfields: "I",
   faraday: "I",
@@ -157,6 +159,26 @@ const PRESENTATION: Record<string, ChapterPresentation> = {
       "average-peak": {
         lead: "Uses the resistor power law from earlier:",
         links: [{ to: "/learn/power/three-forms", label: "P = V²/R in a resistor" }],
+      },
+    },
+  },
+  "flip-flops-fsm": {
+    gateSolution: true,
+    bossBonus: FLIP_FLOPS_BOSS_BONUS,
+    footer: FLIP_FLOPS_FOOTER,
+    badgeTitle: "State Keeper",
+    bossNote: "State register, Moore outputs, and timing budget all verified. Boss bonus added and State Keeper unlocked.",
+    asides: {
+      "edge-triggered-dff": {
+        lead: "Built directly on the gated D latch from:",
+        links: [{ to: "/learn/flip-flops-fsm/latches-memory", label: "SR and D latches" }],
+      },
+      "fsm-design": {
+        lead: "Uses the flip-flop sizing and clocking rules from:",
+        links: [
+          { to: "/learn/flip-flops-fsm/edge-triggered-dff", label: "edge-triggered timing" },
+          { to: "/learn/flip-flops-fsm/t-jk-counters", label: "T/JK counters and log₂ sizing" },
+        ],
       },
     },
   },

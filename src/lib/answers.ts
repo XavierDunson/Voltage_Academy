@@ -24,7 +24,29 @@ export type Grade =
   | { status: "unit"; message: string }
   | { status: "unreadable"; message: string };
 
-const BASES = new Set(["A", "V", "Ω", "W", "J", "C", "s", "Hz", "F", "H", "deg", "", "N", "T", "Wb", "NC"]);
+const BASES = new Set([
+  "A",
+  "V",
+  "Ω",
+  "W",
+  "J",
+  "C",
+  "s",
+  "Hz",
+  "F",
+  "H",
+  "deg",
+  "",
+  "N",
+  "T",
+  "Wb",
+  "NC",
+  "VA",
+  "var",
+  "rad/s",
+  "dB",
+  "S",
+]);
 
 /** alias, multiplier into the base unit, base unit */
 const SUFFIXES: [string, number, string][] = [
@@ -72,6 +94,14 @@ const SUFFIXES: [string, number, string][] = [
   ["mw", 1e-3, "W"],
   ["kw", 1e3, "W"],
   ["w", 1, "W"],
+  ["kVA", 1e3, "VA"],
+  ["kva", 1e3, "VA"],
+  ["mVA", 1e-3, "VA"],
+  ["mva", 1e-3, "VA"],
+  ["VA", 1, "VA"],
+  ["kvar", 1e3, "var"],
+  ["mvar", 1e-3, "var"],
+  ["var", 1, "var"],
   ["kilojoules", 1e3, "J"],
   ["joules", 1, "J"],
   ["joule", 1, "J"],
@@ -88,10 +118,24 @@ const SUFFIXES: [string, number, string][] = [
   ["us", 1e-6, "s"],
   ["ns", 1e-9, "s"],
   ["s", 1, "s"],
+  ["Mrad/s", 1e6, "rad/s"],
+  ["krad/s", 1e3, "rad/s"],
+  ["mrad/s", 1e-3, "rad/s"],
+  ["rad/s", 1, "rad/s"],
   ["hertz", 1, "Hz"],
   ["khz", 1e3, "Hz"],
   ["mhz", 1e6, "Hz"],
   ["hz", 1, "Hz"],
+  ["dB", 1, "dB"],
+  ["db", 1, "dB"],
+  ["millisiemens", 1e-3, "S"],
+  ["microsiemens", 1e-6, "S"],
+  ["siemens", 1, "S"],
+  ["mA/V", 1e-3, "S"],
+  ["A/V", 1, "S"],
+  ["mS", 1e-3, "S"],
+  ["uS", 1e-6, "S"],
+  ["S", 1, "S"],
   ["farads", 1, "F"],
   ["farad", 1, "F"],
   ["uf", 1e-6, "F"],
@@ -144,7 +188,29 @@ const SUFFIXES: [string, number, string][] = [
 ];
 
 /** Single-letter SI symbols where case is the difference between a unit and a prefix. */
-const EXACT_TAIL = new Set(["N", "mN", "uN", "kN", "T", "mT", "uT", "Wb", "mWb", "uWb"]);
+const EXACT_TAIL = new Set([
+  "N",
+  "mN",
+  "uN",
+  "kN",
+  "T",
+  "mT",
+  "uT",
+  "Wb",
+  "mWb",
+  "uWb",
+  "S",
+  "mS",
+  "uS",
+  "s",
+  "ms",
+  "us",
+  "ns",
+  "Mrad/s",
+  "mrad/s",
+  "mA/V",
+  "A/V",
+]);
 
 const PREFIX_ONLY: Record<string, number> = {
   p: 1e-12,
@@ -299,6 +365,16 @@ function unitName(unit: string): string {
       return "webers";
     case "NC":
       return "newtons per coulomb";
+    case "VA":
+      return "volt-amps";
+    case "var":
+      return "volt-amps reactive";
+    case "rad/s":
+      return "radians per second";
+    case "dB":
+      return "decibels";
+    case "S":
+      return "siemens";
     default:
       return "a plain number";
   }
@@ -340,8 +416,8 @@ function peel(input: string): { expr: string; mult: number; unit: string | null 
 function endsWithUnit(input: string, alias: string): boolean {
   if (input.length < alias.length) return false;
   const tail = input.slice(input.length - alias.length);
-  if (alias.includes("/")) return tail.toLowerCase() === alias.toLowerCase();
   if (EXACT_TAIL.has(alias)) return tail === alias;
+  if (alias.includes("/")) return tail.toLowerCase() === alias.toLowerCase();
   // MΩ is mega; mΩ is milli. Case matters for those symbols.
   if (alias === "Ω" || alias === "°" || alias === "kΩ" || alias === "MΩ" || alias === "mΩ") {
     return tail === alias;

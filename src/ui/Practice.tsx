@@ -18,7 +18,7 @@ export function Practice({
 }: {
   lessonKey: string;
   problems: Problem[];
-  onClear: () => void;
+  onClear: (earnedAny?: boolean) => void;
   /** Chapter 5 and the field chapters: the solution stays shut until the learner has tried once, and opening it spends the problem's star (no XP). */
   gateSolution?: boolean;
   /** Field chapters: hints stay shut until the learner has tried once. */
@@ -33,6 +33,7 @@ export function Practice({
   const [attempts, setAttempts] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [voided, setVoided] = useState(false);
+  const [earnedAny, setEarnedAny] = useState(false);
   const [bank, setBank] = useState(0);
   const [input, setInput] = useState("");
   const [feedback, setFeedback] = useState<string | null>(null);
@@ -54,6 +55,9 @@ export function Practice({
   }
 
   function finishStep(countThis: boolean, voidedNow: boolean) {
+    const earnedStep = countThis && !revealed;
+    const earnedNow = earnedAny || earnedStep;
+    if (earnedStep && !earnedAny) setEarnedAny(true);
     const gained = !voidedNow && countThis ? xpForHints(hints, false) : 0;
     const total = voidedNow ? 0 : bank + gained;
     const lastStep = stepIndex + 1 >= problem.steps.length;
@@ -76,7 +80,7 @@ export function Practice({
     setCleared(true);
     setFeedback(voidedNow ? "No XP for this one. New numbers are there when you want the points." : `Problem clear. +${total} XP.`);
     setTone("good");
-    onClear();
+    onClear(earnedNow);
   }
 
   function submitNumber(event: FormEvent) {
@@ -99,7 +103,10 @@ export function Practice({
     const graded = gradeAnswer(
       input,
       expected,
-      gateHints ? { unit: step.unit, abs: toleranceFor(expected, step.abs) } : { unit: step.unit },
+      {
+        unit: step.unit,
+        abs: step.abs !== undefined ? step.abs : step.unit === "deg" ? undefined : toleranceFor(expected),
+      },
       mistakes,
     );
     if (graded.status === "correct") {
@@ -162,6 +169,7 @@ export function Practice({
             setStepIndex(0);
             setBank(0);
             setVoided(false);
+            setEarnedAny(false);
             setCleared(false);
             resetStep();
           }}
@@ -232,6 +240,7 @@ export function Practice({
             setStepIndex(0);
             setBank(0);
             setVoided(false);
+            setEarnedAny(false);
             resetStep();
           }}
         >

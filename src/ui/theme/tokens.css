@@ -1,14 +1,17 @@
-/* Design tokens. Applied on a unit wrapper so the rest of the app keeps its
-   current theme until the global reskin. Names match the design system. */
+/* Shared design tokens. :root skins the whole app. [data-unit] keeps the same
+   names so a unit wrapper can recolor accent without a second token set. */
 
+:root,
 [data-unit] {
+  color-scheme: light;
   --paper: #f1eadc;
   --paper-hi: #fbf7ee;
   --paper-lo: #e8dfcc;
+  --paper-deep: #e6dcc8;
   --ink: #1d1b16;
   --ink-hover: #38342d;
   --ink-2: rgba(29, 27, 22, 0.78);
-  --ink-3: rgba(29, 27, 22, 0.62);
+  --ink-3: rgba(29, 27, 22, 0.66);
   --rule: rgba(29, 27, 22, 0.16);
   --rule-soft: rgba(29, 27, 22, 0.09);
   --accent: #0d7d8a;
@@ -21,37 +24,109 @@
   --bad: #b24a2c;
   --bad-soft: rgba(178, 74, 44, 0.11);
   --bad-ink: #8a3519;
-  --hint: #8a6415;
+  --hint: #7f5e13;
   --hint-soft: rgba(201, 161, 74, 0.16);
+  --hint-bar: #c9a14a;
   --code-bg: #211f1a;
   --code-ink: #ece5d6;
   --tip-bg: rgba(29, 27, 22, 0.94);
+  --tip-ink: #f6f1e6;
   --k-pwr: #c8402f;
   --k-gnd: #2b2823;
   --k-sig: #2f6fb5;
   --k-ana: #2e8b57;
   --k-ctl: #d9822b;
   --k-nc: #9a958a;
+  --k-sig-soft: rgba(47, 111, 181, 0.4);
+  --trace-dim: rgba(29, 27, 22, 0.28);
+  --grid-line: rgba(29, 27, 22, 0.06);
+  --grid-bench: rgba(29, 27, 22, 0.07);
   --serif: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Consolas, monospace;
+  --header-h: 56px;
   --gutter: clamp(16px, 3.4vw, 48px);
+  --radius-pill: 999px;
+  --radius-sm: 10px;
+  --radius: 14px;
+  --radius-card: 18px;
+  --radius-feature: 22px;
   --frost-bg: rgba(250, 246, 238, 0.8);
+  --frost-blur: blur(22px) saturate(1.25);
   --frost-edge: rgba(255, 255, 255, 0.62);
   --frost-shadow: 0 0 0 1px rgba(29, 27, 22, 0.07), 0 1px 0 rgba(255, 255, 255, 0.75) inset, 0 24px 46px -26px rgba(40, 28, 10, 0.55), 0 3px 10px -4px rgba(40, 28, 10, 0.2);
   --raised-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 30px 60px -48px rgba(70, 50, 20, 0.55);
   --stage-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 40px 70px -50px rgba(70, 50, 20, 0.6), 0 4px 14px -8px rgba(70, 50, 20, 0.25);
-  color-scheme: light;
+  --stage-bg: radial-gradient(120% 90% at 50% 38%, var(--paper-hi) 0%, var(--paper) 55%, var(--paper-deep) 100%);
+  --section-tint: linear-gradient(180deg, rgba(232, 223, 204, 0.5), rgba(232, 223, 204, 0.16));
+  --header-bg: rgba(241, 234, 220, 0.88);
+  --scrim: rgba(241, 234, 220, 0.82);
+  --table-sticky: #f6f0e4;
+  --table-hover: #f8f3e8;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t: 160ms;
+  --t-nav: 220ms;
+  --t-panel: 280ms;
+  --t-head: 500ms;
+  --t-nudge: 300ms;
+  --t-toast: 250ms;
 }
 
+[data-unit="A"] {
+  --accent: #0d7d8a;
+  --accent-ink: #0b6d79;
+  --accent-soft: rgba(13, 125, 138, 0.1);
+}
 [data-unit="B"] {
   --accent: #b8542a;
   --accent-ink: #a14924;
   --accent-soft: rgba(184, 84, 42, 0.1);
 }
-
+[data-unit="C"] {
+  --accent: #2f6fb5;
+  --accent-ink: #2a65a4;
+  --accent-soft: rgba(47, 111, 181, 0.1);
+}
+[data-unit="D"] {
+  --accent: #7a4fb3;
+  --accent-ink: #784eb1;
+  --accent-soft: rgba(122, 79, 179, 0.1);
+}
+[data-unit="E"] {
+  --accent: #2e8b57;
+  --accent-ink: #257046;
+  --accent-soft: rgba(46, 139, 87, 0.1);
+}
+[data-unit="F"] {
+  --accent: #c0392b;
+  --accent-ink: #b43528;
+  --accent-soft: rgba(192, 57, 43, 0.1);
+}
+[data-unit="G"] {
+  --accent: #d9822b;
+  --accent-ink: #8f551c;
+  --accent-soft: rgba(217, 130, 43, 0.1);
+}
+[data-unit="H"] {
+  --accent: #1f7a9c;
+  --accent-ink: #1b6b89;
+  --accent-soft: rgba(31, 122, 156, 0.1);
+}
 [data-unit="I"] {
   --accent: #5b5fc7;
   --accent-ink: #5458b9;
   --accent-soft: rgba(91, 95, 199, 0.1);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root,
+  [data-unit] {
+    --frost-bg: rgba(250, 246, 238, 0.95);
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --header-h: 52px;
+  }
 }

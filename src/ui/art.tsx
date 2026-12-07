@@ -1,3 +1,4 @@
+import { CHAPTERS } from "../course/catalog";
 import type { ArtName } from "../course/types";
 import { EmBadge, emLabel, emScene, isEmArt, type EmArtName } from "./em-art";
 import { isKirchhoffArt, KirchhoffArt, KirchhoffBadge, type KirchhoffArtName } from "./kirchhoff-art";
@@ -7,13 +8,44 @@ type ClassicArt = Exclude<ArtName, KirchhoffArtName | EmArtName>;
 export function Logo({ size = 28 }: { size?: number }) {
   return (
     <svg className="logo" width={size} height={size} viewBox="0 0 48 48" aria-hidden>
-      <rect x="1" y="1" width="46" height="46" rx="12" className="logo-plate" />
-      <path d="M10 34 L24 12 L38 34" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" />
-      <circle cx="24" cy="12" r="2.2" className="node-hot" />
-      <circle cx="10" cy="34" r="2" className="node" />
-      <circle cx="38" cy="34" r="2" className="node" />
-      <path d="M18 24 h4 M26 24 h4" stroke="currentColor" strokeWidth="1.6" />
+      <circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M26 11 L17 26 h8 l-3 12 12-16 h-8 Z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" />
     </svg>
+  );
+}
+
+/** Original bench drawing for the home stage. Not a chapter illustration. */
+export function HeroBench() {
+  return (
+    <svg viewBox="0 0 640 420" role="img" aria-label="A battery, two resistors, and an LED on a paper grid, with current moving around the loop">
+      <rect width="640" height="420" fill="none" />
+      <path d="M80 250 H250 V90 H470 V310 H80 Z" className="trace" />
+      <g transform="translate(70 250)" className="trace">
+        <line x1="0" y1="-22" x2="0" y2="22" strokeWidth="3" />
+        <line x1="12" y1="-12" x2="12" y2="12" />
+      </g>
+      <path d="M150 250 h16 l8 -14 16 28 16 -28 16 28 8 -14 h16" className="trace" />
+      <path d="M360 90 h16 l8 -14 16 28 16 -28 16 28 8 -14 h16" className="trace" transform="rotate(90 400 90)" />
+      <g transform="translate(470 200)" className="trace-hot">
+        <polygon points="-12,-14 14,0 -12,14" fill="none" />
+        <line x1="14" y1="-14" x2="14" y2="14" />
+      </g>
+      <circle r="5" className="hero-dot" />
+    </svg>
+  );
+}
+
+/** Numbered chip, a leader, and a dot. New chapters can label a part with this. */
+export function ArtCallout({ n, x, y, labelX, labelY }: { n: string; x: number; y: number; labelX: number; labelY: number }) {
+  return (
+    <g className="art-callout">
+      <line x1={labelX} y1={labelY} x2={x} y2={y} className="art-leader" />
+      <circle cx={x} cy={y} r="3.5" className="art-callout-dot" />
+      <circle cx={labelX} cy={labelY} r="12" className="art-chip" />
+      <text x={labelX} y={labelY + 4} textAnchor="middle" className="art-chip-num">
+        {n}
+      </text>
+    </g>
   );
 }
 
@@ -78,12 +110,13 @@ function label(name: ClassicArt): string {
 }
 
 function Background() {
+  const lines = [];
+  for (let x = 20; x < 640; x += 20) lines.push(<line key={`v${x}`} x1={x} y1="0" x2={x} y2="280" className="grid-line" />);
+  for (let y = 20; y < 280; y += 20) lines.push(<line key={`h${y}`} x1="0" y1={y} x2="640" y2={y} className="grid-line" />);
   return (
-    <g opacity="0.9">
-      <rect width="640" height="280" rx="18" className="art-bg" />
-      {Array.from({ length: 8 }, (_, i) => (
-        <line key={i} x1={40 + i * 80} y1="20" x2={40 + i * 80} y2="260" className="grid-line" />
-      ))}
+    <g>
+      <rect width="640" height="280" className="art-bg" />
+      {lines}
     </g>
   );
 }
@@ -341,17 +374,20 @@ export function Resistor({ x, y, label }: { x: number; y: number; label?: string
   );
 }
 
-export function Badge({ id }: { id: string }) {
+export function Badge({ id, earned = true }: { id: string; earned?: boolean }) {
   if (id === "kirchhoff") return <KirchhoffBadge />;
   if (id === "efields" || id === "bfields" || id === "faraday") return <EmBadge id={id} />;
-  const glyph = id.includes("units") ? "k" : id.includes("ohm") ? "Ω" : id.includes("power") ? "W" : id.includes("networks") ? "∥" : "τ";
+  const chapter = CHAPTERS.find((item) => item.id === id);
+  const numeral = String(chapter?.number ?? "").padStart(2, "0");
   return (
-    <svg className="badge" viewBox="0 0 72 72" aria-hidden>
+    <svg className={earned ? "badge is-earned" : "badge is-locked"} viewBox="0 0 72 72" role="img" aria-label={earned ? `Chapter ${numeral} badge` : `Chapter ${numeral} badge, locked`}>
       <circle cx="36" cy="36" r="30" className="badge-ring" />
       <circle cx="36" cy="36" r="22" className="badge-core" />
+      <circle cx="36" cy="36" r="22" className="badge-rim" />
       <text x="36" y="42" textAnchor="middle" className="badge-glyph">
-        {glyph}
+        {numeral}
       </text>
+      {earned ? null : <path d="M30 34 v-4 a6 6 0 0 1 12 0 v4" fill="none" stroke="currentColor" strokeWidth="1.6" />}
     </svg>
   );
 }

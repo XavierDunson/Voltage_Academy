@@ -63,6 +63,23 @@ A playable lesson looks like this:
 
 `expect` and mistake `value` are expressions in the generated variables. The checker accepts equivalent forms (`0.5 A`, `500 mA`, `1/2`, `5e-1`) within a tolerance. Set `boss: true` on the last lesson of a chapter to gate the next one. `kind: "outline"` with `objectives` holds a lesson that is not built yet. Illustrations live in `src/ui/art.tsx` and are original SVG.
 
+## Design system
+
+Light paper only. Tokens live in `src/ui/theme/tokens.css` and `src/ui/theme/tokens.ts`. `unitFor(chapterId)` in `src/ui/theme/units.ts` picks the accent; unknown chapters fall back to unit A. Add one line there for a new chapter. Don't put theme fields on lesson data.
+
+New UI should use the kit in `src/ui/kit/`. A chapter screen can look like this:
+
+```tsx
+<UnitTheme chapterId={chapter.id}>
+  <Card accent kicker={<Kicker n="01">Practice</Kicker>} title="Find the current">
+    <Steps items={[{ lead: "Write Ohm's law.", text: "Then isolate I." }]} />
+    <Feedback tone="hint">The first hint is how to think about it.</Feedback>
+  </Card>
+</UnitTheme>
+```
+
+`ArtCallout` in `src/ui/art.tsx` is the numbered leader for diagram labels. Legacy classes such as `.btn`, `.kicker`, `.practice`, and `.feedback` still render in this skin.
+
 ## Tests
 
 `npm test` covers the nodal solver (series, parallel, combination, switches, current sources), KCL/KVL and the divider rules, RC charging and discharge against the exponential, answer checking with units and prefixes, De Moivre, the triangle cases including ambiguous SSA, the workbench netlist, and the field-chapter solvers (Coulomb, potential, capacitance, long-wire field, Faraday, generators, transformers) plus a scripted play-through of those chapters. Chapter 5 lives in `src/course/chapters/kirchhoff.ts`. Its illustrations are the SVG files in `public/art/chapter-05/`, described in `art-briefs/chapter-05.md`. Placeholder art for the field chapters is described in `art-briefs/chapter-35.md` and the two chapters after it.

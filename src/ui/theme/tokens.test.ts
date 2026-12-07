@@ -23,6 +23,7 @@ describe("design tokens", () => {
       expect(contrast(tokens.ink, bg)).toBeGreaterThanOrEqual(4.5);
       expect(contrast(tokens.okInk, bg)).toBeGreaterThanOrEqual(4.5);
       expect(contrast(tokens.badInk, bg)).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(tokens.hint, bg)).toBeGreaterThanOrEqual(4.5);
       expect(contrast(unitAccent.B.accentInk, bg)).toBeGreaterThanOrEqual(4.5);
     }
     expect(contrast(unitAccent.B.accent, tokens.paper)).toBeLessThan(4.5);

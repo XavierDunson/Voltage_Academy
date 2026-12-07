@@ -60,7 +60,26 @@ function Explorer({ onSolved }: { onSolved?: () => void }) {
         </label>
       </header>
       <div className="tool-split">
-        <svg viewBox="0 0 320 320" className="circle-svg" onPointerDown={drag} onPointerMove={(event) => event.buttons === 1 && drag(event)}>
+        <svg
+          viewBox="0 0 320 320"
+          className="circle-svg"
+          tabIndex={0}
+          role="slider"
+          aria-label="Unit circle angle"
+          aria-valuemin={0}
+          aria-valuemax={360}
+          aria-valuenow={Math.round((shown * 180) / Math.PI)}
+          onPointerDown={drag}
+          onPointerMove={(event) => event.buttons === 1 && drag(event)}
+          onKeyDown={(event) => {
+            const step = ((event.shiftKey ? 15 : 1) * Math.PI) / 180;
+            if (event.key === "ArrowRight" || event.key === "ArrowUp") setTheta((value) => normalizeAngle(value + step));
+            else if (event.key === "ArrowLeft" || event.key === "ArrowDown") setTheta((value) => normalizeAngle(value - step));
+            else return;
+            event.preventDefault();
+            onSolved?.();
+          }}
+        >
           <circle cx="160" cy="160" r="90" className="trace" fill="none" />
           <line x1="40" y1="160" x2="280" y2="160" className="trace-dim" />
           <line x1="160" y1="40" x2="160" y2="280" className="trace-dim" />
@@ -225,7 +244,7 @@ function Grapher() {
       <svg viewBox="0 0 320 320" className="circle-svg">
         <line x1="20" y1="160" x2="300" y2="160" className="trace-dim" />
         <line x1="160" y1="20" x2="160" y2="300" className="trace-dim" />
-        <path d={d} fill="none" stroke={preset.color} strokeWidth="2" />
+        <path d={d} className="trace-hot" fill="none" />
       </svg>
     </section>
   );

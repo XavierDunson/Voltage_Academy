@@ -1,0 +1,113 @@
+.top {
+  position: sticky; top: 0; z-index: 10;
+  min-height: var(--header-h);
+  background: var(--header-bg);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--rule-soft);
+}
+.top.is-clear { background: transparent; border-bottom-color: transparent; backdrop-filter: none; }
+.top__row {
+  min-height: var(--header-h);
+  display: flex; align-items: center; gap: 1rem;
+  padding: 0 var(--gutter);
+}
+.brand { display: flex; align-items: center; gap: 0.5rem; text-decoration: none; font-family: var(--serif); font-weight: 600; font-size: 18px; color: var(--ink); }
+.nav { display: flex; gap: 1rem; margin-left: auto; }
+.nav a { position: relative; text-decoration: none; color: var(--ink-2); font-size: 14.5px; padding: 0.35rem 0; }
+.nav a::after {
+  content: ""; position: absolute; left: 0; bottom: 0; height: 1.5px; width: 100%;
+  background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform var(--t-nav) ease;
+}
+.nav a:hover, .nav a.active { color: var(--ink); }
+.nav a:hover::after, .nav a.active::after { transform: scaleX(1); }
+.nav__short { display: none; }
+.status {
+  display: flex; align-items: center; gap: 0.55rem;
+  background: var(--frost-bg); backdrop-filter: var(--frost-blur);
+  box-shadow: var(--frost-shadow); border-radius: var(--radius-pill);
+  padding: 4px 10px; color: var(--ink);
+}
+.status__level { font-family: var(--serif); font-weight: 600; }
+.status__streak { display: inline-flex; align-items: center; gap: 0.2rem; font-family: var(--mono); font-size: 12.5px; }
+.hero-sentinel { height: 1px; }
+.home-stage {
+  position: relative;
+  min-height: 640px;
+  height: 100svh;
+  max-height: 1100px;
+  margin-top: calc(var(--header-h) * -1);
+  background: var(--stage-bg);
+  overflow: hidden;
+}
+.home-stage__grid {
+  position: absolute; inset: 0;
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.home-stage__art { position: absolute; right: 4%; top: 16%; width: min(58vw, 820px); pointer-events: none; }
+.home-stage__scrim { position: absolute; inset: 0 40% 0 0; background: linear-gradient(90deg, var(--paper), transparent); pointer-events: none; }
+.home-card {
+  position: absolute; z-index: 2;
+  top: calc(var(--header-h) + 24px); left: var(--gutter);
+  width: clamp(330px, 29vw, 424px);
+  max-height: calc(100% - 220px);
+  overflow: auto;
+  padding: 20px 24px;
+}
+.home-card__meta { display: flex; justify-content: space-between; gap: 0.6rem; align-items: baseline; }
+.home-card h1 { font-size: clamp(30px, 2.6vw, 42px); }
+.home-card__intro { border-top: 1px solid var(--rule-soft); margin-top: 0.8rem; padding-top: 0.7rem; font-size: 13.5px; color: var(--ink-3); }
+.home-card .head-swap > * { animation: headIn var(--t-head) var(--ease-out) both; }
+.home-card .head-swap > *:nth-child(2) { animation-delay: 40ms; }
+.home-card .head-swap > *:nth-child(3) { animation-delay: 80ms; }
+.dock {
+  position: absolute; z-index: 2; left: var(--gutter); right: var(--gutter); bottom: 14px;
+  display: grid; gap: 8px;
+}
+.band { padding: clamp(72px, 9vw, 128px) 0; border-top: 1px solid var(--rule-soft); }
+.band__head { display: flex; justify-content: space-between; gap: 1rem; align-items: end; margin-bottom: 0.8rem; }
+.card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; }
+.lesson-top { display: flex; justify-content: space-between; gap: 1rem; align-items: end; }
+.lesson-rail { position: sticky; top: calc(var(--header-h) + 8px); z-index: 4; background: var(--paper); padding: 0.35rem 0 0.55rem; border-bottom: 1px solid var(--rule-soft); }
+.lesson-row { display: flex; align-items: center; gap: 0.7rem; min-height: 44px; text-decoration: none; padding: 0.25rem 0; color: var(--ink); }
+.lesson-row small { margin-left: auto; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+.lesson-row .go { opacity: 0; transition: opacity var(--t); }
+.lesson-row:hover .go { opacity: 1; }
+.lesson-row.is-locked { color: var(--ink-3); }
+.lesson-row.is-boss { box-shadow: inset 3px 0 0 var(--accent); padding-left: 0.6rem; }
+.tag { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; border: 1px solid var(--rule); border-radius: var(--radius-pill); padding: 0.1rem 0.4rem; color: var(--ink-3); }
+.thumb { border-radius: 16px; border: 1px solid var(--rule); background: var(--paper-hi); overflow: hidden; max-height: 160px; }
+.site-footer { border-top: 1px solid var(--rule); background: rgba(232, 223, 204, 0.35); padding: 1.6rem var(--gutter) 2rem; }
+.site-footer__grid { display: grid; grid-template-columns: 1.4fr 1fr auto; gap: 1rem; align-items: start; }
+.site-footer a { color: var(--ink-2); text-decoration: none; }
+.site-footer nav { display: flex; gap: 0.9rem; }
+.page, .lesson { width: min(1240px, calc(100% - var(--gutter) * 2)); margin: 0 auto; padding: clamp(28px, 3.4vw, 44px) 0 4rem; }
+.unit-meter { min-width: 160px; }
+.hero-dot { fill: var(--accent); offset-path: path("M 80 150 H 250 V 70 H 430 V 190 H 80 Z"); animation: heroRun 8s linear infinite; }
+@media (max-width: 980px) {
+  .card-grid, .site-footer__grid, .band__head { grid-template-columns: 1fr; }
+  .site-footer__grid { display: grid; }
+}
+@media (max-width: 860px) {
+  .home-stage { height: auto; min-height: 640px; max-height: none; overflow-x: hidden; display: flex; flex-direction: column; }
+  .home-card { position: relative; top: auto; left: auto; width: auto; max-height: none; margin: calc(var(--header-h) + 12px) 10px 0; border-radius: 18px; }
+  .home-card .lede, .home-card__intro { display: none; }
+  .home-card h1 { font-size: clamp(26px, 7.4vw, 36px); }
+  .dock { position: relative; left: auto; right: auto; bottom: auto; margin: 12px 10px 14px; }
+  .home-stage__art { width: 100%; right: 0; top: 46%; opacity: 0.35; }
+}
+@media (max-width: 640px) {
+  .brand { font-size: 15px; }
+  .nav { gap: 11px; }
+  .nav a { font-size: 13px; }
+  .nav__full { display: none; }
+  .nav__short { display: inline; }
+  .top__row { flex-wrap: wrap; padding-bottom: 6px; }
+  .status { order: 3; width: 100%; justify-content: space-between; }
+  .status__detail { display: none; }
+  .lesson-rail { position: static; }
+  .thumb { max-height: 160px; }
+}
+@media (max-width: 370px) {
+  .brand__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}

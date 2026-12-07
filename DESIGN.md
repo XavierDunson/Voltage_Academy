@@ -38,7 +38,7 @@ Tokens live in `src/ui/theme/tokens.css` (CSS custom properties on `:root`) and 
 | `--on-accent` | `#fffdf7` | text on accent fills |
 | `--ok` / `--ok-soft` / `--ok-ink` | `#2c7a4b` / `rgba(44,122,75,.12)` / `#1f5c38` | correct |
 | `--bad` / `--bad-soft` / `--bad-ink` | `#b24a2c` / `rgba(178,74,44,.11)` / `#8a3519` | wrong (calm, not alarm red) |
-| `--hint` / `--hint-soft` | `#8a6415` / `rgba(201,161,74,.16)` | hints (`#c9a14a` is for decorative bars only) |
+| `--hint` / `--hint-soft` | `#7f5e13` / `rgba(201,161,74,.16)` | hints (`#c9a14a` is for decorative bars only). `#7f5e13` is the ink darkened just enough to clear 4.5:1 on paper and paper-lo; `#8a6415` is 4.48:1 on paper. |
 | `--code-bg` / `--code-ink` | `#211f1a` / `#ece5d6` | dark "instrument" readouts, code |
 | `--tip-bg` | `rgba(29,27,22,.94)` | tooltips and toasts (text `#f6f1e6`) |
 

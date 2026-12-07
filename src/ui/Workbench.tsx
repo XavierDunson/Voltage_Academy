@@ -163,7 +163,18 @@ export function Workbench({ missionId, onPass }: { missionId?: BenchMissionId; o
                 width={CELL - 12}
                 height={CELL - 12}
                 className="cell"
+                role="button"
+                tabIndex={0}
+                aria-label={`Bench cell ${x + 1}, ${y + 1}`}
                 onClick={() => {
+                  const occupant = parts.find((item) => item.x === x && item.y === y);
+                  if (tool === "erase" && occupant) eraseAt(occupant.id);
+                  else if (!occupant) place(x, y);
+                  else setSelected(occupant.id);
+                }}
+                onKeyDown={(event) => {
+                  if (event.key !== "Enter" && event.key !== " ") return;
+                  event.preventDefault();
                   const occupant = parts.find((item) => item.x === x && item.y === y);
                   if (tool === "erase" && occupant) eraseAt(occupant.id);
                   else if (!occupant) place(x, y);
@@ -353,18 +364,29 @@ function PartView({
       {pins.map((which) => {
         const id = `${item.id}:${which}`;
         const at = pinXY(item, which);
-        return (
-          <circle
-            key={id}
-            cx={at.x}
-            cy={at.y}
-            r="5.5"
-            className={pending === id ? "pin hot" : "pin"}
-            onClick={(event) => {
-              event.stopPropagation();
-              onPin(id);
-            }}
-          />
+            return (
+          <g key={id}>
+            <circle
+              cx={at.x}
+              cy={at.y}
+              r="16"
+              className="pin-hit"
+              role="button"
+              tabIndex={0}
+              aria-label={`Pin ${which} of ${item.kind} ${item.id}`}
+              onClick={(event) => {
+                event.stopPropagation();
+                onPin(id);
+              }}
+              onKeyDown={(event) => {
+                if (event.key !== "Enter" && event.key !== " ") return;
+                event.preventDefault();
+                event.stopPropagation();
+                onPin(id);
+              }}
+            />
+            <circle cx={at.x} cy={at.y} r="3.5" className={pending === id ? "pin hot" : "pin"} />
+          </g>
         );
       })}
       {item.label ? (

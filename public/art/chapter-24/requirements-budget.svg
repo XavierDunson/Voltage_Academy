@@ -1,0 +1,92 @@
+<svg role="img" aria-label="Requirements specification sheet with pass checkmarks beside a power budget gauge showing nominal draw, safety margin, and maximum power cap" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M160 24 V256 M320 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">24</text>
+  </g>
+  <text x="602" y="45" text-anchor="end" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--ink-3)">SPEC → MODEL → SIM → VERIFY</text>
+
+  <!-- Left card: Spec Sheet -->
+  <rect x="36" y="64" width="256" height="162" rx="16" fill="var(--paper-hi)" stroke="var(--rule)" stroke-width="1.4"/>
+  <text x="54" y="84" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">SPEC SHEET</text>
+  <rect x="228" y="72" width="48" height="17" rx="8.5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <text x="252" y="83.5" text-anchor="middle" font-family="var(--mono)" font-size="9" font-weight="600" fill="var(--accent-ink)">REV A</text>
+  <line x1="52" y1="95" x2="276" y2="95" stroke="var(--rule-soft)" stroke-width="1.2"/>
+
+  <!-- Row 1 -->
+  <text x="54" y="114" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink)">Vout</text>
+  <text x="108" y="114" font-family="var(--mono)" font-size="10.5" fill="var(--ink-2)">5.0 V ± 5%</text>
+  <circle cx="264" cy="110" r="8.5" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.3"/>
+  <path d="M260 110 l2.5 2.6 l5.2 -5.4" fill="none" stroke="var(--ok)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="52" y1="125" x2="276" y2="125" stroke="var(--rule-soft)" stroke-width="1"/>
+
+  <!-- Row 2 -->
+  <text x="54" y="143" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink)">Iload</text>
+  <text x="108" y="143" font-family="var(--mono)" font-size="10.5" fill="var(--ink-2)">15 – 20 mA</text>
+  <circle cx="264" cy="139" r="8.5" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.3"/>
+  <path d="M260 139 l2.5 2.6 l5.2 -5.4" fill="none" stroke="var(--ok)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="52" y1="154" x2="276" y2="154" stroke="var(--rule-soft)" stroke-width="1"/>
+
+  <!-- Row 3 -->
+  <text x="54" y="172" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink)">Pmax</text>
+  <text x="108" y="172" font-family="var(--mono)" font-size="10.5" fill="var(--ink-2)">≤ 250 mW</text>
+  <circle cx="264" cy="168" r="8.5" fill="var(--hint-soft)" stroke="var(--hint-bar)" stroke-width="1.3"/>
+  <path d="M264 163.5 v5 m0 3 v0.5" fill="none" stroke="var(--hint)" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="52" y1="183" x2="276" y2="183" stroke="var(--rule-soft)" stroke-width="1"/>
+
+  <!-- Row 4 -->
+  <text x="54" y="202" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink)">ΔVpp</text>
+  <text x="108" y="202" font-family="var(--mono)" font-size="10.5" fill="var(--ink-2)">&lt; 50 mV</text>
+  <circle cx="264" cy="198" r="8.5" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.3"/>
+  <path d="M260 198 l2.5 2.6 l5.2 -5.4" fill="none" stroke="var(--ok)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Right card: Power Budget Gauge -->
+  <rect x="308" y="64" width="296" height="162" rx="16" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="1.6"/>
+  <text x="326" y="84" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">POWER BUDGET GAUGE</text>
+  <text x="586" y="84" text-anchor="end" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--bad-ink)">CAP 250 mW</text>
+
+  <!-- Bar track -->
+  <rect x="326" y="96" width="260" height="26" rx="7" fill="var(--paper-lo)" stroke="var(--rule)" stroke-width="1.2"/>
+  <rect x="328" y="98" width="144" height="22" rx="5" fill="var(--accent)"/>
+  <text x="398" y="113" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--on-accent)">142 mW DRAW</text>
+  <rect x="472" y="98" width="66" height="22" fill="var(--hint-soft)"/>
+  <text x="505" y="113" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--hint)">MARGIN</text>
+  <rect x="538" y="98" width="46" height="22" rx="5" fill="var(--bad-soft)"/>
+  <text x="561" y="113" text-anchor="middle" font-family="var(--mono)" font-size="9" font-weight="600" fill="var(--bad-ink)">OVER</text>
+  <line x1="538" y1="91" x2="538" y2="127" stroke="var(--bad)" stroke-width="1.8" stroke-dasharray="3 2"/>
+  <circle cx="472" cy="109" r="4.5" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="2.2"/>
+
+  <!-- Scale labels -->
+  <text x="326" y="139" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">0 mW</text>
+  <text x="472" y="139" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--accent-ink)">142 mW</text>
+  <text x="538" y="139" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--bad-ink)">250 mW</text>
+
+  <!-- Pass / Margin / Cap pills -->
+  <rect x="326" y="150" width="76" height="22" rx="6" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.2"/>
+  <text x="364" y="164.5" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--ok-ink)">✓ PASS</text>
+
+  <rect x="410" y="150" width="90" height="22" rx="6" fill="var(--hint-soft)" stroke="var(--hint-bar)" stroke-width="1.2"/>
+  <text x="455" y="164.5" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--hint)">43% MARGIN</text>
+
+  <rect x="508" y="150" width="78" height="22" rx="6" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1.2"/>
+  <text x="547" y="164.5" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--bad-ink)">MAX LIMIT</text>
+
+  <!-- Mini design loop -->
+  <line x1="326" y1="183" x2="586" y2="183" stroke="var(--rule-soft)" stroke-width="1"/>
+  <rect x="326" y="192" width="48" height="21" rx="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="350" y="206" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ink)">REQ</text>
+  <path d="M376 202.5 H391 M387 199.5 L392 202.5 L387 205.5" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="394" y="192" width="54" height="21" rx="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="421" y="206" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ink)">MODEL</text>
+  <path d="M450 202.5 H465 M461 199.5 L466 202.5 L461 205.5" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="468" y="192" width="46" height="21" rx="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="491" y="206" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ink)">SIM</text>
+  <path d="M516 202.5 H531 M527 199.5 L532 202.5 L527 205.5" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="534" y="192" width="52" height="21" rx="6" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.3"/>
+  <text x="560" y="206" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--ok-ink)">PASS ✓</text>
+
+  <text x="320" y="258" text-anchor="middle" font-family="var(--serif)" font-size="18" fill="var(--ink)">Turn design goals into numeric budgets, margins, and pass checks.</text>
+</svg>

@@ -10,6 +10,12 @@ import {
 } from "./ac-steady-state-art";
 import { AccumulationArt, AccumulationBadge, isAccumulationArt, type AccumulationArtName } from "./accumulation-art";
 import { BitsNumbersArt, BitsNumbersBadge, isBitsNumbersArt, type BitsNumbersArtName } from "./bits-numbers-art";
+import {
+  DesignProjectArt,
+  DesignProjectBadge,
+  isDesignProjectArt,
+  type DesignProjectArtName,
+} from "./design-project-art";
 import { EmBadge, emLabel, emScene, isEmArt, type EmArtName } from "./em-art";
 import { isEquivalentsArt, EquivalentsArt, EquivalentsBadge, type EquivalentsArtName } from "./equivalents-art";
 import { isFlipFlopsFsmArt, FlipFlopsFsmArt, FlipFlopsFsmBadge, type FlipFlopsFsmArtName } from "./flip-flops-fsm-art";
@@ -48,6 +54,7 @@ type ClassicArt = Exclude<
   | AcPowerArtName
   | BitsNumbersArtName
   | RlcSecondOrderArtName
+  | DesignProjectArtName
 >;
 
 export function Logo({ size = 28 }: { size?: number }) {
@@ -109,6 +116,7 @@ export function Art({ name }: { name: ArtName }) {
   if (isAcPowerArt(name)) return <AcPowerArt name={name} />;
   if (isBitsNumbersArt(name)) return <BitsNumbersArt name={name} />;
   if (isRlcSecondOrderArt(name)) return <RlcSecondOrderArt name={name} />;
+  if (isDesignProjectArt(name)) return <DesignProjectArt name={name} />;
   if (isEmArt(name)) {
     return (
       <div className="art-frame" data-unit="I" data-art={name}>
@@ -402,6 +410,7 @@ export function Badge({ id, earned = true }: { id: string; earned?: boolean }) {
   if (id === "ac-power") return <AcPowerBadge earned={earned} />;
   if (id === "bits-numbers") return <BitsNumbersBadge earned={earned} />;
   if (id === "rlc-second-order") return <RlcSecondOrderBadge earned={earned} />;
+  if (id === "design-mini-project") return <DesignProjectBadge earned={earned} />;
   if (id === "efields" || id === "bfields" || id === "faraday") return <EmBadge id={id} />;
   const chapter = CHAPTERS.find((item) => item.id === id);
   const numeral = String(chapter?.number ?? "").padStart(2, "0");

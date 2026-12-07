@@ -3,6 +3,7 @@ import type { PowerTriangleSpec } from "../ui/schematics/ac-power-schematic";
 import type { AcNetSpec } from "../ui/schematics/ac-steady-state-schematic";
 import type { AreaCurveSpec } from "../ui/schematics/accumulation-schematic";
 import type { BitGridSpec } from "../ui/schematics/bits-numbers-schematic";
+import type { DesignSpecSpec } from "../ui/schematics/design-spec-schematic";
 import type { OpAmpSpec } from "../ui/schematics/op-amps-schematic";
 import type { SlopeWaveSpec } from "../ui/schematics/rates-schematic";
 import type { RlcResponseSpec } from "../ui/schematics/rlc-second-order-schematic";
@@ -101,7 +102,12 @@ export type ArtName =
   | "rlc-cases"
   | "rlc-ringing"
   | "rlc-step"
-  | "rlc-boss";
+  | "rlc-boss"
+  | "design-budget"
+  | "design-led"
+  | "design-rc"
+  | "design-tolerance"
+  | "design-boss";
 
 export type EmViz = "charges" | "potential" | "wire" | "generator";
 
@@ -154,7 +160,8 @@ export interface SchematicSpec {
     | "ac-net"
     | "power-triangle"
     | "bit-grid"
-    | "rlc-response";
+    | "rlc-response"
+    | "design-spec";
   volts: number;
   volts2?: number;
   amps?: number;
@@ -171,6 +178,7 @@ export interface SchematicSpec {
   powerTriangle?: PowerTriangleSpec;
   bitGrid?: BitGridSpec;
   rlcResponse?: RlcResponseSpec;
+  designSpec?: DesignSpecSpec;
   note?: string;
 }
 

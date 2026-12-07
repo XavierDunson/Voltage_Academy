@@ -3,6 +3,10 @@ import { AC_POWER_BOSS_BONUS, AC_POWER_FOOTER } from "../../course/chapters/ac-p
 import { AC_STEADY_BOSS_BONUS, AC_STEADY_FOOTER } from "../../course/chapters/ac-steady-state";
 import { ACCUMULATION_BOSS_BONUS, ACCUMULATION_FOOTER } from "../../course/chapters/accumulation";
 import { BITS_BOSS_BONUS, BITS_FOOTER } from "../../course/chapters/bits-numbers";
+import {
+  DESIGN_MINI_PROJECT_BOSS_BONUS,
+  DESIGN_MINI_PROJECT_FOOTER,
+} from "../../course/chapters/design-mini-project";
 import { EQUIVALENTS_BOSS_BONUS, EQUIVALENTS_FOOTER } from "../../course/chapters/equivalents";
 import { FLIP_FLOPS_BOSS_BONUS, FLIP_FLOPS_FOOTER } from "../../course/chapters/flip-flops-fsm";
 import { KIRCHHOFF_BOSS_BONUS, KIRCHHOFF_FOOTER } from "../../course/chapters/kirchhoff";
@@ -49,6 +53,7 @@ const UNITS: Record<string, UnitId> = {
   "ac-power": "E",
   "bits-numbers": "C",
   "rlc-second-order": "F",
+  "design-mini-project": "F",
   efields: "I",
   bfields: "I",
   faraday: "I",
@@ -418,6 +423,44 @@ const PRESENTATION: Record<string, ChapterPresentation> = {
           { to: "/learn/rates/cap-ind-rates", label: "i = C dv/dt and v = L di/dt" },
           { to: "/learn/kirchhoff/kcl", label: "KCL at one junction" },
           { to: "/learn/kirchhoff/kvl", label: "walking one loop with KVL" },
+        ],
+      },
+    },
+  },
+  "design-mini-project": {
+    gateSolution: true,
+    bossBonus: DESIGN_MINI_PROJECT_BOSS_BONUS,
+    footer: DESIGN_MINI_PROJECT_FOOTER,
+    badgeTitle: "Bench Designer",
+    bossNote:
+      "Tolerance-safe ADC divider, Thévenin RC cutoff, E12 selection, and worst-case current verified. Boss bonus added and Bench Designer unlocked.",
+    asides: {
+      "requirements-budget": {
+        lead: "Applies DC rail power and parallel current addition from:",
+        links: [
+          { to: "/learn/power/why-power", label: "P = VI power law" },
+          { to: "/learn/kirchhoff/kcl", label: "KCL branch sums" },
+        ],
+      },
+      "led-driver-design": {
+        lead: "Builds on loop KVL drops and resistor heating from:",
+        links: [
+          { to: "/learn/kirchhoff/kvl", label: "walking one loop with KVL" },
+          { to: "/learn/power/three-forms", label: "P = V²/R in a resistor" },
+        ],
+      },
+      "rc-filter-sizing": {
+        lead: "Uses the RC time constant and sinusoidal cutoff tools from:",
+        links: [
+          { to: "/learn/storage/rc-play", label: "time constant τ = RC" },
+          { to: "/learn/ac/sine-wave", label: "frequency and ω = 2πf" },
+        ],
+      },
+      "tolerance-worst-case": {
+        lead: "Pushes the classic two-resistor divider to its extremes:",
+        links: [
+          { to: "/learn/kirchhoff/voltage-divider", label: "voltage divider" },
+          { to: "/learn/equivalents/rth-sources-off", label: "Thévenin resistance" },
         ],
       },
     },

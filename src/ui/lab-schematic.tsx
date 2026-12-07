@@ -25,7 +25,9 @@ export function isLabSchematic(kind: SchematicSpec["kind"]): boolean {
     kind === "two-loops" ||
     kind === "two-sources" ||
     kind === "thevenin-div" ||
-    kind === "current-src"
+    kind === "current-src" ||
+    kind === "ac-series-rc" ||
+    kind === "ac-series-rl"
   );
 }
 
@@ -55,6 +57,8 @@ export function LabSchematic({ spec }: { spec: SchematicSpec }) {
         {spec.kind === "two-sources" ? <TwoSources spec={spec} marker={marker} /> : null}
         {spec.kind === "thevenin-div" ? <TheveninDiv spec={spec} /> : null}
         {spec.kind === "current-src" ? <CurrentSrc spec={spec} /> : null}
+        {spec.kind === "ac-series-rc" ? <AcSeriesRC spec={spec} marker={marker} /> : null}
+        {spec.kind === "ac-series-rl" ? <AcSeriesRL spec={spec} marker={marker} /> : null}
       </svg>
     </figure>
   );
@@ -408,6 +412,86 @@ function CurrentSrc({ spec }: { spec: SchematicSpec }) {
         b
       </text>
       <Ground x={248} y={192} />
+    </g>
+  );
+}
+
+function AcSource({ x, y, volts, freqHz }: { x: number; y: number; volts: number; freqHz?: number }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <circle cx="0" cy="0" r="24" fill={PAPER} stroke={PWR} strokeWidth="2.2" />
+      <path d="M-13 0 c4 -11 9 -11 13 0 c4 11 9 11 13 0" fill="none" stroke={PWR} strokeWidth="2" strokeLinecap="round" />
+      <text x="-32" y={freqHz ? -4 : 4} textAnchor="end" fill={PWR} fontSize="13" fontFamily={MONO}>
+        {formatQty(volts, "V")} ∠0°
+      </text>
+      {freqHz ? (
+        <text x="-32" y="14" textAnchor="end" fill={FAINT} fontSize="12" fontFamily={MONO}>
+          f = {formatQty(freqHz, "Hz")}
+        </text>
+      ) : null}
+    </g>
+  );
+}
+
+function AcSeriesRC({ spec, marker }: { spec: SchematicSpec; marker: string }) {
+  const [r] = spec.resistors;
+  const capText = spec.capLabel
+    ? `C = ${spec.capLabel}`
+    : spec.reactanceOhms !== undefined
+      ? `Xc = ${formatQty(spec.reactanceOhms, "Ω")}`
+      : "C";
+  return (
+    <g>
+      <path d="M168 58 V98 M168 146 V186 H456 V132 M456 112 V58 H310 M168 58 H246" fill="none" stroke={INK} strokeWidth="2" />
+      <AcSource x={168} y={122} volts={spec.volts} freqHz={spec.freqHz} />
+      {r ? <Zig x={246} y={58} label={`${r.label} = ${formatQty(r.ohms, "Ω")}`} /> : null}
+      <path d="M352 58 H410" fill="none" stroke={ACCENT} strokeWidth="2.4" markerEnd={`url(#${marker})`} />
+      <text x="380" y="44" textAnchor="middle" fill={ACCENT_INK} fontSize="13" fontFamily={MONO}>
+        I ∠ φI
+      </text>
+      <line x1="436" y1="112" x2="476" y2="112" stroke={ACCENT} strokeWidth="2.8" strokeLinecap="round" />
+      <line x1="436" y1="132" x2="476" y2="132" stroke={ACCENT} strokeWidth="2.8" strokeLinecap="round" />
+      <text x="488" y="120" fill={ACCENT_INK} fontSize="13" fontFamily={MONO}>
+        {capText}
+      </text>
+      <text x="488" y="138" fill={FAINT} fontSize="11.5" fontFamily={MONO}>
+        Z = R − jXc
+      </text>
+      <Ground x={312} y={186} />
+    </g>
+  );
+}
+
+function AcSeriesRL({ spec, marker }: { spec: SchematicSpec; marker: string }) {
+  const [r] = spec.resistors;
+  const indText = spec.indLabel
+    ? `L = ${spec.indLabel}`
+    : spec.reactanceOhms !== undefined
+      ? `XL = ${formatQty(spec.reactanceOhms, "Ω")}`
+      : "L";
+  return (
+    <g>
+      <path d="M168 58 V98 M168 146 V186 H456 V154 M456 90 V58 H310 M168 58 H246" fill="none" stroke={INK} strokeWidth="2" />
+      <AcSource x={168} y={122} volts={spec.volts} freqHz={spec.freqHz} />
+      {r ? <Zig x={246} y={58} label={`${r.label} = ${formatQty(r.ohms, "Ω")}`} /> : null}
+      <path d="M352 58 H410" fill="none" stroke={ACCENT} strokeWidth="2.4" markerEnd={`url(#${marker})`} />
+      <text x="380" y="44" textAnchor="middle" fill={ACCENT_INK} fontSize="13" fontFamily={MONO}>
+        I ∠ φI
+      </text>
+      <path
+        d="M456 90 c12 0 12 16 0 16 c12 0 12 16 0 16 c12 0 12 16 0 16 c12 0 12 16 0 16"
+        fill="none"
+        stroke={SIG}
+        strokeWidth="2.4"
+        strokeLinecap="round"
+      />
+      <text x="480" y="120" fill={SIG} fontSize="13" fontFamily={MONO}>
+        {indText}
+      </text>
+      <text x="480" y="138" fill={FAINT} fontSize="11.5" fontFamily={MONO}>
+        Z = R + jXL
+      </text>
+      <Ground x={312} y={186} />
     </g>
   );
 }

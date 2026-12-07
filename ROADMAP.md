@@ -15,7 +15,7 @@ flowchart TD
   ch07["07 equivalents · Thévenin and Norton (Unit B · playable)"]
   ch08["08 storage · Capacitors and the exponential (Unit F · partial: 1 playable, 4 outline)"]
   ch09["09 ac · Sine waves and the unit circle (Unit E · partial: 2 playable, 3 outline)"]
-  ch10["10 phasors · Phasors and impedance (Unit E · partial: 3 playable, 3 outline)"]
+  ch10["10 phasors · Phasors and impedance (Unit E · playable)"]
   ch11["11 preview · Calculus preview and devices (Unit D · outline)"]
   ch35["35 efields · Electric fields and potential (Unit I · playable)"]
   ch36["36 bfields · Magnetic fields (Unit I · playable)"]
@@ -27,17 +27,17 @@ flowchart TD
   ch04 -->|networks/boss-combo| ch05
   ch05 -->|kirchhoff/boss-strip| ch06
   ch06 -->|linear-systems/boss-two-sources| ch07
-  ch07 -->|equivalents/boss-black-box| ch35
+  ch07 -->|equivalents/boss-black-box| ch10
   ch07 -. "next in path (earlyAccess & outline open now)" .-> ch08
   ch08 -. "outline (no boss yet)" .-> ch09
   ch09 -. "outline (no boss yet)" .-> ch10
+  ch10 -->|phasors/boss-series-impedance| ch35
   ch10 -. "outline (no boss yet)" .-> ch11
   ch35 -->|efields/boss-poster| ch36
   ch36 -->|bfields/boss-compass| ch37
 
   style ch08 stroke-dasharray: 5 5
   style ch09 stroke-dasharray: 5 5
-  style ch10 stroke-dasharray: 5 5
   style ch11 stroke-dasharray: 5 5
 ```
 
@@ -155,15 +155,16 @@ Solid arrows show active boss gates enforced by `isLessonOpen` in `src/course/ca
 
 ### 10. `phasors` — Phasors and impedance
 - **Unit:** E (AC circuits)
-- **Status:** partial (3 playable `earlyAccess` lessons, 3 outline lessons)
-- **Unlocked by:** Open now (`earlyAccess` and `outline` lessons stay unlocked; no boss yet)
+- **Status:** playable
+- **Unlocked by:** Lessons 1–3 open now (`earlyAccess`); Lessons 4–6 unlocked by `equivalents/boss-black-box`
+- **Boss:** `phasors/boss-series-impedance` (badge: Phasor Pilot)
 - **Lessons:**
-  - `convert` — *Rectangular, polar, and the four names* (`play`, `earlyAccess`, tool: `convert`): x = r cos θ, y = r sin θ, and negative-r spellings of the same point.
+  - `convert` — *Rectangular, polar, and the four names* (`play`, `earlyAccess`, tool: `convert`): x = r cos θ, y = r sin θ, multi-quadrant `atan2`, and negative-r spellings of the same point.
   - `demoivre` — *De Moivre: powers and roots* (`play`, `earlyAccess`, tool: `demoivre`): Multiply the angle by n; n-th roots equally spaced on a circle.
-  - `curves` — *Polar curves, for the shape of r(θ)* (`play`, `earlyAccess`, tool: `graph`): Roses, cardioids, and a spiral for seeing r as a function.
-  - `outline-1` — *Impedance* (`outline`): A resistor is R, a capacitor is 1/(jωC), an inductor is jωL; why j means a 90° rotation tied to the derivative of a sine.
-  - `outline-2` — *Series RC in AC* (`outline`): Add impedances as complex numbers; magnitude is amplitude ratio and angle is phase between voltage and current.
-  - `outline-3` — *Boss: one series impedance* (`outline`): A resistor and a capacitor at a stated frequency; find current amplitude and phase from a source voltage.
+  - `curves` — *Polar curves, for the shape of r(θ)* (`play`, `earlyAccess`, tool: `graph`): Roses, cardioids, and negative-r plotting for seeing r as a function of θ.
+  - `impedance` — *Impedance* (`play`): $Z_R = R$, $Z_C = 1/(j\omega C) = -jX_C$, $Z_L = j\omega L = +jX_L$, frequency scaling, and why $j$ means a $90^\circ$ rotation tied to differentiating a sine wave.
+  - `series-rc-ac` — *Series RC in AC* (`play`): Add impedances as complex numbers ($Z = R - jX_C$), impedance triangle, current amplitude and phase lead, and why $V_R$ and $V_C$ combine by Pythagoras.
+  - `boss-series-impedance` — *Boss: one series impedance* (`play`, `boss`): Series RC and series RL networks at stated frequencies; compute reactance, impedance magnitude, current amplitude and phase, and verify orthogonal voltage drops by Pythagoras.
 
 ### 11. `preview` — Calculus preview and devices
 - **Unit:** D (Calculus pit stops)
@@ -178,7 +179,7 @@ Solid arrows show active boss gates enforced by `isLessonOpen` in `src/course/ca
 ### 35. `efields` — Electric fields and potential
 - **Unit:** I (Electromagnetics)
 - **Status:** playable
-- **Unlocked by:** `equivalents/boss-black-box` (or dev-only `/#/preview`)
+- **Unlocked by:** `phasors/boss-series-impedance` (or dev-only `/#/preview`)
 - **Boss:** `efields/boss-poster`
 - **Lessons:**
   - `coulomb` — *Like charges shove*: Coulomb's law: the force falls as 1/r², and the sign only picks the direction.
@@ -218,9 +219,8 @@ Solid arrows show active boss gates enforced by `isLessonOpen` in `src/course/ca
 
 ## Recommended build order
 
-With Unit B (DC circuits, Chapters 2–7) now complete, the remaining work is finishing the three `partial` chapters (`storage`, `ac`, `phasors`) and the one `outline` chapter (`preview`):
+With Unit B (DC circuits, Chapters 2–7) and Chapter 10 (`phasors`) now playable, the remaining work is finishing the two `partial` chapters (`storage`, `ac`) and the one `outline` chapter (`preview`):
 
 1. **Chapter 8 (`storage` — Capacitors and the exponential) first.** It directly extends Chapter 7: any resistive network driving a capacitor collapses to its Thévenin equivalent $(V_{\text{th}}, R_{\text{th}})$, giving $\tau = R_{\text{th}} C$. The transient solver (`simulateTransient`, `rcChargeVoltage`, `rcDischargeVoltage` in `src/lib/solver.ts`) and the `rc` bench mission are already implemented, so finishing the 4 outline lessons and boss completes Unit F cleanly.
-2. **Chapter 9 (`ac` — Sine waves and the unit circle) second.** The interactive `unit` and `sine` tools already exist in `src/ui/CircleTools.tsx`; finishing the 3 remaining lessons (phase lead/lag, average vs. peak-to-peak, and the scope-reading boss) builds the bridge from precalc trigonometry into AC circuits.
-3. **Chapter 10 (`phasors` — Phasors and impedance) third.** It depends on Chapter 9's sine-wave vocabulary and builds directly on the existing `convert`, `demoivre`, and `graph` tools plus `src/lib/complex.ts` to add impedance, series RC in AC, and the series-impedance boss, completing Unit E.
-4. **Chapter 11 (`preview` — Calculus preview and devices) fourth.** It is a broad look-ahead survey across rates, diodes, transistors, op-amps, and boolean logic (Unit D) that sits best after the core DC, transient, and AC sequence is playable end to end.
+2. **Chapter 9 (`ac` — Sine waves and the unit circle) second.** The interactive `unit` and `sine` tools already exist in `src/ui/CircleTools.tsx`; finishing the 3 remaining lessons (phase lead/lag, average vs. peak-to-peak, and the scope-reading boss) completes Unit E alongside Chapter 10.
+3. **Chapter 11 (`preview` — Calculus preview and devices) third.** It is a broad look-ahead survey across rates, diodes, transistors, op-amps, and boolean logic (Unit D) that sits best after the core DC, transient, and AC sequence is playable end to end.

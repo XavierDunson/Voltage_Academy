@@ -1,6 +1,7 @@
 import { EQUIVALENTS_BOSS_BONUS, EQUIVALENTS_FOOTER } from "../../course/chapters/equivalents";
 import { KIRCHHOFF_BOSS_BONUS, KIRCHHOFF_FOOTER } from "../../course/chapters/kirchhoff";
 import { LINEAR_SYSTEMS_BOSS_BONUS, LINEAR_SYSTEMS_FOOTER } from "../../course/chapters/linear-systems";
+import { PHASORS_BOSS_BONUS, PHASORS_FOOTER } from "../../course/chapters/phasors";
 
 export type UnitId = "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "I";
 
@@ -114,6 +115,36 @@ const PRESENTATION: Record<string, ChapterPresentation> = {
         links: [
           { to: "/learn/kirchhoff/current-divider", label: "current divider" },
           { to: "/learn/linear-systems/boss-two-sources", label: "two-source systems" },
+        ],
+      },
+    },
+  },
+  phasors: {
+    gateSolution: false,
+    bossBonus: PHASORS_BOSS_BONUS,
+    footer: PHASORS_FOOTER,
+    badgeTitle: "Phasor Pilot",
+    bossNote: "Both series AC impedance networks solved. Boss bonus added and Phasor Pilot unlocked.",
+    asides: {
+      convert: {
+        lead: "Builds directly on the unit circle and sine waves from Chapter 9:",
+        links: [
+          { to: "/learn/ac/unit-circle", label: "unit circle" },
+          { to: "/learn/ac/sine-wave", label: "sine waves" },
+        ],
+      },
+      impedance: {
+        lead: "Connects frequency and polar rotation from:",
+        links: [
+          { to: "/learn/ac/sine-wave", label: "frequency and period" },
+          { to: "/learn/phasors/convert", label: "rectangular and polar form" },
+        ],
+      },
+      "series-rc-ac": {
+        lead: "Extends series DC loops into the complex plane:",
+        links: [
+          { to: "/learn/networks/series", label: "series DC resistances" },
+          { to: "/learn/phasors/impedance", label: "reactance and impedance" },
         ],
       },
     },

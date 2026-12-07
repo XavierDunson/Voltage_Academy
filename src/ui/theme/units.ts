@@ -1,4 +1,5 @@
 import { KIRCHHOFF_BOSS_BONUS, KIRCHHOFF_FOOTER } from "../../course/chapters/kirchhoff";
+import { LINEAR_SYSTEMS_BOSS_BONUS, LINEAR_SYSTEMS_FOOTER } from "../../course/chapters/linear-systems";
 
 export type UnitId = "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "I";
 
@@ -71,6 +72,27 @@ const PRESENTATION: Record<string, ChapterPresentation> = {
           { to: "/learn/networks/parallel", label: "parallel, one voltage" },
           { to: "/learn/networks/combo", label: "combinations" },
         ],
+      },
+    },
+  },
+  "linear-systems": {
+    gateSolution: false,
+    bossBonus: LINEAR_SYSTEMS_BOSS_BONUS,
+    footer: LINEAR_SYSTEMS_FOOTER,
+    badgeTitle: "Systems Solver",
+    bossNote:
+      "Both two-source networks solved. The boss bonus is on your XP, and the Systems Solver badge stays under Progress on this browser.",
+    asides: {
+      "two-node-kcl": {
+        lead: "Built on Chapter 5, and not repeated from scratch here:",
+        links: [
+          { to: "/learn/kirchhoff/kcl", label: "single-junction KCL" },
+          { to: "/learn/kirchhoff/both-laws", label: "one unknown node voltage" },
+        ],
+      },
+      "shared-resistor-loops": {
+        lead: "Uses the loop-walking sign rules from:",
+        links: [{ to: "/learn/kirchhoff/kvl", label: "walking one loop with KVL" }],
       },
     },
   },

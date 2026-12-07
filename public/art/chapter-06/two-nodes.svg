@@ -1,0 +1,62 @@
+<svg role="img" aria-label="A two-node resistor ladder showing node voltages V1 and V2 connected by a middle resistor with current from V1 to V2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M120 24 V256 M240 24 V256 M360 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">06</text>
+  </g>
+  <!-- Left supply Vs -->
+  <path d="M96 92 V124 M96 164 V206 H548" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+  <g stroke="var(--k-pwr)" fill="none">
+    <line x1="78" y1="124" x2="114" y2="124" stroke-width="2.6"/>
+    <line x1="86" y1="138" x2="106" y2="138" stroke-width="1.8"/>
+    <line x1="78" y1="150" x2="114" y2="150" stroke-width="2.6"/>
+    <line x1="86" y1="164" x2="106" y2="164" stroke-width="1.8"/>
+  </g>
+  <text x="64" y="148" text-anchor="end" font-family="var(--mono)" font-size="13" fill="var(--k-pwr)">Vs</text>
+  <!-- Top rail with R1 and R2 -->
+  <path d="M96 92 H144" fill="none" stroke="var(--ink)" stroke-width="2"/>
+  <path d="M144 92 h8 l6 -11 12 22 12 -22 12 22 6 -11 h8" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M208 92 H260" fill="none" stroke="var(--ink)" stroke-width="2"/>
+  <path d="M260 92 H344" fill="none" stroke="var(--accent)" stroke-width="2.4"/>
+  <path d="M344 92 h8 l6 -11 12 22 12 -22 12 22 6 -11 h8" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M408 92 H488" fill="none" stroke="var(--accent)" stroke-width="2.4"/>
+  <!-- Current arrow on R2 -->
+  <path d="M332 66 H420" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+  <path d="M412 61 L422 66 L412 71" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="376" y="54" text-anchor="middle" font-family="var(--mono)" font-size="12" fill="var(--accent-ink)">(V1 − V2) / R2</text>
+  <!-- Vertical shunt Ra at node V1 -->
+  <path d="M260 92 V120" fill="none" stroke="var(--ink)" stroke-width="2"/>
+  <path d="M260 120 v8 l11 6 -22 12 22 12 -22 12 11 6 v8" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M260 184 V206" fill="none" stroke="var(--ink)" stroke-width="2"/>
+  <!-- Vertical shunt Rb at node V2 -->
+  <path d="M488 92 V120" fill="none" stroke="var(--ink)" stroke-width="2"/>
+  <path d="M488 120 v8 l11 6 -22 12 22 12 -22 12 11 6 v8" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M488 184 V206" fill="none" stroke="var(--ink)" stroke-width="2"/>
+  <!-- Ground symbol -->
+  <g stroke="var(--k-gnd)" stroke-width="2" stroke-linecap="round">
+    <line x1="376" y1="206" x2="376" y2="218"/>
+    <line x1="364" y1="218" x2="388" y2="218"/>
+    <line x1="369" y1="224" x2="383" y2="224"/>
+    <line x1="373" y1="230" x2="379" y2="230"/>
+  </g>
+  <text x="412" y="224" font-family="var(--mono)" font-size="11" fill="var(--ink-3)">0 V</text>
+  <!-- Nodes V1 and V2 -->
+  <circle cx="260" cy="92" r="7" fill="var(--accent)" stroke="var(--paper-hi)" stroke-width="2"/>
+  <circle cx="488" cy="92" r="7" fill="var(--accent)" stroke="var(--paper-hi)" stroke-width="2"/>
+  <g>
+    <rect x="236" y="42" width="48" height="24" rx="12" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="1.6"/>
+    <text x="260" y="58" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="600" fill="var(--accent-ink)">V1</text>
+  </g>
+  <g>
+    <rect x="464" y="42" width="48" height="24" rx="12" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="1.6"/>
+    <text x="488" y="58" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="600" fill="var(--accent-ink)">V2</text>
+  </g>
+  <!-- Resistor labels -->
+  <text x="176" y="74" text-anchor="middle" font-family="var(--mono)" font-size="12" fill="var(--ink-3)">R1</text>
+  <text x="232" y="156" text-anchor="end" font-family="var(--mono)" font-size="12" fill="var(--ink-3)">Ra</text>
+  <text x="516" y="156" text-anchor="start" font-family="var(--mono)" font-size="12" fill="var(--ink-3)">Rb</text>
+  <text x="320" y="260" text-anchor="middle" font-family="var(--serif)" font-size="18" fill="var(--ink)">Two nodes, two equations, one shared branch.</text>
+</svg>

@@ -1,0 +1,56 @@
+<svg role="img" aria-label="A two-battery circuit with left source V1 and right source V2 feeding a shared center node Vn and center resistor Rm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M120 24 V256 M240 24 V256 M360 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">06</text>
+  </g>
+  <!-- Outer rails -->
+  <path d="M110 74 V116 M110 156 V206 H530 V156 M530 116 V74 H458 M110 74 H182 M246 74 H394" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+  <!-- Left battery V1 -->
+  <g stroke="var(--k-pwr)" fill="none">
+    <line x1="92" y1="116" x2="128" y2="116" stroke-width="2.6"/>
+    <line x1="100" y1="130" x2="120" y2="130" stroke-width="1.8"/>
+    <line x1="92" y1="142" x2="128" y2="142" stroke-width="2.6"/>
+    <line x1="100" y1="156" x2="120" y2="156" stroke-width="1.8"/>
+  </g>
+  <text x="82" y="140" text-anchor="end" font-family="var(--mono)" font-size="13" font-weight="600" fill="var(--k-pwr)">V1</text>
+  <!-- Right battery V2 -->
+  <g stroke="var(--k-pwr)" fill="none">
+    <line x1="512" y1="116" x2="548" y2="116" stroke-width="2.6"/>
+    <line x1="520" y1="130" x2="540" y2="130" stroke-width="1.8"/>
+    <line x1="512" y1="142" x2="548" y2="142" stroke-width="2.6"/>
+    <line x1="520" y1="156" x2="540" y2="156" stroke-width="1.8"/>
+  </g>
+  <text x="558" y="140" text-anchor="start" font-family="var(--mono)" font-size="13" font-weight="600" fill="var(--k-pwr)">V2</text>
+  <!-- Left resistor R1 -->
+  <path d="M182 74 h8 l6 -11 12 22 12 -22 12 22 6 -11 h8" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="214" y="54" text-anchor="middle" font-family="var(--mono)" font-size="12" fill="var(--ink-3)">R1</text>
+  <!-- Right resistor R2 -->
+  <path d="M394 74 h8 l6 -11 12 22 12 -22 12 22 6 -11 h8" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="426" y="54" text-anchor="middle" font-family="var(--mono)" font-size="12" fill="var(--ink-3)">R2</text>
+  <!-- Shared center resistor Rm -->
+  <path d="M320 74 V108" fill="none" stroke="var(--accent)" stroke-width="2.4"/>
+  <path d="M320 108 v8 l11 6 -22 12 22 12 -22 12 11 6 v8" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M320 172 V206" fill="none" stroke="var(--accent)" stroke-width="2.4"/>
+  <text x="346" y="144" font-family="var(--mono)" font-size="12" font-weight="600" fill="var(--accent-ink)">Rm</text>
+  <!-- Center node Vn -->
+  <circle cx="320" cy="74" r="7" fill="var(--accent)" stroke="var(--paper-hi)" stroke-width="2"/>
+  <rect x="296" y="34" width="48" height="24" rx="12" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="1.6"/>
+  <text x="320" y="50" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="600" fill="var(--accent-ink)">Vn</text>
+  <!-- Branch current arrows -->
+  <path d="M138 98 H186 M178 93 L188 98 L178 103" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="162" y="116" text-anchor="middle" font-family="var(--mono)" font-size="12" fill="var(--accent-ink)">I1</text>
+  <path d="M454 98 H502 M494 93 L504 98 L494 103" fill="none" stroke="var(--k-sig)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="478" y="116" text-anchor="middle" font-family="var(--mono)" font-size="12" fill="var(--k-sig)">I2</text>
+  <!-- Ground symbol -->
+  <g stroke="var(--k-gnd)" stroke-width="2" stroke-linecap="round">
+    <line x1="320" y1="206" x2="320" y2="218"/>
+    <line x1="308" y1="218" x2="332" y2="218"/>
+    <line x1="313" y1="224" x2="327" y2="224"/>
+    <line x1="317" y1="230" x2="323" y2="230"/>
+  </g>
+  <text x="320" y="258" text-anchor="middle" font-family="var(--serif)" font-size="18" fill="var(--ink)">Two batteries, one shared node, one system.</text>
+</svg>

@@ -2,8 +2,9 @@ import { CHAPTERS } from "../course/catalog";
 import type { ArtName } from "../course/types";
 import { EmBadge, emLabel, emScene, isEmArt, type EmArtName } from "./em-art";
 import { isKirchhoffArt, KirchhoffArt, KirchhoffBadge, type KirchhoffArtName } from "./kirchhoff-art";
+import { isLinearSystemsArt, LinearSystemsArt, LinearSystemsBadge, type LinearSystemsArtName } from "./linear-systems-art";
 
-type ClassicArt = Exclude<ArtName, KirchhoffArtName | EmArtName>;
+type ClassicArt = Exclude<ArtName, KirchhoffArtName | EmArtName | LinearSystemsArtName>;
 
 export function Logo({ size = 28 }: { size?: number }) {
   return (
@@ -51,6 +52,7 @@ export function ArtCallout({ n, x, y, labelX, labelY }: { n: string; x: number; 
 
 export function Art({ name }: { name: ArtName }) {
   if (isKirchhoffArt(name)) return <KirchhoffArt name={name} />;
+  if (isLinearSystemsArt(name)) return <LinearSystemsArt name={name} />;
   if (isEmArt(name)) {
     return (
       <div className="art-frame" data-unit="I" data-art={name}>
@@ -376,6 +378,7 @@ export function Resistor({ x, y, label }: { x: number; y: number; label?: string
 
 export function Badge({ id, earned = true }: { id: string; earned?: boolean }) {
   if (id === "kirchhoff") return <KirchhoffBadge />;
+  if (id === "linear-systems") return <LinearSystemsBadge earned={earned} />;
   if (id === "efields" || id === "bfields" || id === "faraday") return <EmBadge id={id} />;
   const chapter = CHAPTERS.find((item) => item.id === id);
   const numeral = String(chapter?.number ?? "").padStart(2, "0");

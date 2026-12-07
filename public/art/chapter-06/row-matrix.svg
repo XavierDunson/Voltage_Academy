@@ -1,0 +1,38 @@
+<svg role="img" aria-label="Two equations stripped of their letters into a two-by-two augmented matrix, followed by a row step that places a zero in the bottom left" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M160 24 V256 M320 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">06</text>
+  </g>
+  <!-- Left matrix: initial -->
+  <text x="166" y="76" text-anchor="middle" font-family="var(--mono)" font-size="11" fill="var(--ink-3)">V1     V2     rhs</text>
+  <rect x="74" y="88" width="184" height="110" rx="14" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.5"/>
+  <path d="M98 102 H88 V184 H98 M234 102 H244 V184 H234" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+  <line x1="192" y1="104" x2="192" y2="182" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="4 4"/>
+  <text x="122" y="132" text-anchor="middle" font-family="var(--mono)" font-size="18" fill="var(--ink)">a</text>
+  <text x="164" y="132" text-anchor="middle" font-family="var(--mono)" font-size="18" fill="var(--ink)">−b</text>
+  <text x="216" y="132" text-anchor="middle" font-family="var(--mono)" font-size="18" fill="var(--ink)">e</text>
+  <text x="122" y="168" text-anchor="middle" font-family="var(--mono)" font-size="18" fill="var(--k-pwr)">−c</text>
+  <text x="164" y="168" text-anchor="middle" font-family="var(--mono)" font-size="18" fill="var(--ink)">d</text>
+  <text x="216" y="168" text-anchor="middle" font-family="var(--mono)" font-size="18" fill="var(--ink)">f</text>
+  <!-- Row operation arrow -->
+  <path d="M272 143 H366" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M356 136 L368 143 L356 150" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="320" y="128" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="600" fill="var(--accent-ink)">R2 + m·R1</text>
+  <!-- Right matrix: upper triangular -->
+  <text x="476" y="76" text-anchor="middle" font-family="var(--mono)" font-size="11" fill="var(--ink-3)">V1     V2     rhs</text>
+  <rect x="384" y="88" width="184" height="110" rx="14" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="1.8"/>
+  <path d="M408 102 H398 V184 H408 M544 102 H554 V184 H544" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+  <line x1="502" y1="104" x2="502" y2="182" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="4 4"/>
+  <text x="432" y="132" text-anchor="middle" font-family="var(--mono)" font-size="18" fill="var(--ink)">a</text>
+  <text x="474" y="132" text-anchor="middle" font-family="var(--mono)" font-size="18" fill="var(--ink)">−b</text>
+  <text x="526" y="132" text-anchor="middle" font-family="var(--mono)" font-size="18" fill="var(--ink)">e</text>
+  <circle cx="432" cy="162" r="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6"/>
+  <text x="432" y="168" text-anchor="middle" font-family="var(--mono)" font-size="18" font-weight="600" fill="var(--accent-ink)">0</text>
+  <text x="474" y="168" text-anchor="middle" font-family="var(--mono)" font-size="18" fill="var(--ink)">d'</text>
+  <text x="526" y="168" text-anchor="middle" font-family="var(--mono)" font-size="18" fill="var(--ink)">f'</text>
+  <text x="320" y="254" text-anchor="middle" font-family="var(--serif)" font-size="18" fill="var(--ink)">Same elimination, without rewriting the letters.</text>
+</svg>

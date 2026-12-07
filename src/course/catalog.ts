@@ -5,6 +5,7 @@ import { faradayChapter } from "./chapters/em-faraday";
 import { magneticChapter } from "./chapters/em-magnetic";
 import { equivalentsChapter } from "./chapters/equivalents";
 import { kirchhoffChapter } from "./chapters/kirchhoff";
+import { kmapsChapter } from "./chapters/kmaps";
 import { linearSystemsChapter } from "./chapters/linear-systems";
 import { storageChapter } from "./chapters/storage";
 import { emPreviewUnlocks } from "./preview";
@@ -1530,6 +1531,7 @@ export const CHAPTERS: Chapter[] = [
       ["A little digital logic", "AND, OR, NOT, and why boolean algebra is a circuit.", "A truth table for a small gate network."],
     ],
   ),
+  kmapsChapter,
   electricChapter,
   magneticChapter,
   faradayChapter,

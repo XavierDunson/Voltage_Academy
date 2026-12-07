@@ -46,7 +46,7 @@ Against [ROADMAP.md](ROADMAP.md):
 | 10 | Operational Amplifiers | Not started. Main chapter 11 outline mentions op-amps. Open PR #14 builds that preview, including an op-amp lesson. |
 | 11 | Bits & Number Systems | Not started. |
 | 12 | Boolean Algebra & Gates | Not started. PR #14's preview includes a short digital-logic lesson, not this chapter. |
-| 13 | Karnaugh Maps & Combinational Design | Not started. |
+| 13 | Karnaugh Maps & Combinational Design | Open PR on branch `antigravity/ch13-kmaps` (branched from PR #16): Chapter 13 `kmaps`, Unit C, 5 playable lessons (minterms/SOP/POS, 3-var Gray-code K-maps, 4-var corner wraps, don't-cares/word problems, 7-segment display driver boss). |
 | 14 | Building Blocks & a Taste of HDL | Not started. |
 | 15 | Flip-Flops & Finite-State Machines | Not started. |
 | 16 | Rates of Change | Outline only, inside main chapter 11 `preview`. PR #14 makes a playable rates lesson there. |
@@ -99,6 +99,7 @@ Against [ROADMAP.md](ROADMAP.md):
 | [#7](https://github.com/XavierDunson/Voltage_Academy/pull/7) | `cursor/chapter-6-dependent-sources-9231` | Dependent sources, calling itself chapter 6. |
 | [#13](https://github.com/XavierDunson/Voltage_Academy/pull/13) | `antigravity/ch10-phasors` | Full phasors chapter. |
 | [#14](https://github.com/XavierDunson/Voltage_Academy/pull/14) | `antigravity/ch11-preview` | Playable preview chapter. |
+| pending | `antigravity/ch13-kmaps` | Playable Chapter 13 (`kmaps`, Unit C): Karnaugh maps and combinational design (branched from PR #16). |
 
 Merged branches still on the remote, already on `main`: `antigravity/ch06-linear-systems`, `antigravity/ch07-thevenin-norton`, `antigravity/ch08-storage`, `antigravity/ch09-ac`, `cursor/kirchhoff-laws-b2a6`, `cursor/electromagnetics-unit-1020`, `cursor/reskin-paper-lab-3c2c`, `cursor/voltage-academy-ea37`, `cursor/add-funding-yml-0204`, `design-ruleset`. Do not reuse them for a new chapter.
 

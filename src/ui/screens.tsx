@@ -3,7 +3,7 @@ import { NavLink, Link, useLocation, useNavigate, useParams } from "react-router
 import { CHAPTERS, findLesson, isLessonOpen, lessonKey, lockHint, playableLessons } from "../course/catalog";
 import { COMPANION_LINE, emPreviewActive } from "../course/preview";
 import type { Chapter, Lesson, ToolId } from "../course/types";
-import { levelFor, progressStore } from "../lib/progress";
+import { bossBonusEligible, levelFor, progressStore } from "../lib/progress";
 import { useProgress } from "./progress-hook";
 import { Art, Badge, HeroBench, Logo } from "./art";
 import { Rich, Tex } from "./math";
@@ -370,6 +370,7 @@ export function LessonView({ chapterId, lessonId }: { chapterId: string; lessonI
   const found = findLesson(chapterId, lessonId);
   const progress = useProgress();
   const [problemsDone, setProblemsDone] = useState(false);
+  const [earnedBossSteps, setEarnedBossSteps] = useState(0);
   const [benchDone, setBenchDone] = useState(false);
   const [toolDone, setToolDone] = useState(false);
   const [badgeOpen, setBadgeOpen] = useState(false);
@@ -390,11 +391,11 @@ export function LessonView({ chapterId, lessonId }: { chapterId: string; lessonI
     const ready = (!needsProblems || problemsDone) && (!needsBench || benchDone) && (!needsTool || toolDone);
     if (!ready) return;
     progressStore.completeLesson(lessonKey(chapter.id, lesson.id), lesson.boss ? chapter.id : undefined);
-    if (lesson.boss && presentation?.bossBonus) {
+    if (lesson.boss && presentation?.bossBonus && (!needsProblems || bossBonusEligible(earnedBossSteps))) {
       progressStore.award(`${lessonKey(chapter.id, lesson.id)}:boss-bonus`, presentation.bossBonus);
     }
     if (lesson.boss) setBadgeOpen(true);
-  }, [problemsDone, benchDone, toolDone, stored, open, chapter, lesson, presentation]);
+  }, [problemsDone, earnedBossSteps, benchDone, toolDone, stored, open, chapter, lesson, presentation]);
 
   if (!chapter || !lesson) return <p className="page">That lesson isn't on the path.</p>;
   if (!open) {
@@ -491,7 +492,10 @@ export function LessonView({ chapterId, lessonId }: { chapterId: string; lessonI
               key={practiceEpoch}
               lessonKey={lessonKey(chapter.id, lesson.id)}
               problems={lesson.problems}
-              onClear={() => setProblemsDone(true)}
+              onClear={(summary) => {
+                setEarnedBossSteps(summary?.earnedSteps ?? 1);
+                setProblemsDone(true);
+              }}
               gateSolution={(presentation?.gateSolution ?? false) || field}
               gateHints={field}
               accentCheck

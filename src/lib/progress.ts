@@ -168,6 +168,11 @@ export function revealAllowed(attempts: number): boolean {
   return attempts >= 1;
 }
 
+/** Boss bonus requires at least one boss step earned without opening "Show me". */
+export function bossBonusEligible(earnedStepsWithoutReveal: number): boolean {
+  return earnedStepsWithoutReveal > 0;
+}
+
 export function localDay(date = new Date()): string {
   const shifted = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
   return shifted.toISOString().slice(0, 10);

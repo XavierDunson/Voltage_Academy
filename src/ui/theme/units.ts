@@ -1,6 +1,7 @@
 import { AC_BOSS_BONUS, AC_FOOTER } from "../../course/chapters/ac";
 import { EQUIVALENTS_BOSS_BONUS, EQUIVALENTS_FOOTER } from "../../course/chapters/equivalents";
 import { KIRCHHOFF_BOSS_BONUS, KIRCHHOFF_FOOTER } from "../../course/chapters/kirchhoff";
+import { KMAPS_BOSS_BONUS, KMAPS_FOOTER } from "../../course/chapters/kmaps";
 import { LINEAR_SYSTEMS_BOSS_BONUS, LINEAR_SYSTEMS_FOOTER } from "../../course/chapters/linear-systems";
 import { STORAGE_BOSS_BONUS, STORAGE_FOOTER } from "../../course/chapters/storage";
 
@@ -31,6 +32,7 @@ const UNITS: Record<string, UnitId> = {
   ac: "E",
   phasors: "E",
   preview: "D",
+  kmaps: "C",
   efields: "I",
   bfields: "I",
   faraday: "I",
@@ -159,6 +161,13 @@ const PRESENTATION: Record<string, ChapterPresentation> = {
         links: [{ to: "/learn/power/three-forms", label: "P = V²/R in a resistor" }],
       },
     },
+  },
+  kmaps: {
+    gateSolution: true,
+    bossBonus: KMAPS_BOSS_BONUS,
+    footer: KMAPS_FOOTER,
+    badgeTitle: "Map Minimizer",
+    bossNote: "Both 7-segment display drivers minimized and verified. Boss bonus added and Map Minimizer unlocked.",
   },
 };
 

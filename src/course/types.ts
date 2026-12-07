@@ -48,7 +48,13 @@ export type ArtName =
   | "rc-boss"
   | "ac-phase"
   | "ac-peak"
-  | "ac-scope";
+  | "ac-scope"
+  | "kmap-grid"
+  | "sop-pos"
+  | "kmap-3var"
+  | "kmap-4var"
+  | "dont-cares"
+  | "boss-sevenseg";
 
 export type EmViz = "charges" | "potential" | "wire" | "generator";
 
@@ -76,6 +82,28 @@ export interface ScopeSpec {
   refLabel?: string;
 }
 
+export interface KMapLoopOverlay {
+  /** 0-indexed Gray-order row indices covered by this loop. */
+  rows: number[];
+  /** 0-indexed Gray-order column indices covered by this loop. */
+  cols: number[];
+  /** Optional semantic color token for the loop stroke. */
+  tone?: "accent" | "ana" | "ctl" | "pwr";
+  /** Optional short label displayed in the right legend. */
+  label?: string;
+}
+
+export interface KMapSchematicSpec {
+  vars: 2 | 3 | 4;
+  varNames: string[];
+  minterms: number[];
+  dontCares?: number[];
+  title?: string;
+  subtitle?: string;
+  loops?: KMapLoopOverlay[];
+  showIndices?: boolean;
+}
+
 export interface SchematicSpec {
   kind:
     | "series"
@@ -93,7 +121,8 @@ export interface SchematicSpec {
     | "current-src"
     | "rc-loop"
     | "rl-loop"
-    | "scope";
+    | "scope"
+    | "kmap";
   volts: number;
   volts2?: number;
   amps?: number;
@@ -102,6 +131,7 @@ export interface SchematicSpec {
   resistors: { label: string; ohms: number }[];
   branches?: SchematicBranch[];
   scope?: ScopeSpec;
+  kmap?: KMapSchematicSpec;
   note?: string;
 }
 

@@ -1,6 +1,7 @@
 import { EQUIVALENTS_BOSS_BONUS, EQUIVALENTS_FOOTER } from "../../course/chapters/equivalents";
 import { KIRCHHOFF_BOSS_BONUS, KIRCHHOFF_FOOTER } from "../../course/chapters/kirchhoff";
 import { LINEAR_SYSTEMS_BOSS_BONUS, LINEAR_SYSTEMS_FOOTER } from "../../course/chapters/linear-systems";
+import { STORAGE_BOSS_BONUS, STORAGE_FOOTER } from "../../course/chapters/storage";
 
 export type UnitId = "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "I";
 
@@ -115,6 +116,26 @@ const PRESENTATION: Record<string, ChapterPresentation> = {
           { to: "/learn/kirchhoff/current-divider", label: "current divider" },
           { to: "/learn/linear-systems/boss-two-sources", label: "two-source systems" },
         ],
+      },
+    },
+  },
+  storage: {
+    gateSolution: false,
+    bossBonus: STORAGE_BOSS_BONUS,
+    footer: STORAGE_FOOTER,
+    badgeTitle: "Time Constant",
+    bossNote: "Both charging targets solved and checked. Boss bonus added and Time Constant unlocked.",
+    asides: {
+      "rc-play": {
+        lead: "Builds on KVL and series resistance from earlier chapters:",
+        links: [
+          { to: "/learn/kirchhoff/kvl", label: "walking one loop with KVL" },
+          { to: "/learn/equivalents/rth-sources-off", label: "Thévenin resistance" },
+        ],
+      },
+      "inductors-rl": {
+        lead: "Uses the same steady-state Ohm's-law limit from:",
+        links: [{ to: "/learn/ohm/ohms-law", label: "Ohm's law" }],
       },
     },
   },

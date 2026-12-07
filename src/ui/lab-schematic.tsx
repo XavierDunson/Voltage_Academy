@@ -1,6 +1,6 @@
 import { useId } from "react";
-import type { SchematicSpec } from "../course/types";
-import { formatQty } from "../lib/format";
+import type { SchematicSpec, ScopeSpec } from "../course/types";
+import { formatNum, formatQty } from "../lib/format";
 
 const INK = "var(--ink)";
 const ACCENT = "var(--accent)";
@@ -26,8 +26,8 @@ export function isLabSchematic(kind: SchematicSpec["kind"]): boolean {
     kind === "two-sources" ||
     kind === "thevenin-div" ||
     kind === "current-src" ||
-    kind === "ac-series-rc" ||
-    kind === "ac-series-rl"
+    kind === "rc-loop" ||
+    kind === "rl-loop"
   );
 }
 
@@ -35,9 +35,11 @@ export function LabSchematic({ spec }: { spec: SchematicSpec }) {
   const raw = useId().replace(/:/g, "");
   const marker = `arr-${raw}`;
   const markerSig = `arr-sig-${raw}`;
+  const clipId = `scope-clip-${raw}`;
+  const height = spec.kind === "scope" ? 276 : 230;
   return (
     <figure className="schematic k5-schematic">
-      <svg viewBox="0 0 640 230" role="img" aria-label={spec.note ?? "Circuit diagram"}>
+      <svg viewBox={`0 0 640 ${height}`} role="img" aria-label={spec.note ?? "Circuit diagram"}>
         <defs>
           <marker id={marker} markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
             <path d="M0 0 L7 3 L0 6 Z" fill={ACCENT} />
@@ -46,7 +48,7 @@ export function LabSchematic({ spec }: { spec: SchematicSpec }) {
             <path d="M0 0 L7 3 L0 6 Z" fill={SIG} />
           </marker>
         </defs>
-        <rect width="640" height="230" rx="18" fill={PAPER} />
+        <rect width="640" height={height} rx="18" fill={PAPER} />
         {spec.kind === "junction" ? <Junction spec={spec} marker={marker} /> : null}
         {spec.kind === "loop" ? <Loop spec={spec} marker={marker} /> : null}
         {spec.kind === "vsplit" ? <VSplit spec={spec} /> : null}
@@ -57,8 +59,8 @@ export function LabSchematic({ spec }: { spec: SchematicSpec }) {
         {spec.kind === "two-sources" ? <TwoSources spec={spec} marker={marker} /> : null}
         {spec.kind === "thevenin-div" ? <TheveninDiv spec={spec} /> : null}
         {spec.kind === "current-src" ? <CurrentSrc spec={spec} /> : null}
-        {spec.kind === "ac-series-rc" ? <AcSeriesRC spec={spec} marker={marker} /> : null}
-        {spec.kind === "ac-series-rl" ? <AcSeriesRL spec={spec} marker={marker} /> : null}
+        {spec.kind === "rc-loop" ? <RcLoop spec={spec} /> : null}
+        {spec.kind === "rl-loop" ? <RlLoop spec={spec} /> : null}
       </svg>
     </figure>
   );
@@ -416,82 +418,60 @@ function CurrentSrc({ spec }: { spec: SchematicSpec }) {
   );
 }
 
-function AcSource({ x, y, volts, freqHz }: { x: number; y: number; volts: number; freqHz?: number }) {
+function RcLoop({ spec }: { spec: SchematicSpec }) {
+  const [res] = spec.resistors;
+  const charging = spec.volts > 0;
+  const v0 = spec.volts2 ?? 0;
   return (
-    <g transform={`translate(${x} ${y})`}>
-      <circle cx="0" cy="0" r="24" fill={PAPER} stroke={PWR} strokeWidth="2.2" />
-      <path d="M-13 0 c4 -11 9 -11 13 0 c4 11 9 11 13 0" fill="none" stroke={PWR} strokeWidth="2" strokeLinecap="round" />
-      <text x="-32" y={freqHz ? -4 : 4} textAnchor="end" fill={PWR} fontSize="13" fontFamily={MONO}>
-        {formatQty(volts, "V")} ∠0°
+    <g>
+      {charging ? (
+        <>
+          <path d="M132 58 V106 M132 140 V190 H492 V136 M132 58 H274 M338 58 H492 V114" fill="none" stroke={INK} strokeWidth="2" strokeLinecap="round" />
+          <CellV x={132} y={118} label={formatQty(spec.volts, "V")} />
+        </>
+      ) : (
+        <>
+          <path d="M164 58 V190 H492 V136 M164 58 H274 M338 58 H492 V114" fill="none" stroke={INK} strokeWidth="2" strokeLinecap="round" />
+          <text x="150" y="128" textAnchor="end" fill={FAINT} fontSize="12" fontFamily={MONO}>
+            discharging
+          </text>
+        </>
+      )}
+      {res ? <Zig x={274} y={58} label={`${res.label} ${formatQty(res.ohms, "Ω")}`} /> : null}
+      <line x1="470" y1="114" x2="514" y2="114" stroke={ACCENT} strokeWidth="3" strokeLinecap="round" />
+      <line x1="470" y1="136" x2="514" y2="136" stroke={ACCENT} strokeWidth="3" strokeLinecap="round" />
+      <text x="524" y="122" fill={ACCENT_INK} fontSize="13" fontFamily={MONO}>
+        {`C ${formatQty(spec.farads ?? 0, "F")}`}
       </text>
-      {freqHz ? (
-        <text x="-32" y="14" textAnchor="end" fill={FAINT} fontSize="12" fontFamily={MONO}>
-          f = {formatQty(freqHz, "Hz")}
-        </text>
-      ) : null}
+      <text x="524" y="140" fill={FAINT} fontSize="11.5" fontFamily={MONO}>
+        {charging ? "starts at 0 V" : `starts at ${formatQty(v0, "V")}`}
+      </text>
+      <Ground x={312} y={190} />
     </g>
   );
 }
 
-function AcSeriesRC({ spec, marker }: { spec: SchematicSpec; marker: string }) {
-  const [r] = spec.resistors;
-  const capText = spec.capLabel
-    ? `C = ${spec.capLabel}`
-    : spec.reactanceOhms !== undefined
-      ? `Xc = ${formatQty(spec.reactanceOhms, "Ω")}`
-      : "C";
+function RlLoop({ spec }: { spec: SchematicSpec }) {
+  const [res] = spec.resistors;
   return (
     <g>
-      <path d="M168 58 V98 M168 146 V186 H456 V132 M456 112 V58 H310 M168 58 H246" fill="none" stroke={INK} strokeWidth="2" />
-      <AcSource x={168} y={122} volts={spec.volts} freqHz={spec.freqHz} />
-      {r ? <Zig x={246} y={58} label={`${r.label} = ${formatQty(r.ohms, "Ω")}`} /> : null}
-      <path d="M352 58 H410" fill="none" stroke={ACCENT} strokeWidth="2.4" markerEnd={`url(#${marker})`} />
-      <text x="380" y="44" textAnchor="middle" fill={ACCENT_INK} fontSize="13" fontFamily={MONO}>
-        I ∠ φI
-      </text>
-      <line x1="436" y1="112" x2="476" y2="112" stroke={ACCENT} strokeWidth="2.8" strokeLinecap="round" />
-      <line x1="436" y1="132" x2="476" y2="132" stroke={ACCENT} strokeWidth="2.8" strokeLinecap="round" />
-      <text x="488" y="120" fill={ACCENT_INK} fontSize="13" fontFamily={MONO}>
-        {capText}
-      </text>
-      <text x="488" y="138" fill={FAINT} fontSize="11.5" fontFamily={MONO}>
-        Z = R − jXc
-      </text>
-      <Ground x={312} y={186} />
-    </g>
-  );
-}
-
-function AcSeriesRL({ spec, marker }: { spec: SchematicSpec; marker: string }) {
-  const [r] = spec.resistors;
-  const indText = spec.indLabel
-    ? `L = ${spec.indLabel}`
-    : spec.reactanceOhms !== undefined
-      ? `XL = ${formatQty(spec.reactanceOhms, "Ω")}`
-      : "L";
-  return (
-    <g>
-      <path d="M168 58 V98 M168 146 V186 H456 V154 M456 90 V58 H310 M168 58 H246" fill="none" stroke={INK} strokeWidth="2" />
-      <AcSource x={168} y={122} volts={spec.volts} freqHz={spec.freqHz} />
-      {r ? <Zig x={246} y={58} label={`${r.label} = ${formatQty(r.ohms, "Ω")}`} /> : null}
-      <path d="M352 58 H410" fill="none" stroke={ACCENT} strokeWidth="2.4" markerEnd={`url(#${marker})`} />
-      <text x="380" y="44" textAnchor="middle" fill={ACCENT_INK} fontSize="13" fontFamily={MONO}>
-        I ∠ φI
-      </text>
+      <path d="M132 58 V106 M132 140 V190 H492 V158 M132 58 H274 M338 58 H492 V94" fill="none" stroke={INK} strokeWidth="2" strokeLinecap="round" />
+      <CellV x={132} y={118} label={formatQty(spec.volts, "V")} />
+      {res ? <Zig x={274} y={58} label={`${res.label} ${formatQty(res.ohms, "Ω")}`} /> : null}
       <path
-        d="M456 90 c12 0 12 16 0 16 c12 0 12 16 0 16 c12 0 12 16 0 16 c12 0 12 16 0 16"
+        d="M492 94 a8 8 0 0 1 0 16 a8 8 0 0 1 0 16 a8 8 0 0 1 0 16 a8 8 0 0 1 0 16"
         fill="none"
-        stroke={SIG}
-        strokeWidth="2.4"
+        stroke={ACCENT}
+        strokeWidth="2.6"
         strokeLinecap="round"
       />
-      <text x="480" y="120" fill={SIG} fontSize="13" fontFamily={MONO}>
-        {indText}
+      <text x="514" y="124" fill={ACCENT_INK} fontSize="13" fontFamily={MONO}>
+        {`L ${formatQty(spec.henries ?? 0, "H")}`}
       </text>
-      <text x="480" y="138" fill={FAINT} fontSize="11.5" fontFamily={MONO}>
-        Z = R + jXL
+      <text x="514" y="142" fill={FAINT} fontSize="11.5" fontFamily={MONO}>
+        starts at 0 A
       </text>
-      <Ground x={312} y={186} />
+      <Ground x={312} y={190} />
     </g>
   );
 }

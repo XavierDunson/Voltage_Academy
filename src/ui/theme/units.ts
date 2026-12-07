@@ -1,7 +1,8 @@
+import { AC_BOSS_BONUS, AC_FOOTER } from "../../course/chapters/ac";
 import { EQUIVALENTS_BOSS_BONUS, EQUIVALENTS_FOOTER } from "../../course/chapters/equivalents";
 import { KIRCHHOFF_BOSS_BONUS, KIRCHHOFF_FOOTER } from "../../course/chapters/kirchhoff";
 import { LINEAR_SYSTEMS_BOSS_BONUS, LINEAR_SYSTEMS_FOOTER } from "../../course/chapters/linear-systems";
-import { PHASORS_BOSS_BONUS, PHASORS_FOOTER } from "../../course/chapters/phasors";
+import { STORAGE_BOSS_BONUS, STORAGE_FOOTER } from "../../course/chapters/storage";
 
 export type UnitId = "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "I";
 
@@ -119,33 +120,23 @@ const PRESENTATION: Record<string, ChapterPresentation> = {
       },
     },
   },
-  phasors: {
+  storage: {
     gateSolution: false,
-    bossBonus: PHASORS_BOSS_BONUS,
-    footer: PHASORS_FOOTER,
-    badgeTitle: "Phasor Pilot",
-    bossNote: "Both series AC impedance networks solved. Boss bonus added and Phasor Pilot unlocked.",
+    bossBonus: STORAGE_BOSS_BONUS,
+    footer: STORAGE_FOOTER,
+    badgeTitle: "Time Constant",
+    bossNote: "Both charging targets solved and checked. Boss bonus added and Time Constant unlocked.",
     asides: {
-      convert: {
-        lead: "Builds directly on the unit circle and sine waves from Chapter 9:",
+      "rc-play": {
+        lead: "Builds on KVL and series resistance from earlier chapters:",
         links: [
-          { to: "/learn/ac/unit-circle", label: "unit circle" },
-          { to: "/learn/ac/sine-wave", label: "sine waves" },
+          { to: "/learn/kirchhoff/kvl", label: "walking one loop with KVL" },
+          { to: "/learn/equivalents/rth-sources-off", label: "Thévenin resistance" },
         ],
       },
-      impedance: {
-        lead: "Connects frequency and polar rotation from:",
-        links: [
-          { to: "/learn/ac/sine-wave", label: "frequency and period" },
-          { to: "/learn/phasors/convert", label: "rectangular and polar form" },
-        ],
-      },
-      "series-rc-ac": {
-        lead: "Extends series DC loops into the complex plane:",
-        links: [
-          { to: "/learn/networks/series", label: "series DC resistances" },
-          { to: "/learn/phasors/impedance", label: "reactance and impedance" },
-        ],
+      "inductors-rl": {
+        lead: "Uses the same steady-state Ohm's-law limit from:",
+        links: [{ to: "/learn/ohm/ohms-law", label: "Ohm's law" }],
       },
     },
   },

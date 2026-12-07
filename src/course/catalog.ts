@@ -1,11 +1,12 @@
 import type { Rng } from "../lib/rng";
+import { acChapter } from "./chapters/ac";
 import { electricChapter } from "./chapters/em-fields";
 import { faradayChapter } from "./chapters/em-faraday";
 import { magneticChapter } from "./chapters/em-magnetic";
 import { equivalentsChapter } from "./chapters/equivalents";
 import { kirchhoffChapter } from "./chapters/kirchhoff";
 import { linearSystemsChapter } from "./chapters/linear-systems";
-import { phasorsChapter } from "./chapters/phasors";
+import { storageChapter } from "./chapters/storage";
 import { emPreviewUnlocks } from "./preview";
 import type { Chapter, Lesson } from "./types";
 
@@ -1357,85 +1358,7 @@ export const CHAPTERS: Chapter[] = [
   kirchhoffChapter,
   linearSystemsChapter,
   equivalentsChapter,
-  {
-    id: "storage",
-    number: 8,
-    title: "Capacitors and the exponential",
-    blurb: "A capacitor remembers voltage. The curve that gets it there is an exponential, and you already own that function from precalc.",
-    college: "DC transients. Precalculus: exponential functions and logarithms.",
-    topics: ["Capacitance", "τ = RC", "v(t) = V(1 − e^(−t/RC))", "Logarithms to solve for time"],
-    art: "rc",
-    lessons: [
-      {
-        id: "rc-play",
-        title: "Watch one time constant",
-        minutes: 12,
-        summary: "A playable preview of the charging curve. The rest of this chapter is still an outline.",
-        kind: "play",
-        earlyAccess: true,
-        blocks: [
-          { type: "art", art: "rc" },
-          {
-            type: "p",
-            text: "When you close the switch, the capacitor starts at 0 V and the resistor takes the whole battery. Current is large, so the capacitor voltage rises fast. As the capacitor catches up, less voltage is left for the resistor, so the current eases off. The math of 'rate proportional to how far you still have to go' is an exponential.",
-          },
-          { type: "math", tex: "v_C(t) = V_s\\left(1 - e^{-t/RC}\\right), \\qquad \\tau = RC" },
-          {
-            type: "p",
-            text: "After one time constant, the exponent is −1, and 1 − e⁻¹ is about 0.632. The capacitor is at 63% of the battery, not halfway and not done. Halfway in time is not halfway in voltage. Logarithms undo the exponential when a lab question asks 'how long until 8 V?'",
-          },
-        ],
-        bench: "rc",
-        problems: [
-          {
-            id: "tau",
-            title: "One time constant, by hand",
-            intro: "These are the numbers the bench preset uses: 5 V, 10 kΩ, 100 µF.",
-            generate: () => ({ V: 5, R: 10000, C: 100e-6 }),
-            steps: [
-              {
-                kind: "number",
-                id: "tau",
-                prompt: "What is τ = RC, in seconds?",
-                unit: "s",
-                hints: ["Farads are not microfarads. 100 µF = 100 × 10⁻⁶ F.", "τ = R·C with both in base units.", "10000 × 0.0001."],
-                solution: "100 µF = 10⁻⁴ F. τ = 10000 × 10⁻⁴ = 1 s.",
-                expect: "R * C",
-                mistakes: [
-                  { value: "R * 100", message: "100 µF is not 100 F. Micro is 10⁻⁶, so 100 µF is 10⁻⁴ F." },
-                  { value: "R / C", message: "The time constant is the product RC, in ohm-farads, which are seconds." },
-                ],
-              },
-              {
-                kind: "number",
-                id: "at-tau",
-                prompt: "Capacitor voltage at t = τ, starting from 0, battery 5 V.",
-                unit: "V",
-                hints: [
-                  "Plug t/RC = 1 into the charging formula.",
-                  "v = 5 (1 − e⁻¹). e⁻¹ is about 0.3679.",
-                  "5 × (1 − 0.367879) ≈ 3.16 V.",
-                ],
-                solution: "v(τ) = 5(1 − e⁻¹) ≈ 3.16 V. About 63% of 5 V.",
-                expect: "V * (1 - exp(-1))",
-                mistakes: [
-                  { value: "V / 2", message: "Half the battery would be a linear guess. The curve is steep at the start and flattens, and at one τ you're already past halfway, near 63%." },
-                  { value: "V", message: "The capacitor only reaches the battery as t goes to infinity. One time constant is not 'done'." },
-                  { value: "V * exp(-1)", message: "That's the discharge formula, or the voltage left on the resistor while charging. The capacitor has the rest: V(1 − e⁻¹)." },
-                ],
-              },
-            ],
-          },
-        ],
-      },
-      ...outlineLessons([
-        ["What a capacitor stores", "q = Cv, and why current is C dv/dt without a full calculus course.", "A derivative, in words: current is how fast the voltage is changing, scaled by C."],
-        ["Discharge, and solving for time", "v = V0 e^(−t/RC).", "Take ln of both sides to get t out of the exponent."],
-        ["Inductors, briefly", "An inductor remembers current. The RL curve is the same exponential with τ = L/R.", "Where the energy lives: a magnetic field, not a voltage."],
-        ["Boss: how long until 8 V", "A charging problem that needs a logarithm.", "Check the answer by putting t back into the exponential."],
-      ]),
-    ],
-  },
+  storageChapter,
   {
     id: "ac",
     number: 9,

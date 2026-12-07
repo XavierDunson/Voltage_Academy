@@ -1,0 +1,44 @@
+<svg role="img" aria-label="An oscilloscope screen set to 2 volts per division and 2.5 milliseconds per division showing a 6 volt peak 100 hertz sine wave leading the dashed zero-degree reference by 45 degrees" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">09</text>
+  </g>
+  <!-- Scope screen bezel -->
+  <rect x="88" y="54" width="480" height="156" rx="8" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.6"/>
+  <!-- 8x6 graticule: x=88..568 step 60, y=54..210 step 26 -->
+  <g stroke="var(--ink)" stroke-opacity="0.14" stroke-width="1">
+    <line x1="148" y1="54" x2="148" y2="210"/>
+    <line x1="208" y1="54" x2="208" y2="210"/>
+    <line x1="268" y1="54" x2="268" y2="210"/>
+    <line x1="328" y1="54" x2="328" y2="210"/>
+    <line x1="388" y1="54" x2="388" y2="210"/>
+    <line x1="448" y1="54" x2="448" y2="210"/>
+    <line x1="508" y1="54" x2="508" y2="210"/>
+    <line x1="88" y1="80" x2="568" y2="80"/>
+    <line x1="88" y1="106" x2="568" y2="106"/>
+    <line x1="88" y1="132" x2="568" y2="132"/>
+    <line x1="88" y1="158" x2="568" y2="158"/>
+    <line x1="88" y1="184" x2="568" y2="184"/>
+  </g>
+  <!-- Major axes: 0 V and t = 0 (col 2, x=208) -->
+  <line x1="88" y1="132" x2="568" y2="132" stroke="var(--ink)" stroke-opacity="0.48" stroke-width="1.4"/>
+  <line x1="208" y1="54" x2="208" y2="210" stroke="var(--ink)" stroke-opacity="0.48" stroke-width="1.4"/>
+  <!-- Top scale readouts -->
+  <text x="90" y="42" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent-ink)">2 V/div</text>
+  <text x="328" y="42" text-anchor="middle" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--ink)">2.5 ms/div · T = 4 div (10 ms)</text>
+  <text x="568" y="42" text-anchor="end" font-family="var(--mono)" font-size="11" fill="var(--k-sig)">dashed: 0° ref</text>
+  <!-- Reference trace (dashed blue) -->
+  <path d="M88.0 132.0 L94.0 144.2 L100.0 156.1 L106.0 167.4 L112.0 177.8 L118.0 187.2 L124.0 195.1 L130.0 201.5 L136.0 206.2 L142.0 209.0 L148.0 210.0 L154.0 209.0 L160.0 206.2 L166.0 201.5 L172.0 195.1 L178.0 187.2 L184.0 177.8 L190.0 167.4 L196.0 156.1 L202.0 144.2 L208.0 132.0 L214.0 119.8 L220.0 107.9 L226.0 96.6 L232.0 86.2 L238.0 76.8 L244.0 68.9 L250.0 62.5 L256.0 57.8 L262.0 55.0 L268.0 54.0 L274.0 55.0 L280.0 57.8 L286.0 62.5 L292.0 68.9 L298.0 76.8 L304.0 86.2 L310.0 96.6 L316.0 107.9 L322.0 119.8 L328.0 132.0 L334.0 144.2 L340.0 156.1 L346.0 167.4 L352.0 177.8 L358.0 187.2 L364.0 195.1 L370.0 201.5 L376.0 206.2 L382.0 209.0 L388.0 210.0 L394.0 209.0 L400.0 206.2 L406.0 201.5 L412.0 195.1 L418.0 187.2 L424.0 177.8 L430.0 167.4 L436.0 156.1 L442.0 144.2 L448.0 132.0 L454.0 119.8 L460.0 107.9 L466.0 96.6 L472.0 86.2 L478.0 76.8 L484.0 68.9 L490.0 62.5 L496.0 57.8 L502.0 55.0 L508.0 54.0 L514.0 55.0 L520.0 57.8 L526.0 62.5 L532.0 68.9 L538.0 76.8 L544.0 86.2 L550.0 96.6 L556.0 107.9 L562.0 119.8 L568.0 132.0" fill="none" stroke="var(--k-sig)" stroke-width="1.8" stroke-dasharray="5 4"/>
+  <!-- Solid CH1 trace (+45 deg lead, 3 div peak = 6 V) -->
+  <path d="M88.0 187.2 L94.0 195.1 L100.0 201.5 L106.0 206.2 L112.0 209.0 L118.0 210.0 L124.0 209.0 L130.0 206.2 L136.0 201.5 L142.0 195.1 L148.0 187.2 L154.0 177.8 L160.0 167.4 L166.0 156.1 L172.0 144.2 L178.0 132.0 L184.0 119.8 L190.0 107.9 L196.0 96.6 L202.0 86.2 L208.0 76.8 L214.0 68.9 L220.0 62.5 L226.0 57.8 L232.0 55.0 L238.0 54.0 L244.0 55.0 L250.0 57.8 L256.0 62.5 L262.0 68.9 L268.0 76.8 L274.0 86.2 L280.0 96.6 L286.0 107.9 L292.0 119.8 L298.0 132.0 L304.0 144.2 L310.0 156.1 L316.0 167.4 L322.0 177.8 L328.0 187.2 L334.0 195.1 L340.0 201.5 L346.0 206.2 L352.0 209.0 L358.0 210.0 L364.0 209.0 L370.0 206.2 L376.0 201.5 L382.0 195.1 L388.0 187.2 L394.0 177.8 L400.0 167.4 L406.0 156.1 L412.0 144.2 L418.0 132.0 L424.0 119.8 L430.0 107.9 L436.0 96.6 L442.0 86.2 L448.0 76.8 L454.0 68.9 L460.0 62.5 L466.0 57.8 L472.0 55.0 L478.0 54.0 L484.0 55.0 L490.0 57.8 L496.0 62.5 L502.0 68.9 L508.0 76.8 L514.0 86.2 L520.0 96.6 L526.0 107.9 L532.0 119.8 L538.0 132.0 L544.0 144.2 L550.0 156.1 L556.0 167.4 L562.0 177.8 L568.0 187.2" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Key reading dots -->
+  <circle cx="178" cy="132" r="4.2" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="2"/>
+  <circle cx="208" cy="132" r="3.6" fill="var(--k-sig)"/>
+  <circle cx="478" cy="54" r="4" fill="var(--accent)"/>
+  <!-- Bottom markers -->
+  <text x="178" y="227" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--accent-ink)">−0.5 div (+45°)</text>
+  <text x="298" y="227" text-anchor="middle" font-family="var(--mono)" font-size="11" fill="var(--ink-3)">t = 0 at col 2</text>
+  <text x="478" y="227" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--accent-ink)">A = 3 div (6 V)</text>
+  <text x="320" y="258" text-anchor="middle" font-family="var(--serif)" font-size="18" fill="var(--ink)">Count divisions, apply the scales, and read all four numbers.</text>
+</svg>

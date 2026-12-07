@@ -1,5 +1,9 @@
 import type { Rng } from "../lib/rng";
+import { electricChapter } from "./chapters/em-fields";
+import { faradayChapter } from "./chapters/em-faraday";
+import { magneticChapter } from "./chapters/em-magnetic";
 import { kirchhoffChapter } from "./chapters/kirchhoff";
+import { emPreviewUnlocks } from "./preview";
 import type { Chapter, Lesson } from "./types";
 
 /**
@@ -1732,6 +1736,9 @@ export const CHAPTERS: Chapter[] = [
       ["A little digital logic", "AND, OR, NOT, and why boolean algebra is a circuit.", "A truth table for a small gate network."],
     ],
   ),
+  electricChapter,
+  magneticChapter,
+  faradayChapter,
 ];
 
 function outlineLessons(items: [string, string, string][]): Lesson[] {
@@ -1797,6 +1804,7 @@ export function lockHint(chapter: Chapter, lesson: Lesson, done: string[]): stri
 }
 
 export function isLessonOpen(chapter: Chapter, lesson: Lesson, done: string[]): boolean {
+  if (emPreviewUnlocks(chapter.id)) return true;
   if (lesson.kind === "outline" || lesson.earlyAccess) return true;
   if (chapter.number > 1) {
     const previous = [...CHAPTERS].reverse().find((c) => c.number < chapter.number && c.lessons.some((l) => l.boss));

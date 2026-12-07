@@ -49,3 +49,9 @@
   --accent-ink: #a14924;
   --accent-soft: rgba(184, 84, 42, 0.1);
 }
+
+[data-unit="I"] {
+  --accent: #5b5fc7;
+  --accent-ink: #5458b9;
+  --accent-soft: rgba(91, 95, 199, 0.1);
+}

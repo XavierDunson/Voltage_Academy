@@ -1,7 +1,8 @@
 import type { ArtName } from "../course/types";
+import { EmBadge, emLabel, emScene, isEmArt, type EmArtName } from "./em-art";
 import { isKirchhoffArt, KirchhoffArt, KirchhoffBadge, type KirchhoffArtName } from "./kirchhoff-art";
 
-type ClassicArt = Exclude<ArtName, KirchhoffArtName>;
+type ClassicArt = Exclude<ArtName, KirchhoffArtName | EmArtName>;
 
 export function Logo({ size = 28 }: { size?: number }) {
   return (
@@ -18,6 +19,15 @@ export function Logo({ size = 28 }: { size?: number }) {
 
 export function Art({ name }: { name: ArtName }) {
   if (isKirchhoffArt(name)) return <KirchhoffArt name={name} />;
+  if (isEmArt(name)) {
+    return (
+      <div className="art-frame" data-unit="I" data-art={name}>
+        <svg viewBox="0 0 640 280" role="img" aria-label={emLabel(name)}>
+          {emScene(name)}
+        </svg>
+      </div>
+    );
+  }
   return (
     <div className="art-frame" data-art={name}>
       <svg viewBox="0 0 640 280" role="img" aria-label={label(name)}>
@@ -333,6 +343,7 @@ export function Resistor({ x, y, label }: { x: number; y: number; label?: string
 
 export function Badge({ id }: { id: string }) {
   if (id === "kirchhoff") return <KirchhoffBadge />;
+  if (id === "efields" || id === "bfields" || id === "faraday") return <EmBadge id={id} />;
   const glyph = id.includes("units") ? "k" : id.includes("ohm") ? "Ω" : id.includes("power") ? "W" : id.includes("networks") ? "∥" : "τ";
   return (
     <svg className="badge" viewBox="0 0 72 72" aria-hidden>

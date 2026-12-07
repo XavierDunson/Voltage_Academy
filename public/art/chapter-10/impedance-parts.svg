@@ -1,0 +1,49 @@
+<svg role="img" aria-label="Three cards comparing resistor impedance R at 0 degrees, capacitor impedance minus j Xc at minus 90 degrees where current leads voltage, and inductor impedance plus j Xl at plus 90 degrees where voltage leads current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M160 24 V256 M320 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">10</text>
+  </g>
+  <!-- Card 1: Resistor -->
+  <rect x="40" y="64" width="174" height="162" rx="16" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.6"/>
+  <text x="127" y="86" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">RESISTOR</text>
+  <!-- Resistor zigzag -->
+  <path d="M79 112 h12 l6 -9 10 18 10 -18 10 18 10 -18 6 9 h32" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- Mini complex arrow: 0 deg -->
+  <line x1="94" y1="154" x2="160" y2="154" stroke="var(--ink)" stroke-opacity="0.25" stroke-width="1.2"/>
+  <line x1="127" y1="136" x2="127" y2="172" stroke="var(--ink)" stroke-opacity="0.25" stroke-width="1.2"/>
+  <line x1="127" y1="154" x2="154" y2="154" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/>
+  <polygon points="158,154 150,150 150,158" fill="var(--ink)"/>
+  <text x="127" y="194" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="600" fill="var(--ink)">ZR = R ∠ 0°</text>
+  <text x="127" y="213" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="var(--ink-3)">V and I in phase</text>
+  <!-- Card 2: Capacitor -->
+  <rect x="233" y="64" width="174" height="162" rx="16" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="1.8"/>
+  <text x="320" y="86" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--accent-ink)">CAPACITOR</text>
+  <!-- Capacitor plates -->
+  <path d="M272 112 H313 M327 112 H368" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+  <line x1="313" y1="98" x2="313" y2="126" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="327" y1="98" x2="327" y2="126" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Mini complex arrow: -90 deg -->
+  <line x1="287" y1="150" x2="353" y2="150" stroke="var(--ink)" stroke-opacity="0.25" stroke-width="1.2"/>
+  <line x1="320" y1="136" x2="320" y2="176" stroke="var(--ink)" stroke-opacity="0.25" stroke-width="1.2"/>
+  <line x1="320" y1="150" x2="320" y2="171" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/>
+  <polygon points="320,175 315,167 325,167" fill="var(--accent)"/>
+  <text x="320" y="194" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="600" fill="var(--accent-ink)">ZC = −j/(ωC)</text>
+  <text x="320" y="213" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="var(--ink-3)">−90° · I leads V</text>
+  <!-- Card 3: Inductor -->
+  <rect x="426" y="64" width="174" height="162" rx="16" fill="var(--paper-hi)" stroke="var(--k-sig)" stroke-width="1.8"/>
+  <text x="513" y="86" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--k-sig)">INDUCTOR</text>
+  <!-- Inductor coils -->
+  <path d="M465 112 h16 c0 -12 16 -12 16 0 c0 -12 16 -12 16 0 c0 -12 16 -12 16 0 c0 -12 16 -12 16 0 h16" fill="none" stroke="var(--k-sig)" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Mini complex arrow: +90 deg -->
+  <line x1="480" y1="164" x2="546" y2="164" stroke="var(--ink)" stroke-opacity="0.25" stroke-width="1.2"/>
+  <line x1="513" y1="136" x2="513" y2="176" stroke="var(--ink)" stroke-opacity="0.25" stroke-width="1.2"/>
+  <line x1="513" y1="164" x2="513" y2="143" stroke="var(--k-sig)" stroke-width="2.6" stroke-linecap="round"/>
+  <polygon points="513,139 508,147 518,147" fill="var(--k-sig)"/>
+  <text x="513" y="194" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="600" fill="var(--k-sig)">ZL = +jωL</text>
+  <text x="513" y="213" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="var(--ink-3)">+90° · V leads I</text>
+  <text x="320" y="256" text-anchor="middle" font-family="var(--serif)" font-size="18" fill="var(--ink)">Multiplying by j rotates 90°: capacitors sit at −90°, inductors at +90°.</text>
+</svg>

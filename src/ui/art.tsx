@@ -103,8 +103,6 @@ function label(name: ClassicArt): string {
       return "A loop with arrows for voltage drops";
     case "sine":
       return "A unit-circle point drawing a sine wave";
-    case "phasor":
-      return "A phasor arrow and its rectangular components";
     case "devices":
       return "A diode, a transistor, and a logic gate sketched as symbols";
     case "triangle":
@@ -268,19 +266,6 @@ function scene(name: ClassicArt) {
           <line x1="150" y1="150" x2="206" y2="94" className="trace-hot" />
           <circle cx="206" cy="94" r="5" className="node-hot" />
           <path d="M260 150 C 300 150 300 70 340 70 C 380 70 380 230 420 230 C 460 230 460 150 520 150" className="trace" fill="none" />
-        </g>
-      );
-    case "phasor":
-      return (
-        <g>
-          <line x1="120" y1="200" x2="420" y2="200" className="trace-dim" />
-          <line x1="120" y1="200" x2="120" y2="40" className="trace-dim" />
-          <line x1="120" y1="200" x2="360" y2="80" className="trace-hot" />
-          <line x1="360" y1="80" x2="360" y2="200" className="trace" strokeDasharray="4 4" />
-          <line x1="120" y1="200" x2="360" y2="200" className="trace" />
-          <text x="240" y="230" textAnchor="middle" className="art-faint">
-            a + bi
-          </text>
         </g>
       );
     case "devices":

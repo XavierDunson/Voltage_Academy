@@ -15,7 +15,7 @@ flowchart TD
   ch07["07 equivalents · Thévenin and Norton (Unit B · playable)"]
   ch08["08 storage · Capacitors and the exponential (Unit F · playable)"]
   ch09["09 ac · Sine waves and the unit circle (Unit E · partial: 2 playable, 3 outline)"]
-  ch10["10 phasors · Phasors and impedance (Unit E · partial: 3 playable, 3 outline)"]
+  ch10["10 phasors · Phasors and impedance (Unit E · playable)"]
   ch11["11 preview · Calculus preview and devices (Unit D · outline)"]
   ch35["35 efields · Electric fields and potential (Unit I · playable)"]
   ch36["36 bfields · Magnetic fields (Unit I · playable)"]
@@ -31,12 +31,12 @@ flowchart TD
   ch08 -->|storage/boss-rc-time| ch35
   ch08 -. "next in path (earlyAccess & outline open now)" .-> ch09
   ch09 -. "outline (no boss yet)" .-> ch10
+  ch10 -->|phasors/boss-series-impedance| ch35
   ch10 -. "outline (no boss yet)" .-> ch11
   ch35 -->|efields/boss-poster| ch36
   ch36 -->|bfields/boss-compass| ch37
 
   style ch09 stroke-dasharray: 5 5
-  style ch10 stroke-dasharray: 5 5
   style ch11 stroke-dasharray: 5 5
 ```
 
@@ -156,15 +156,16 @@ Solid arrows show active boss gates enforced by `isLessonOpen` in `src/course/ca
 
 ### 10. `phasors` — Phasors and impedance
 - **Unit:** E (AC circuits)
-- **Status:** partial (3 playable `earlyAccess` lessons, 3 outline lessons)
-- **Unlocked by:** Open now (`earlyAccess` and `outline` lessons stay unlocked; no boss yet)
+- **Status:** playable
+- **Unlocked by:** Lessons 1–3 open now (`earlyAccess`); Lessons 4–6 unlocked by `equivalents/boss-black-box`
+- **Boss:** `phasors/boss-series-impedance` (badge: Phasor Pilot)
 - **Lessons:**
-  - `convert` — *Rectangular, polar, and the four names* (`play`, `earlyAccess`, tool: `convert`): x = r cos θ, y = r sin θ, and negative-r spellings of the same point.
+  - `convert` — *Rectangular, polar, and the four names* (`play`, `earlyAccess`, tool: `convert`): x = r cos θ, y = r sin θ, multi-quadrant `atan2`, and negative-r spellings of the same point.
   - `demoivre` — *De Moivre: powers and roots* (`play`, `earlyAccess`, tool: `demoivre`): Multiply the angle by n; n-th roots equally spaced on a circle.
-  - `curves` — *Polar curves, for the shape of r(θ)* (`play`, `earlyAccess`, tool: `graph`): Roses, cardioids, and a spiral for seeing r as a function.
-  - `outline-1` — *Impedance* (`outline`): A resistor is R, a capacitor is 1/(jωC), an inductor is jωL; why j means a 90° rotation tied to the derivative of a sine.
-  - `outline-2` — *Series RC in AC* (`outline`): Add impedances as complex numbers; magnitude is amplitude ratio and angle is phase between voltage and current.
-  - `outline-3` — *Boss: one series impedance* (`outline`): A resistor and a capacitor at a stated frequency; find current amplitude and phase from a source voltage.
+  - `curves` — *Polar curves, for the shape of r(θ)* (`play`, `earlyAccess`, tool: `graph`): Roses, cardioids, and negative-r plotting for seeing r as a function of θ.
+  - `impedance` — *Impedance* (`play`): $Z_R = R$, $Z_C = 1/(j\omega C) = -jX_C$, $Z_L = j\omega L = +jX_L$, frequency scaling, and why $j$ means a $90^\circ$ rotation tied to differentiating a sine wave.
+  - `series-rc-ac` — *Series RC in AC* (`play`): Add impedances as complex numbers ($Z = R - jX_C$), impedance triangle, current amplitude and phase lead, and why $V_R$ and $V_C$ combine by Pythagoras.
+  - `boss-series-impedance` — *Boss: one series impedance* (`play`, `boss`): Series RC and series RL networks at stated frequencies; compute reactance, impedance magnitude, current amplitude and phase, and verify orthogonal voltage drops by Pythagoras.
 
 ### 11. `preview` — Calculus preview and devices
 - **Unit:** D (Calculus pit stops)

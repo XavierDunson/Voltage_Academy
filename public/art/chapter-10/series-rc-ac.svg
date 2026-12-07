@@ -1,0 +1,50 @@
+<svg role="img" aria-label="Series RC AC circuit on the left beside its right-triangle impedance diagram showing R horizontal, minus Xc downward, hypotenuse magnitude Z at angle theta Z, and Pythagorean voltage check" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M160 24 V256 M320 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">10</text>
+  </g>
+  <!-- Left card: Series RC AC circuit -->
+  <rect x="74" y="44" width="234" height="182" rx="16" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.6"/>
+  <text x="191" y="66" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink-3)">SERIES RC LOOP</text>
+  <!-- Wires -->
+  <path d="M138 94 V116 M138 160 V196 H266 V150 M266 132 V94 H232 M138 94 H164" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+  <!-- AC source circle + sine -->
+  <circle cx="138" cy="138" r="22" fill="var(--paper)" stroke="var(--k-pwr)" stroke-width="2.2"/>
+  <path d="M126 138 c4 -10 8 -10 12 0 c4 10 8 10 12 0" fill="none" stroke="var(--k-pwr)" stroke-width="2" stroke-linecap="round"/>
+  <text x="110" y="135" text-anchor="end" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--k-pwr)">Vs</text>
+  <text x="110" y="149" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--k-pwr)">∠0°</text>
+  <!-- Resistor -->
+  <path d="M164 94 h6 l5 -9 10 18 10 -18 10 18 10 -18 5 9 h12" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="198" y="80" text-anchor="middle" font-family="var(--mono)" font-size="11" fill="var(--ink)">R</text>
+  <!-- Capacitor -->
+  <line x1="250" y1="132" x2="282" y2="132" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="250" y1="150" x2="282" y2="150" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/>
+  <text x="242" y="145" text-anchor="end" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">−jXc</text>
+  <!-- Current arrow -->
+  <line x1="164" y1="196" x2="220" y2="196" stroke="var(--accent)" stroke-width="2.4"/>
+  <polygon points="158,196 167,191 167,201" fill="var(--accent)"/>
+  <text x="192" y="213" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--accent-ink)">I ∠ (−θZ)</text>
+  <!-- Right card: Impedance triangle -->
+  <rect x="332" y="44" width="268" height="182" rx="16" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="1.8"/>
+  <text x="466" y="66" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--accent-ink)">IMPEDANCE TRIANGLE</text>
+  <!-- Right triangle: origin (374, 94) -> (520, 94) -> (520, 158) -->
+  <line x1="374" y1="94" x2="520" y2="94" stroke="var(--ink)" stroke-width="2.2"/>
+  <line x1="520" y1="94" x2="520" y2="158" stroke="var(--k-sig)" stroke-width="2.2" stroke-dasharray="5 3"/>
+  <line x1="374" y1="94" x2="514" y2="155" stroke="var(--accent)" stroke-width="2.8" stroke-linecap="round"/>
+  <polygon points="520,158 509,157 513,149" fill="var(--accent)"/>
+  <!-- Right-angle box -->
+  <path d="M508 94 V106 H520" fill="none" stroke="var(--ink)" stroke-opacity="0.45" stroke-width="1.4"/>
+  <!-- Angle arc -->
+  <path d="M412 94 A38 38 0 0 1 409 109" fill="none" stroke="var(--k-ctl)" stroke-width="2"/>
+  <text x="447" y="85" text-anchor="middle" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--ink)">R</text>
+  <text x="530" y="130" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--k-sig)">−Xc</text>
+  <text x="424" y="109" font-family="var(--mono)" font-size="11" fill="var(--ink)">θZ</text>
+  <text x="466" y="182" text-anchor="middle" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent-ink)">|Z| = √(R² + Xc²)</text>
+  <line x1="352" y1="194" x2="580" y2="194" stroke="var(--rule)"/>
+  <text x="466" y="214" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--k-ana)">√(VR² + VC²) = Vs</text>
+  <text x="320" y="256" text-anchor="middle" font-family="var(--serif)" font-size="18" fill="var(--ink)">Series impedances add as vectors; VR and VC combine by Pythagoras.</text>
+</svg>

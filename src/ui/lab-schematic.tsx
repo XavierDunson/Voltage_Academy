@@ -5,6 +5,7 @@ import { PowerTriangleSchematic } from "./schematics/ac-power-schematic";
 import { AcNetSchematic } from "./schematics/ac-steady-state-schematic";
 import { AreaCurveSchematic } from "./schematics/accumulation-schematic";
 import { BitGridSchematic } from "./schematics/bits-numbers-schematic";
+import { DesignSpecSchematic } from "./schematics/design-spec-schematic";
 import { OpAmpSchematic } from "./schematics/op-amps-schematic";
 import { SlopeWaveSchematic } from "./schematics/rates-schematic";
 import { RlcResponseSchematic } from "./schematics/rlc-second-order-schematic";
@@ -44,11 +45,19 @@ export function isLabSchematic(kind: SchematicSpec["kind"]): boolean {
     kind === "ac-net" ||
     kind === "power-triangle" ||
     kind === "bit-grid" ||
-    kind === "rlc-response"
+    kind === "rlc-response" ||
+    kind === "design-spec"
   );
 }
 
 export function LabSchematic({ spec }: { spec: SchematicSpec }) {
+  if (spec.kind === "design-spec" && spec.designSpec) {
+    return (
+      <figure className="schematic k5-schematic">
+        <DesignSpecSchematic spec={spec.designSpec} />
+      </figure>
+    );
+  }
   const raw = useId().replace(/:/g, "");
   const marker = `arr-${raw}`;
   const markerSig = `arr-sig-${raw}`;

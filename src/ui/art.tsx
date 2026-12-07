@@ -4,7 +4,8 @@ import { AcArt, AcBadge, isAcArt, type AcArtName } from "./ac-art";
 import { DigitalBlocksArt, DigitalBlocksBadge, isDigitalBlocksArt, type DigitalBlocksArtName } from "./digital-blocks-art";
 import { BooleanGatesArt, BooleanGatesBadge, isBooleanGatesArt, type BooleanGatesArtName } from "./boolean-gates-art";
 import { EmBadge, emLabel, emScene, isEmArt, type EmArtName } from "./em-art";
-import { EquivalentsArt, EquivalentsBadge, isEquivalentsArt, type EquivalentsArtName } from "./equivalents-art";
+import { isEquivalentsArt, EquivalentsArt, EquivalentsBadge, type EquivalentsArtName } from "./equivalents-art";
+import { isFlipFlopsFsmArt, FlipFlopsFsmArt, FlipFlopsFsmBadge, type FlipFlopsFsmArtName } from "./flip-flops-fsm-art";
 import { isKirchhoffArt, KirchhoffArt, KirchhoffBadge, type KirchhoffArtName } from "./kirchhoff-art";
 import { isKmapsArt, KmapsArt, KmapsBadge, type KmapsArtName } from "./kmaps-art";
 import { isLinearSystemsArt, LinearSystemsArt, LinearSystemsBadge, type LinearSystemsArtName } from "./linear-systems-art";
@@ -351,6 +352,7 @@ export function Badge({ id, earned = true }: { id: string; earned?: boolean }) {
   if (id === "equivalents") return <EquivalentsBadge earned={earned} />;
   if (id === "storage") return <StorageBadge earned={earned} />;
   if (id === "ac") return <AcBadge earned={earned} />;
+  if (id === "flip-flops-fsm") return <FlipFlopsFsmBadge earned={earned} />;
   if (id === "boolean-gates") return <BooleanGatesBadge earned={earned} />;
   if (id === "efields" || id === "bfields" || id === "faraday") return <EmBadge id={id} />;
   const chapter = CHAPTERS.find((item) => item.id === id);

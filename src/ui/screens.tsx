@@ -12,6 +12,7 @@ import { Practice } from "./Practice";
 import { Workbench } from "./Workbench";
 import { TriangleTool } from "./TriangleTool";
 import { CircleTools } from "./CircleTools";
+import { FsmLab } from "./FsmLab";
 import { HdlSandbox } from "./HdlSandbox";
 import { EmLab } from "./em-labs";
 import { presentationFor, UNIT_META, unitFor, type UnitId } from "./theme/units";
@@ -590,7 +591,7 @@ export function ProgressPage() {
   const playable = playableLessons();
   const done = playable.filter(({ chapter, lesson }) => progress.lessons.includes(lessonKey(chapter.id, lesson.id))).length;
   const span = Math.max(1, level.next - level.floor);
-  const bands = unitBands();
+  const groups = unitGroups();
   return (
     <div className="page">
       <SectionHead n="01" kicker="Your record" titleAs="h1" title={`Level ${level.level}, ${level.title}`} />
@@ -619,7 +620,7 @@ export function ProgressPage() {
         })}
       </div>
       <h2>By unit</h2>
-      {bands.map((band) => {
+      {groups.map((band) => {
         const cleared = band.chapters.filter((chapter) => {
           const playableInChapter = chapter.lessons.filter((lesson) => lesson.kind === "play");
           return playableInChapter.length > 0 && playableInChapter.every((lesson) => progress.lessons.includes(lessonKey(chapter.id, lesson.id)));
@@ -743,6 +744,17 @@ function unitBands() {
     else bands.push({ unit, chapters: [chapter] });
   }
   return bands;
+}
+
+function unitGroups() {
+  const groups = new Map<UnitId, Chapter[]>();
+  for (const chapter of CHAPTERS) {
+    const unit = unitFor(chapter.id);
+    const list = groups.get(unit);
+    if (list) list.push(chapter);
+    else groups.set(unit, [chapter]);
+  }
+  return [...groups.entries()].map(([unit, chapters]) => ({ unit, chapters }));
 }
 
 function chapterLocked(chapter: Chapter, done: string[]) {

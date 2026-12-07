@@ -2,6 +2,7 @@ import { AC_BOSS_BONUS, AC_FOOTER } from "../../course/chapters/ac";
 import { DIGITAL_BLOCKS_BOSS_BONUS, DIGITAL_BLOCKS_FOOTER } from "../../course/chapters/digital-blocks";
 import { BOOLEAN_GATES_BOSS_BONUS, BOOLEAN_GATES_FOOTER } from "../../course/chapters/boolean-gates";
 import { EQUIVALENTS_BOSS_BONUS, EQUIVALENTS_FOOTER } from "../../course/chapters/equivalents";
+import { FLIP_FLOPS_BOSS_BONUS, FLIP_FLOPS_FOOTER } from "../../course/chapters/flip-flops-fsm";
 import { KIRCHHOFF_BOSS_BONUS, KIRCHHOFF_FOOTER } from "../../course/chapters/kirchhoff";
 import { KMAPS_BOSS_BONUS, KMAPS_FOOTER } from "../../course/chapters/kmaps";
 import { LINEAR_SYSTEMS_BOSS_BONUS, LINEAR_SYSTEMS_FOOTER } from "../../course/chapters/linear-systems";

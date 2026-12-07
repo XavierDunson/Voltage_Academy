@@ -6,6 +6,7 @@ import { electricChapter } from "./chapters/em-fields";
 import { faradayChapter } from "./chapters/em-faraday";
 import { magneticChapter } from "./chapters/em-magnetic";
 import { equivalentsChapter } from "./chapters/equivalents";
+import { flipFlopsFsmChapter } from "./chapters/flip-flops-fsm";
 import { kirchhoffChapter } from "./chapters/kirchhoff";
 import { kmapsChapter } from "./chapters/kmaps";
 import { linearSystemsChapter } from "./chapters/linear-systems";

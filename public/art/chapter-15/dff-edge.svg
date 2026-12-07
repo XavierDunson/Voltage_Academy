@@ -1,0 +1,52 @@
+<svg role="img" aria-label="Rising-edge D flip-flop symbol beside clock, data, and Q waveforms marking setup time, hold time, and clock-to-Q delay" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 136 H600 M40 202 H600 M120 24 V246 M240 24 V246 M360 24 V246 M480 24 V246"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">15</text>
+  </g>
+
+  <!-- DFF symbol on left -->
+  <rect x="98" y="64" width="96" height="128" rx="12" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.8"/>
+  <line x1="70" y1="92" x2="98" y2="92" stroke="var(--ink)" stroke-width="1.8"/>
+  <text x="108" y="96" font-family="var(--mono)" font-size="12" font-weight="600" fill="var(--ink)">D</text>
+  <line x1="70" y1="164" x2="98" y2="164" stroke="var(--accent)" stroke-width="2.2"/>
+  <path d="M98 154 L112 164 L98 174" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  <text x="118" y="168" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--accent-ink)">CLK</text>
+  <line x1="194" y1="92" x2="222" y2="92" stroke="var(--accent)" stroke-width="2.2"/>
+  <text x="176" y="96" text-anchor="end" font-family="var(--mono)" font-size="12" font-weight="600" fill="var(--accent-ink)">Q</text>
+  <line x1="194" y1="164" x2="222" y2="164" stroke="var(--k-sig)" stroke-width="1.8"/>
+  <text x="180" y="168" text-anchor="end" font-family="var(--mono)" font-size="12" fill="var(--k-sig)">Q̄</text>
+
+  <!-- Timing diagram card on right -->
+  <rect x="246" y="44" width="356" height="176" rx="14" fill="var(--paper-hi)" stroke="var(--rule)" stroke-width="1.4"/>
+  <!-- Setup/Hold shaded zone around clock edge x=384 -->
+  <rect x="352" y="54" width="54" height="156" fill="var(--accent-soft)"/>
+  <line x1="384" y1="52" x2="384" y2="212" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="4 3"/>
+
+  <!-- CLK trace -->
+  <text x="260" y="82" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--accent-ink)">CLK</text>
+  <path d="M294 88 H384 V64 H486 V88 H582" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="384" cy="76" r="3.8" fill="var(--accent)"/>
+
+  <!-- D trace -->
+  <text x="260" y="132" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--k-sig)">D</text>
+  <path d="M294 140 H334 L344 114 H424 L434 140 H582" fill="none" stroke="var(--k-sig)" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Q trace -->
+  <text x="260" y="182" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--accent-ink)">Q</text>
+  <path d="M294 190 H412 L422 164 H582" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round"/>
+
+  <!-- Timing labels -->
+  <line x1="348" y1="104" x2="384" y2="104" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="364" y="100" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--ink)">t_su</text>
+  <line x1="384" y1="104" x2="412" y2="104" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="401" y="100" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">t_h</text>
+  <line x1="384" y1="202" x2="418" y2="202" stroke="var(--accent-ink)" stroke-width="1.4"/>
+  <text x="412" y="213" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--accent-ink)">t_CQ</text>
+  <text x="514" y="213" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">T_min = t_CQ + t_comb + t_su</text>
+
+  <text x="320" y="256" text-anchor="middle" font-family="var(--serif)" font-size="18" fill="var(--ink)">An edge-triggered flip-flop samples D only on the rising clock edge.</text>
+</svg>

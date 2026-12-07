@@ -108,6 +108,9 @@ describe("field chapter content", () => {
     const magnetic = CHAPTERS.find((chapter) => chapter.id === "bfields")!;
     const first = electric.lessons[0]!;
     const second = electric.lessons[1]!;
+    const eIdx = ids.indexOf("efields");
+    const prevWithBoss = [...CHAPTERS].slice(0, eIdx).reverse().find((c) => c.lessons.some((l) => l.boss))!;
+    const prevBossKey = lessonKey(prevWithBoss.id, prevWithBoss.lessons.find((l) => l.boss)!.id);
     expect(isLessonOpen(electric, first, [])).toBe(false);
     expect(isLessonOpen(electric, first, ["networks/boss-combo"])).toBe(false);
     expect(isLessonOpen(electric, first, ["kirchhoff/boss-strip"])).toBe(false);

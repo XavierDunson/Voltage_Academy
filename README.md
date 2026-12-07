@@ -24,7 +24,7 @@ npm run dev
 
 ## Add a lesson
 
-Lessons are data in `src/course/catalog.ts`. Path order is the order of the `CHAPTERS` array, which is the knob to turn when a program (UAH's EE sequence is the planned realignment) wants a different map. Progress is stored as `chapterId/lessonId`, so reordering does not wipe XP. Keep lesson ids stable.
+Lessons are data in `src/course/catalog.ts`. Path order is the order of the `CHAPTERS` array, which is the knob to turn when a curriculum alignment wants a different map. Progress is stored as `chapterId/lessonId`, so reordering does not wipe XP. Keep lesson ids stable.
 
 A playable lesson looks like this:
 

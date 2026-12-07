@@ -49,6 +49,11 @@ export type ArtName =
   | "ac-phase"
   | "ac-peak"
   | "ac-scope"
+  | "ff-latches"
+  | "ff-edge"
+  | "ff-counters"
+  | "ff-fsm"
+  | "ff-boss";
   | "digital-mux"
   | "digital-decoder"
   | "digital-adder"

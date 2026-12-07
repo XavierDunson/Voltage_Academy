@@ -16,7 +16,7 @@ The repo-root `ROADMAP.md` is a separate running note of the path. For chapter 9
 
 ## How `main` differs from the plan
 
-`CHAPTERS` order on `main`: 1 Math warm-up, 2 Charge voltage Ohm, 3 Power, 4 Series/parallel, 5 Kirchhoff, 6 Linear systems, 7 Thévenin and Norton, 8 Capacitors and the exponential, 9 Sine waves (partial on the path), 10 Phasors (partial), 11 Calculus preview (outline), then 35 Electric fields, 36 Magnetic fields, 37 Changing fields. There is no chapter 12–34 on the path.
+`CHAPTERS` order on `main`: 1 Math warm-up, 2 Charge voltage Ohm, 3 Power, 4 Series/parallel, 5 Kirchhoff, 6 Linear systems, 7 Thévenin and Norton, 8 Capacitors and the exponential, 9 Sine waves (mounted playable), 10 Phasors (partial), 11 Calculus preview (outline), 15 Flip-flops and state machines (built on branch `antigravity/ch15-flip-flops-fsm`), then 35 Electric fields, 36 Magnetic fields, 37 Changing fields.
 
 Against [ROADMAP.md](ROADMAP.md):
 
@@ -35,7 +35,7 @@ Against [ROADMAP.md](ROADMAP.md):
 | Plan # | Title | State |
 |---|---|---|
 | 1 | Power-Up: Units, Prefixes & Algebra | Live on main as chapter 1 `units` ("Math warm-up"), playable. The triangles lesson lives here too. |
-| 2 | Angles & the Unit Circle | On main as chapter 9 `ac`. Path shows 2 playable lessons and 3 outlines. Full chapter file from merged PR #12 is not mounted. Do not start another. |
+| 2 | Angles & the Unit Circle | On main as chapter 9 `ac`. Mounted playable (5 lessons + boss). |
 | 3 | Triangles & Vectors | Not its own chapter. Tool lesson `units/triangles` is live inside main chapter 1. |
 | 4 | Charge, Current, Voltage, Power & Ohm's Law | Live, split: main chapter 2 `ohm` and chapter 3 `power`. Both playable. |
 | 5 | Kirchhoff's Laws: Series & Parallel | Live, split: main chapter 4 `networks` and chapter 5 `kirchhoff` (merged PR #4). Both playable. |
@@ -84,9 +84,10 @@ Against [ROADMAP.md](ROADMAP.md):
 | 6 | `linear-systems` | Linear systems | Live on main. Merged PR #9. Playable. See the chapter 6 overlap. |
 | 7 | `equivalents` | Thévenin and Norton | Live on main. Merged PR #10. Playable. |
 | 8 | `storage` | Capacitors and the exponential | Live on main. Merged PR #11. Playable. |
-| 9 | `ac` | Sine waves and the unit circle | Partial on the path (2 playable, 3 outline). Merged PR #12 file is not mounted. |
+| 9 | `ac` | Sine waves and the unit circle | Live on main. Merged PR #12 + mount fix. Playable. |
 | 10 | `phasors` | Phasors and impedance | Partial on main (3 playable, 3 outline). Open PR #13. |
 | 11 | `preview` | Calculus preview and devices | Outline only. Open PR #14. |
+| 15 | `flip-flops-fsm` | Flip-flops and state machines | Built on `antigravity/ch15-flip-flops-fsm`. Playable (5 lessons + `FsmLab` + boss). |
 | 14 | `digital-blocks` | Building blocks and a taste of HDL | Open PR (`antigravity/ch14-digital-blocks`). Playable (5 lessons + HDL sandbox + mini-ALU boss). |
 | 12 | `boolean-gates` | Boolean algebra and gates | Playable on branch `antigravity/ch12-boolean-gates` (Unit C, 5 lessons + Gate Keeper boss). |
 | 35 | `efields` | Electric fields and potential | Live on main. Merged PR #3. Playable. |

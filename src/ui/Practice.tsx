@@ -107,7 +107,10 @@ export function Practice({
     const graded = gradeAnswer(
       input,
       expected,
-      gateHints ? { unit: step.unit, abs: toleranceFor(expected, step.abs) } : { unit: step.unit },
+      {
+        unit: step.unit,
+        abs: step.abs !== undefined ? step.abs : step.unit === "deg" ? undefined : toleranceFor(expected),
+      },
       mistakes,
     );
     if (graded.status === "correct") {

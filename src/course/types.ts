@@ -1,0 +1,98 @@
+import type { Rng } from "../lib/rng";
+
+export type ArtName =
+  | "prefixes"
+  | "electrons"
+  | "voltage"
+  | "pipe"
+  | "ohm"
+  | "heat"
+  | "series"
+  | "parallel"
+  | "combo"
+  | "divider"
+  | "kvl"
+  | "thevenin"
+  | "rc"
+  | "sine"
+  | "phasor"
+  | "devices"
+  | "triangle";
+
+export interface SchematicSpec {
+  kind: "series" | "parallel" | "combo";
+  volts: number;
+  resistors: { label: string; ohms: number }[];
+}
+
+export interface NumStep {
+  kind: "number";
+  id: string;
+  prompt: string;
+  unit: string;
+  hints: [string, string, string];
+  solution: string;
+  /** Expression in the generated variables, evaluated for the accepted value. */
+  expect: string;
+  mistakes?: { value: string; message: string }[];
+}
+
+export interface ChoiceStep {
+  kind: "choice";
+  id: string;
+  prompt: string;
+  choices: { id: string; label: string }[];
+  correct: string;
+  hints: [string, string, string];
+  solution: string;
+  wrong: Record<string, string>;
+}
+
+export type Step = NumStep | ChoiceStep;
+
+export interface Problem {
+  id: string;
+  title: string;
+  intro: string;
+  generate: (rng: Rng) => Record<string, number>;
+  schematic?: (vars: Record<string, number>) => SchematicSpec;
+  steps: Step[];
+}
+
+export interface Block {
+  type: "p" | "callout" | "math" | "art";
+  text?: string;
+  tex?: string;
+  title?: string;
+  art?: ArtName;
+}
+
+export type BenchMissionId = "ohm" | "target-current" | "heat" | "combo" | "rc";
+export type ToolId = "triangle" | "unit" | "convert" | "demoivre" | "graph" | "sine" | "rc-preview";
+
+export interface Lesson {
+  id: string;
+  title: string;
+  minutes: number;
+  summary: string;
+  kind: "play" | "outline";
+  boss?: boolean;
+  /** Math tools and the RC preview stay open beside class, before the DC path is finished. */
+  earlyAccess?: boolean;
+  blocks?: Block[];
+  problems?: Problem[];
+  tool?: ToolId;
+  bench?: BenchMissionId;
+  objectives?: string[];
+}
+
+export interface Chapter {
+  id: string;
+  number: number;
+  title: string;
+  blurb: string;
+  college: string;
+  topics: string[];
+  art: ArtName;
+  lessons: Lesson[];
+}

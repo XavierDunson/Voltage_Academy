@@ -1,0 +1,341 @@
+import type { ArtName } from "../course/types";
+
+export function Logo({ size = 28 }: { size?: number }) {
+  return (
+    <svg className="logo" width={size} height={size} viewBox="0 0 48 48" aria-hidden>
+      <rect x="1" y="1" width="46" height="46" rx="12" className="logo-plate" />
+      <path d="M10 34 L24 12 L38 34" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" />
+      <circle cx="24" cy="12" r="2.2" className="node-hot" />
+      <circle cx="10" cy="34" r="2" className="node" />
+      <circle cx="38" cy="34" r="2" className="node" />
+      <path d="M18 24 h4 M26 24 h4" stroke="currentColor" strokeWidth="1.6" />
+    </svg>
+  );
+}
+
+export function Art({ name }: { name: ArtName }) {
+  return (
+    <div className="art-frame" data-art={name}>
+      <svg viewBox="0 0 640 280" role="img" aria-label={label(name)}>
+        <Background />
+        {scene(name)}
+      </svg>
+    </div>
+  );
+}
+
+function label(name: ArtName): string {
+  switch (name) {
+    case "prefixes":
+      return "A scale of powers of ten from micro to mega";
+    case "electrons":
+      return "Charges drifting past a point, which is current";
+    case "voltage":
+      return "A battery raising the energy of each coulomb";
+    case "pipe":
+      return "A narrowed pipe beside the real Ohm's law statement";
+    case "ohm":
+      return "A single loop of a battery and a resistor";
+    case "heat":
+      return "A resistor turning electrical energy into heat";
+    case "series":
+      return "Three resistors in one loop";
+    case "parallel":
+      return "Two resistors sharing both nodes";
+    case "combo":
+      return "A series resistor feeding a parallel pair";
+    case "divider":
+      return "A two-resistor divider";
+    case "kvl":
+      return "A loop with arrows for voltage drops";
+    case "thevenin":
+      return "A network reduced to one source and one resistor";
+    case "rc":
+      return "A charging curve beside a series RC loop";
+    case "sine":
+      return "A unit-circle point drawing a sine wave";
+    case "phasor":
+      return "A phasor arrow and its rectangular components";
+    case "devices":
+      return "A diode, a transistor, and a logic gate sketched as symbols";
+    case "triangle":
+      return "An oblique triangle with sides and opposite angles";
+  }
+}
+
+function Background() {
+  return (
+    <g opacity="0.9">
+      <rect width="640" height="280" rx="18" className="art-bg" />
+      {Array.from({ length: 8 }, (_, i) => (
+        <line key={i} x1={40 + i * 80} y1="20" x2={40 + i * 80} y2="260" className="grid-line" />
+      ))}
+    </g>
+  );
+}
+
+function scene(name: ArtName) {
+  switch (name) {
+    case "prefixes":
+      return (
+        <g>
+          {["µ", "m", "1", "k", "M"].map((tick, i) => (
+            <g key={tick} transform={`translate(${80 + i * 110} 150)`}>
+              <line x1="0" y1="0" x2="90" y2="0" className="trace" />
+              <circle cx="0" cy="0" r={8 + i} className={i === 2 ? "node-hot" : "node"} />
+              <text y="36" textAnchor="middle" className="art-label">
+                {tick}
+              </text>
+              <text y="-22" textAnchor="middle" className="art-faint">
+                {["10⁻⁶", "10⁻³", "10⁰", "10³", "10⁶"][i]}
+              </text>
+            </g>
+          ))}
+        </g>
+      );
+    case "electrons":
+      return (
+        <g>
+          <path d="M40 150 H600" className="trace" />
+          {[70, 120, 180, 250, 330, 420, 500, 560].map((x, i) => (
+            <circle key={x} cx={x} cy={150} r="7" className={i % 2 ? "node-hot electron" : "node electron"} style={{ animationDelay: `${i * 0.15}s` }} />
+          ))}
+          <text x="320" y="210" textAnchor="middle" className="art-label">
+            charge past this point, per second
+          </text>
+          <path d="M300 110 v40 M292 142 l8 12 8-12" className="trace" />
+        </g>
+      );
+    case "voltage":
+      return (
+        <g>
+          <Battery x={90} y={150} />
+          <path d="M150 150 H520" className="trace" />
+          <text x="340" y="120" textAnchor="middle" className="art-label">
+            9 J for each coulomb
+          </text>
+          <text x="340" y="200" textAnchor="middle" className="art-faint">
+            that ratio is 9 volts
+          </text>
+        </g>
+      );
+    case "pipe":
+      return (
+        <g>
+          <path d="M40 120 H180 C220 120 230 90 280 90 H400 C450 90 460 140 500 140 H610" className="pipe" fill="none" />
+          <path d="M40 180 H180 C220 180 230 200 280 200 H400 C450 200 460 170 500 170 H610" className="pipe" fill="none" />
+          <text x="320" y="250" textAnchor="middle" className="art-faint">
+            a sketch. The law is still V = IR
+          </text>
+        </g>
+      );
+    case "ohm":
+      return (
+        <g>
+          <Battery x={80} y={160} />
+          <path d="M140 160 H230" className="trace" />
+          <Resistor x={230} y={160} />
+          <path d="M360 160 H520 V70 H140 V160" className="trace" />
+          <text x="295" y="140" textAnchor="middle" className="art-label">
+            I = V / R
+          </text>
+        </g>
+      );
+    case "heat":
+      return (
+        <g>
+          <Resistor x={250} y={150} />
+          {[0, 1, 2, 3, 4].map((i) => (
+            <path key={i} d={`M${270 + i * 18} 110 q6 -18 12 0`} className="heat" />
+          ))}
+          <text x="320" y="230" textAnchor="middle" className="art-label">
+            P = I²R, all of it heat
+          </text>
+        </g>
+      );
+    case "series":
+      return (
+        <g>
+          <Battery x={50} y={170} />
+          <path d="M110 170 H160" className="trace" />
+          <Resistor x={160} y={170} label="R1" />
+          <Resistor x={300} y={170} label="R2" />
+          <Resistor x={440} y={170} label="R3" />
+          <path d="M570 170 H600 V60 H110 V170" className="trace" />
+        </g>
+      );
+    case "parallel":
+      return (
+        <g>
+          <Battery x={60} y={150} />
+          <path d="M120 150 H200 V70 H520 V230 H200 V150" className="trace" />
+          <Resistor x={250} y={70} label="R1" />
+          <Resistor x={250} y={230} label="R2" />
+        </g>
+      );
+    case "combo":
+      return (
+        <g>
+          <Battery x={40} y={150} />
+          <path d="M100 150 H150" className="trace" />
+          <Resistor x={150} y={150} label="Rs" />
+          <path d="M280 150 H340 V70 H540 V230 H340 V150" className="trace" />
+          <Resistor x={360} y={70} label="Ra" />
+          <Resistor x={360} y={230} label="Rb" />
+          <text x="450" y="150" textAnchor="middle" className="art-faint">
+            pair first
+          </text>
+        </g>
+      );
+    case "divider":
+      return (
+        <g>
+          <Battery x={70} y={180} />
+          <path d="M130 180 H200 V80 H480 V180 H200" className="trace" />
+          <Resistor x={230} y={80} label="R1" />
+          <path d="M400 80 V180" className="trace-dim" />
+          <Resistor x={230} y={180} label="R2" />
+          <text x="500" y="130" className="art-label">
+            Vout
+          </text>
+        </g>
+      );
+    case "kvl":
+      return (
+        <g>
+          <rect x="140" y="50" width="360" height="170" rx="16" className="trace" fill="none" />
+          <text x="320" y="145" textAnchor="middle" className="art-label">
+            ΣV = 0 around the loop
+          </text>
+        </g>
+      );
+    case "thevenin":
+      return (
+        <g>
+          <rect x="60" y="70" width="180" height="140" rx="12" className="trace" fill="none" />
+          <text x="150" y="145" textAnchor="middle" className="art-faint">
+            the rest
+          </text>
+          <path d="M240 140 H300" className="trace" />
+          <text x="400" y="80" textAnchor="middle" className="art-label">
+            Vth
+          </text>
+          <Battery x={340} y={150} />
+          <Resistor x={430} y={150} label="Rth" />
+        </g>
+      );
+    case "rc":
+      return (
+        <g>
+          <path d="M40 200 C 120 200 140 70 240 70 H300" className="trace-hot" fill="none" />
+          <path d="M40 200 H300" className="trace-dim" />
+          <text x="160" y="50" className="art-faint">
+            1 − e^(−t/RC)
+          </text>
+          <Battery x={360} y={170} />
+          <Resistor x={450} y={100} label="R" />
+          <path d="M500 170 v-30 M480 150 h40" className="trace" />
+        </g>
+      );
+    case "sine":
+      return (
+        <g>
+          <circle cx="150" cy="150" r="80" className="trace" fill="none" />
+          <line x1="70" y1="150" x2="230" y2="150" className="trace-dim" />
+          <line x1="150" y1="70" x2="150" y2="230" className="trace-dim" />
+          <line x1="150" y1="150" x2="206" y2="94" className="trace-hot" />
+          <circle cx="206" cy="94" r="5" className="node-hot" />
+          <path d="M260 150 C 300 150 300 70 340 70 C 380 70 380 230 420 230 C 460 230 460 150 520 150" className="trace" fill="none" />
+        </g>
+      );
+    case "phasor":
+      return (
+        <g>
+          <line x1="120" y1="200" x2="420" y2="200" className="trace-dim" />
+          <line x1="120" y1="200" x2="120" y2="40" className="trace-dim" />
+          <line x1="120" y1="200" x2="360" y2="80" className="trace-hot" />
+          <line x1="360" y1="80" x2="360" y2="200" className="trace" strokeDasharray="4 4" />
+          <line x1="120" y1="200" x2="360" y2="200" className="trace" />
+          <text x="240" y="230" textAnchor="middle" className="art-faint">
+            a + bi
+          </text>
+        </g>
+      );
+    case "devices":
+      return (
+        <g>
+          <path d="M80 150 h40 l20 -28 v56 l20 -28 h40" className="trace" fill="none" />
+          <text x="140" y="210" textAnchor="middle" className="art-faint">
+            diode
+          </text>
+          <path d="M300 90 v120 M300 130 h50 M300 110 l40 -20 M300 150 l40 20" className="trace" fill="none" />
+          <text x="330" y="230" textAnchor="middle" className="art-faint">
+            transistor
+          </text>
+          <path d="M470 110 h40 l30 40 l-30 40 h-40 v-80" className="trace" fill="none" />
+          <text x="510" y="230" textAnchor="middle" className="art-faint">
+            gate
+          </text>
+        </g>
+      );
+    case "triangle":
+      return (
+        <g>
+          <path d="M120 210 L420 210 L250 60 Z" className="trace" fill="none" />
+          <text x="270" y="200" textAnchor="middle" className="art-label">
+            c
+          </text>
+          <text x="160" y="130" className="art-label">
+            b
+          </text>
+          <text x="350" y="130" className="art-label">
+            a
+          </text>
+          <text x="140" y="230" className="art-faint">
+            A
+          </text>
+          <text x="430" y="230" className="art-faint">
+            B
+          </text>
+          <text x="250" y="48" textAnchor="middle" className="art-faint">
+            C
+          </text>
+        </g>
+      );
+  }
+}
+
+export function Battery({ x, y }: { x: number; y: number }) {
+  return (
+    <g transform={`translate(${x} ${y})`} className="trace">
+      <line x1="0" y1="-22" x2="0" y2="22" strokeWidth="3" />
+      <line x1="14" y1="-12" x2="14" y2="12" strokeWidth="1.6" />
+    </g>
+  );
+}
+
+export function Resistor({ x, y, label }: { x: number; y: number; label?: string }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <path d="M0 0 h16 l8 -14 16 28 16 -28 16 28 16 -28 8 14 h16" className="trace" fill="none" />
+      {label ? (
+        <text x="56" y="-22" textAnchor="middle" className="art-faint">
+          {label}
+        </text>
+      ) : null}
+    </g>
+  );
+}
+
+export function Badge({ id }: { id: string }) {
+  const glyph = id.includes("units") ? "k" : id.includes("ohm") ? "Ω" : id.includes("power") ? "W" : id.includes("networks") ? "∥" : "τ";
+  return (
+    <svg className="badge" viewBox="0 0 72 72" aria-hidden>
+      <circle cx="36" cy="36" r="30" className="badge-ring" />
+      <circle cx="36" cy="36" r="22" className="badge-core" />
+      <text x="36" y="42" textAnchor="middle" className="badge-glyph">
+        {glyph}
+      </text>
+    </svg>
+  );
+}

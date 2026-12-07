@@ -174,3 +174,9 @@ input, select {
 @media (prefers-reduced-motion: reduce) {
   .electron, .wire.live { animation: none; }
 }
+
+.stars { letter-spacing: 0.14em; color: var(--copper); margin: 0.2rem 0 0.4rem; font-size: 1.05rem; }
+.notebook .stars { color: #a8642a; }
+.companion-foot { color: var(--muted); font-size: 0.92rem; margin: 0.4rem 0 0; }
+.badge-inline { display: inline-flex; align-items: center; gap: 0.55rem; margin-top: 0.35rem; }
+.badge-award { display: flex; gap: 1rem; align-items: center; margin-top: 1.2rem; }

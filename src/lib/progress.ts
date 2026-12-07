@@ -150,6 +150,19 @@ export function xpForHints(hints: number, revealed: boolean): number {
   return 6;
 }
 
+/** Stars are the same ladder as XP: 3, then 2, then 1. Opening the solution spends them. */
+export function starsForHints(hints: number, revealed: boolean): 0 | 1 | 2 | 3 {
+  if (revealed) return 0;
+  if (hints <= 0) return 3;
+  if (hints === 1) return 2;
+  return 1;
+}
+
+/** The worked solution stays shut until the learner has tried the step. */
+export function revealAllowed(attempts: number): boolean {
+  return attempts >= 1;
+}
+
 export function localDay(date = new Date()): string {
   const shifted = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
   return shifted.toISOString().slice(0, 10);

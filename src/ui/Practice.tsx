@@ -1,9 +1,9 @@
 import { useMemo, useState, type FormEvent } from "react";
 import type { ChoiceStep, Problem } from "../course/types";
-import { gradeAnswer } from "../lib/answers";
+import { gradeAnswer, toleranceFor } from "../lib/answers";
 import { evalWithVars } from "../lib/expr";
 import { fill } from "../lib/format";
-import { progressStore, xpForHints } from "../lib/progress";
+import { progressStore, revealAllowed, starsForHints, xpForHints } from "../lib/progress";
 import { freshSeed, makeRng } from "../lib/rng";
 import { Rich } from "./math";
 import { Schematic } from "./schematic";
@@ -21,6 +21,7 @@ export function Practice({
   const [problemIndex, setProblemIndex] = useState(0);
   const [stepIndex, setStepIndex] = useState(0);
   const [hints, setHints] = useState(0);
+  const [attempts, setAttempts] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [voided, setVoided] = useState(false);
   const [bank, setBank] = useState(0);
@@ -36,6 +37,7 @@ export function Practice({
 
   function resetStep() {
     setHints(0);
+    setAttempts(0);
     setRevealed(false);
     setInput("");
     setFeedback(null);
@@ -71,6 +73,7 @@ export function Practice({
   function submitNumber(event: FormEvent) {
     event.preventDefault();
     if (step.kind !== "number") return;
+    setAttempts((count) => count + 1);
     let expected = 0;
     let mistakes: { value: number; message: string }[] = [];
     try {
@@ -84,7 +87,7 @@ export function Practice({
       setTone("wrong");
       return;
     }
-    const graded = gradeAnswer(input, expected, { unit: step.unit }, mistakes);
+    const graded = gradeAnswer(input, expected, { unit: step.unit, abs: toleranceFor(expected, step.abs) }, mistakes);
     if (graded.status === "correct") {
       setFeedback("That's the one.");
       setTone("good");
@@ -96,6 +99,7 @@ export function Practice({
   }
 
   function choose(choice: ChoiceStep, id: string) {
+    setAttempts((count) => count + 1);
     if (id === choice.correct) {
       setFeedback("That's the one.");
       setTone("good");
@@ -113,12 +117,15 @@ export function Practice({
   }
 
   function showSolution() {
+    if (!revealAllowed(attempts)) return;
     setRevealed(true);
     setVoided(true);
     progressStore.noteReveal();
-    setFeedback("Solution's open. This problem won't pay XP. You can still continue, or take new numbers and solve it yourself.");
+    setFeedback("Solution's open. That spends the stars for this problem, so it pays no XP. You can still continue, or take new numbers and solve it yourself.");
     setTone("wrong");
   }
+
+  const stars = starsForHints(hints, revealed);
 
   if (cleared) {
     return (
@@ -151,6 +158,10 @@ export function Practice({
           {problem.title} · step {stepIndex + 1} of {problem.steps.length}
         </p>
         <h3>{problem.title}</h3>
+        <p className="stars" aria-label={`${stars} of 3 stars`}>
+          {"★".repeat(stars)}
+          {"☆".repeat(3 - stars)}
+        </p>
         <Rich text={fill(problem.intro, vars)} />
       </header>
       {schematic ? <Schematic spec={schematic} /> : null}
@@ -185,7 +196,7 @@ export function Practice({
         <button type="button" className="btn ghost" onClick={openHint} disabled={hints >= 3}>
           Hint {Math.min(hints + 1, 3)}
         </button>
-        <button type="button" className="btn danger-quiet" onClick={showSolution}>
+        <button type="button" className="btn danger-quiet" onClick={showSolution} disabled={!revealAllowed(attempts)}>
           Show me the solution
         </button>
         <button
@@ -212,7 +223,7 @@ export function Practice({
           ))}
         </ol>
       ) : (
-        <p className="hint-note">Hints narrow it down. The first is how to think, the second names the rule, the third sets up the arithmetic. Each one pays less XP.</p>
+        <p className="hint-note">Hints narrow it down: how to think, which rule, then the setup. Each one lowers the stars. Show me stays shut until you try an answer, and opening it spends the stars left on this problem.</p>
       )}
       {revealed ? (
         <div className="solution">

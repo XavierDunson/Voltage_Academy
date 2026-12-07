@@ -1,4 +1,5 @@
 import type { ArtName } from "../course/types";
+import { EmBadge, emLabel, emScene } from "./em-art";
 
 export function Logo({ size = 28 }: { size?: number }) {
   return (
@@ -14,6 +15,16 @@ export function Logo({ size = 28 }: { size?: number }) {
 }
 
 export function Art({ name }: { name: ArtName }) {
+  const picture = emScene(name);
+  if (picture) {
+    return (
+      <div className="art-frame em-scope" data-unit="I" data-art={name}>
+        <svg viewBox="0 0 640 280" role="img" aria-label={emLabel(name)}>
+          {picture}
+        </svg>
+      </div>
+    );
+  }
   return (
     <div className="art-frame" data-art={name}>
       <svg viewBox="0 0 640 280" role="img" aria-label={label(name)}>
@@ -60,6 +71,8 @@ function label(name: ArtName): string {
       return "A diode, a transistor, and a logic gate sketched as symbols";
     case "triangle":
       return "An oblique triangle with sides and opposite angles";
+    default:
+      return emLabel(name);
   }
 }
 
@@ -302,6 +315,8 @@ function scene(name: ArtName) {
           </text>
         </g>
       );
+    default:
+      return null;
   }
 }
 
@@ -328,6 +343,7 @@ export function Resistor({ x, y, label }: { x: number; y: number; label?: string
 }
 
 export function Badge({ id }: { id: string }) {
+  if (id === "efields" || id === "bfields" || id === "faraday") return <EmBadge id={id} />;
   const glyph = id.includes("units") ? "k" : id.includes("ohm") ? "Ω" : id.includes("power") ? "W" : id.includes("networks") ? "∥" : "τ";
   return (
     <svg className="badge" viewBox="0 0 72 72" aria-hidden>

@@ -17,7 +17,18 @@ export type ArtName =
   | "sine"
   | "phasor"
   | "devices"
-  | "triangle";
+  | "triangle"
+  | "efield"
+  | "coulomb"
+  | "plates"
+  | "bfield"
+  | "wire"
+  | "solenoid"
+  | "faraday"
+  | "flux"
+  | "maxwell";
+
+export type EmViz = "charges" | "potential" | "wire" | "generator";
 
 export interface SchematicSpec {
   kind: "series" | "parallel" | "combo";
@@ -34,6 +45,8 @@ export interface NumStep {
   solution: string;
   /** Expression in the generated variables, evaluated for the accepted value. */
   expect: string;
+  /** Optional absolute tolerance passed to the grader. Omit to use the shared default. */
+  abs?: number;
   mistakes?: { value: string; message: string }[];
 }
 
@@ -83,6 +96,8 @@ export interface Lesson {
   problems?: Problem[];
   tool?: ToolId;
   bench?: BenchMissionId;
+  /** Interactive field picture. Used in place of the circuit bench for the field chapters. */
+  viz?: EmViz;
   objectives?: string[];
 }
 
@@ -94,5 +109,7 @@ export interface Chapter {
   college: string;
   topics: string[];
   art: ArtName;
+  /** Short name on the badge awarded by the boss. */
+  badge?: string;
   lessons: Lesson[];
 }

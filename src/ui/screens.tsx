@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { NavLink, Link, useParams } from "react-router-dom";
 import { CHAPTERS, findLesson, isLessonOpen, lessonKey, lockHint, playableLessons } from "../course/catalog";
+import { COMPANION_LINE, emPreviewActive } from "../course/preview";
 import type { ToolId } from "../course/types";
 import { levelFor, progressStore } from "../lib/progress";
 import { useProgress } from "./progress-hook";
@@ -10,6 +11,8 @@ import { Practice } from "./Practice";
 import { Workbench } from "./Workbench";
 import { TriangleTool } from "./TriangleTool";
 import { CircleTools } from "./CircleTools";
+import { EmLab } from "./em-labs";
+import { unitFor } from "./theme/units";
 
 export function Layout({ children }: { children: ReactNode }) {
   const progress = useProgress();
@@ -109,8 +112,16 @@ export function PathPage() {
       <header className="page-head">
         <p className="kicker">The path</p>
         <h1>Chapters in the order a first circuits course usually meets them.</h1>
-        <p>Chapters 1–4 are built. You play them in order: each lesson opens the next, and the boss opens the next chapter. Later chapters are outlines you can read now. The order is one list, so a program can restack it.</p>
+        <p>
+          Chapters 1–4 are built, and so are the field chapters at the end of the path. You play a chapter in order: each lesson opens the next, and the boss opens the next chapter that has one. Outlines in between can be read now. The order is one list, so a program can restack it.
+        </p>
       </header>
+      {emPreviewActive() ? (
+        <div className="callout">
+          <h2>Preview is on</h2>
+          <p>The electricity and magnetism chapters are unlocked in this browser. Everyone else still follows the bosses.</p>
+        </div>
+      ) : null}
       {!progress.introSeen ? (
         <div className="callout">
           <h2>How a lesson works</h2>
@@ -131,7 +142,12 @@ export function PathPage() {
                 </p>
                 <h2>{chapter.title}</h2>
                 <p>{chapter.blurb}</p>
-                {progress.badges.includes(chapter.id) ? <Badge id={chapter.id} /> : null}
+                {progress.badges.includes(chapter.id) ? (
+                  <span className="badge-inline">
+                    <Badge id={chapter.id} />
+                    {chapter.badge ? <span>{chapter.badge}</span> : null}
+                  </span>
+                ) : null}
               </div>
             </div>
             <ol className="lessons">
@@ -234,13 +250,25 @@ export function LessonPage() {
             <p>The steps aren't built yet. The place on the path is, so the map of the course is honest.</p>
           </div>
         ) : null}
+        {lesson.viz ? <EmLab viz={lesson.viz} /> : null}
         {lesson.tool ? <ToolSlot tool={lesson.tool} onSolved={() => setToolDone(true)} /> : null}
         {lesson.problems ? (
           <Practice lessonKey={lessonKey(chapter.id, lesson.id)} problems={lesson.problems} onClear={() => setProblemsDone(true)} />
         ) : null}
         {lesson.bench ? <Workbench missionId={lesson.bench} onPass={() => setBenchDone(true)} /> : null}
+        {lesson.boss && (stored || problemsDone) ? (
+          <section className={unitFor(chapter.id) === "I" ? "badge-award em-scope" : "badge-award"} data-unit={unitFor(chapter.id)} aria-label="Chapter badge">
+            <Badge id={chapter.id} />
+            <div>
+              <p className="kicker">Chapter badge</p>
+              <h2>{chapter.badge ?? chapter.title}</h2>
+              <p>Saved with the progress on this browser. New numbers on the boss still pay XP. The badge stays.</p>
+            </div>
+          </section>
+        ) : null}
         {stored ? <p className="feedback good">This lesson is on your record. New numbers are still worth XP.</p> : null}
       </div>
+      <p className="companion-foot">{COMPANION_LINE}</p>
     </article>
   );
 }
@@ -284,7 +312,7 @@ export function ProgressPage() {
         {CHAPTERS.filter((chapter) => progress.badges.includes(chapter.id)).map((chapter) => (
           <figure key={chapter.id}>
             <Badge id={chapter.id} />
-            <figcaption>{chapter.title}</figcaption>
+            <figcaption>{chapter.badge ?? chapter.title}</figcaption>
           </figure>
         ))}
         {progress.badges.length === 0 ? <p>Boss badges show up here after a chapter is cleared without skipping the boss.</p> : null}
@@ -298,6 +326,28 @@ export function ProgressPage() {
       >
         Reset this browser's progress
       </button>
+    </div>
+  );
+}
+
+export function PreviewGate() {
+  useEffect(() => {
+    try {
+      window.localStorage.setItem("voltage-academy-preview", "em");
+    } catch {
+      /* private mode */
+    }
+  }, []);
+  return (
+    <div className="page">
+      <header className="page-head">
+        <p className="kicker">Preview</p>
+        <h1>The field chapters are unlocked on this browser.</h1>
+        <p>Lessons still remember what you've finished. This switch only skips the earlier bosses so the electricity and magnetism path can be walked on its own. It isn't linked from the menu.</p>
+      </header>
+      <Link className="btn primary" to="/path">
+        Open the path
+      </Link>
     </div>
   );
 }
@@ -332,7 +382,7 @@ export function AboutPage() {
           ))}
         </tbody>
       </table>
-      <p>Chapter order is the array in <code>src/course/catalog.ts</code>. A later pass can restack it for a specific program, including UAH's EE sequence, without renaming lessons or wiping saved progress.</p>
+      <p>Chapter order is the array in <code>src/course/catalog.ts</code>. A later pass can restack it for a program's sequence without renaming lessons or wiping saved progress.</p>
     </div>
   );
 }

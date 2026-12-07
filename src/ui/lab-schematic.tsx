@@ -1,6 +1,7 @@
 import { useId } from "react";
 import type { SchematicSpec, ScopeSpec } from "../course/types";
 import { formatNum, formatQty } from "../lib/format";
+import { PowerTriangleSchematic } from "./schematics/ac-power-schematic";
 import { AcNetSchematic } from "./schematics/ac-steady-state-schematic";
 import { AreaCurveSchematic } from "./schematics/accumulation-schematic";
 import { OpAmpSchematic } from "./schematics/op-amps-schematic";
@@ -38,7 +39,8 @@ export function isLabSchematic(kind: SchematicSpec["kind"]): boolean {
     kind === "area-curve" ||
     kind === "superposition-mix" ||
     kind === "opamp" ||
-    kind === "ac-net"
+    kind === "ac-net" ||
+    kind === "power-triangle"
   );
 }
 
@@ -80,6 +82,9 @@ export function LabSchematic({ spec }: { spec: SchematicSpec }) {
         ) : null}
         {spec.kind === "opamp" && spec.opAmp ? <OpAmpSchematic spec={spec.opAmp} /> : null}
         {spec.kind === "ac-net" && spec.acNet ? <AcNetSchematic spec={spec.acNet} /> : null}
+        {spec.kind === "power-triangle" && spec.powerTriangle ? (
+          <PowerTriangleSchematic spec={spec.powerTriangle} />
+        ) : null}
       </svg>
     </figure>
   );

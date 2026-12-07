@@ -1,4 +1,5 @@
 import { AC_BOSS_BONUS, AC_FOOTER } from "../../course/chapters/ac";
+import { AC_POWER_BOSS_BONUS, AC_POWER_FOOTER } from "../../course/chapters/ac-power";
 import { AC_STEADY_BOSS_BONUS, AC_STEADY_FOOTER } from "../../course/chapters/ac-steady-state";
 import { ACCUMULATION_BOSS_BONUS, ACCUMULATION_FOOTER } from "../../course/chapters/accumulation";
 import { EQUIVALENTS_BOSS_BONUS, EQUIVALENTS_FOOTER } from "../../course/chapters/equivalents";
@@ -43,6 +44,7 @@ const UNITS: Record<string, UnitId> = {
   accumulation: "D",
   "op-amps": "B",
   "ac-steady-state": "E",
+  "ac-power": "E",
   efields: "I",
   bfields: "I",
   faraday: "I",
@@ -329,6 +331,36 @@ const PRESENTATION: Record<string, ChapterPresentation> = {
         links: [
           { to: "/learn/kirchhoff/voltage-divider", label: "voltage divider" },
           { to: "/learn/equivalents/rth-sources-off", label: "sources-off Thévenin equivalents" },
+        ],
+      },
+    },
+  },
+  "ac-power": {
+    gateSolution: true,
+    bossBonus: AC_POWER_BOSS_BONUS,
+    footer: AC_POWER_FOOTER,
+    badgeTitle: "Power Factor",
+    bossNote: "Feeder reactive demand cancelled, capacitor bank sized, and reduced line current verified. Boss bonus added and Power Factor unlocked.",
+    asides: {
+      "instantaneous-average-power": {
+        lead: "Builds on sine phase shift and RMS heating value from:",
+        links: [
+          { to: "/learn/ac/phase-shift", label: "phase as a head start" },
+          { to: "/learn/ac/average-peak", label: "average, peak, and RMS" },
+        ],
+      },
+      "power-factor-triangle": {
+        lead: "Uses the right-triangle and phasor geometry from:",
+        links: [
+          { to: "/learn/ac/unit-circle", label: "unit circle coordinates" },
+          { to: "/learn/ac-power/rms-complex-power", label: "complex power S = P + jQ" },
+        ],
+      },
+      "pf-correction": {
+        lead: "Extends DC maximum power transfer into AC impedance:",
+        links: [
+          { to: "/learn/equivalents/voc-open-circuit", label: "Thévenin equivalents" },
+          { to: "/learn/ac-power/power-factor-triangle", label: "power factor & triangle" },
         ],
       },
     },

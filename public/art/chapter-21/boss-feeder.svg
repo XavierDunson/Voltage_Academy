@@ -1,0 +1,52 @@
+<svg role="img" aria-label="Workshop AC feeder supplying a motor load and a parallel capacitor bank beside a four-step power-budget card" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M160 24 V256 M320 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">21</text>
+  </g>
+  <!-- Left card: Workshop AC feeder supplying motor + capacitor bank -->
+  <rect x="42" y="62" width="340" height="168" rx="16" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="212" y="80" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink-3)">WORKSHOP AC FEEDER</text>
+  <!-- Feeder AC source with label clear to the left -->
+  <circle cx="106" cy="144" r="18" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/>
+  <path d="M96 144 Q101 136 106 144 T116 144" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round"/>
+  <text x="82" y="140" text-anchor="end" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--ink)">Vrms</text>
+  <text x="82" y="154" text-anchor="end" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">∠0°</text>
+  <!-- Feeder busbars -->
+  <path d="M106 126 V102 H332 V122" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+  <path d="M106 162 V188 H332 V168" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+  <!-- Feeder line current meter/arrow -->
+  <rect x="132" y="91" width="56" height="22" rx="6" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="1.4"/>
+  <text x="160" y="106" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--accent-ink)">I_line</text>
+  <path d="M194 102 H208" stroke="var(--accent)" stroke-width="2.2"/>
+  <polygon points="205,98 213,102 205,106" fill="var(--accent)"/>
+  <!-- Capacitor bank branch at x = 232 with labels clear to the right -->
+  <circle cx="232" cy="102" r="3.4" fill="var(--accent)"/>
+  <circle cx="232" cy="188" r="3.4" fill="var(--accent)"/>
+  <line x1="232" y1="102" x2="232" y2="138" stroke="var(--accent)" stroke-width="1.8"/>
+  <line x1="218" y1="138" x2="246" y2="138" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+  <line x1="218" y1="152" x2="246" y2="152" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+  <line x1="232" y1="152" x2="232" y2="188" stroke="var(--accent)" stroke-width="1.8"/>
+  <text x="252" y="141" text-anchor="start" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--accent-ink)">C bank</text>
+  <text x="252" y="156" text-anchor="start" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--accent-ink)">−Qc</text>
+  <!-- Workshop motor load at x = 332 -->
+  <rect x="298" y="122" width="68" height="46" rx="12" fill="var(--paper)" stroke="var(--k-sig)" stroke-width="1.9"/>
+  <text x="332" y="142" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--k-sig)">MOTOR</text>
+  <text x="332" y="158" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">P, PF_old</text>
+  <!-- Bottom summary formula bar -->
+  <rect x="64" y="198" width="296" height="22" rx="6" fill="var(--paper)" stroke="var(--rule)"/>
+  <text x="212" y="213" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--ink)">Q_new = Q_old − Qc   ·   I_new = |S_new| / Vrms</text>
+  <!-- Right card: 4-step power-budget card -->
+  <rect x="398" y="62" width="202" height="168" rx="16" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="1.6"/>
+  <text x="499" y="82" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">POWER BUDGET</text>
+  <line x1="414" y1="93" x2="584" y2="93" stroke="var(--rule)"/>
+  <text x="414" y="116" font-family="var(--mono)" font-size="10.5" fill="var(--ink)">1. Q_old = P · tan θ₁</text>
+  <text x="414" y="142" font-family="var(--mono)" font-size="10.5" fill="var(--k-sig)">2. Q_new = P · tan θ₂</text>
+  <text x="414" y="168" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">3. Qc = Q_old − Q_new</text>
+  <text x="414" y="194" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--k-pwr)">4. C &amp; I_new = |S₂|/Vrms</text>
+  <text x="414" y="215" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">target PF met, line relieved</text>
+  <text x="320" y="258" text-anchor="middle" font-family="var(--serif)" font-size="18" fill="var(--ink)">Balance the workshop feeder in four steps: old Q, target Q, capacitor Qc, and line I.</text>
+</svg>

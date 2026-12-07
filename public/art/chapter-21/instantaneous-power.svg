@@ -1,0 +1,56 @@
+<svg role="img" aria-label="Voltage v(t), lagging current i(t), and double-frequency instantaneous power p(t) oscillating above and below zero around a positive average power line P" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M160 24 V256 M320 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">21</text>
+  </g>
+  <!-- Left card: v(t), i(t), and 2f power wave p(t) -->
+  <rect x="42" y="62" width="386" height="168" rx="16" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="235" y="80" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink-3)">INSTANTANEOUS POWER p(t) = v(t)·i(t)</text>
+  <!-- Shaded p(t) positive and negative lobes relative to zero -->
+  <path d="M78.0 158.0 L80.7 161.0 L83.3 163.8 L86.0 166.3 L88.7 168.5 L91.3 170.4 L94.0 172.1 L96.7 173.3 L99.3 174.3 L102.0 174.8 L104.7 175.0 L107.3 174.8 L110.0 174.3 L112.7 173.3 L115.3 172.1 L118.0 170.4 L120.7 168.5 L123.3 166.3 L126.0 163.8 L128.7 161.0 L131.3 158.0 Z" fill="var(--k-pwr)" fill-opacity="0.18"/>
+  <path d="M131.3 158.0 L136.7 151.5 L142.0 144.6 L147.3 137.4 L152.7 130.5 L158.0 124.0 L163.3 118.2 L168.7 113.5 L174.0 109.9 L179.3 107.7 L184.7 107.0 L190.0 107.7 L195.3 109.9 L200.7 113.5 L206.0 118.2 L211.3 124.0 L216.7 130.5 L222.0 137.4 L227.3 144.6 L232.7 151.5 L238.0 158.0 Z" fill="var(--accent)" fill-opacity="0.15"/>
+  <path d="M238.0 158.0 L240.7 161.0 L243.3 163.8 L246.0 166.3 L248.7 168.5 L251.3 170.4 L254.0 172.1 L256.7 173.3 L259.3 174.3 L262.0 174.8 L264.7 175.0 L267.3 174.8 L270.0 174.3 L272.7 173.3 L275.3 172.1 L278.0 170.4 L280.7 168.5 L283.3 166.3 L286.0 163.8 L288.7 161.0 L291.3 158.0 Z" fill="var(--k-pwr)" fill-opacity="0.18"/>
+  <path d="M291.3 158.0 L296.7 151.5 L302.0 144.6 L307.3 137.4 L312.7 130.5 L318.0 124.0 L323.3 118.2 L328.7 113.5 L334.0 109.9 L339.3 107.7 L344.7 107.0 L350.0 107.7 L355.3 109.9 L360.7 113.5 L366.0 118.2 L371.3 124.0 L376.7 130.5 L382.0 137.4 L387.3 144.6 L392.7 151.5 L398.0 158.0 Z" fill="var(--accent)" fill-opacity="0.15"/>
+  <!-- Axes -->
+  <line x1="78" y1="100" x2="78" y2="206" stroke="var(--ink)" stroke-opacity="0.55" stroke-width="1.4"/>
+  <line x1="72" y1="158" x2="412" y2="158" stroke="var(--ink)" stroke-opacity="0.65" stroke-width="1.5"/>
+  <text x="68" y="162" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">0</text>
+  <line x1="238" y1="154" x2="238" y2="162" stroke="var(--ink)" stroke-width="1.3"/>
+  <line x1="398" y1="154" x2="398" y2="162" stroke="var(--ink)" stroke-width="1.3"/>
+  <text x="238" y="218" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">T/2</text>
+  <text x="398" y="218" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">T</text>
+  <text x="415" y="162" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">t</text>
+  <!-- Average power line P > 0 -->
+  <line x1="78" y1="141" x2="404" y2="141" stroke="var(--accent-ink)" stroke-width="1.7" stroke-dasharray="5 4"/>
+  <rect x="348" y="128" width="60" height="17" rx="5" fill="var(--paper-hi)" stroke="var(--accent)" stroke-opacity="0.55"/>
+  <text x="378" y="140" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--accent-ink)">P &gt; 0</text>
+  <!-- Voltage v(t) -->
+  <path d="M78.0 158.0 L82.4 154.2 L86.9 150.4 L91.3 146.6 L95.8 143.0 L100.2 139.4 L104.7 136.0 L109.1 132.8 L113.6 129.7 L118.0 126.9 L122.4 124.3 L126.9 122.0 L131.3 119.9 L135.8 118.1 L140.2 116.7 L144.7 115.5 L149.1 114.7 L153.6 114.2 L158.0 114.0 L162.4 114.2 L166.9 114.7 L171.3 115.5 L175.8 116.7 L180.2 118.1 L184.7 119.9 L189.1 122.0 L193.6 124.3 L198.0 126.9 L202.4 129.7 L206.9 132.8 L211.3 136.0 L215.8 139.4 L220.2 143.0 L224.7 146.6 L229.1 150.4 L233.6 154.2 L238.0 158.0 L242.4 161.8 L246.9 165.6 L251.3 169.4 L255.8 173.0 L260.2 176.6 L264.7 180.0 L269.1 183.2 L273.6 186.3 L278.0 189.1 L282.4 191.7 L286.9 194.0 L291.3 196.1 L295.8 197.9 L300.2 199.3 L304.7 200.5 L309.1 201.3 L313.6 201.8 L318.0 202.0 L322.4 201.8 L326.9 201.3 L331.3 200.5 L335.8 199.3 L340.2 197.9 L344.7 196.1 L349.1 194.0 L353.6 191.7 L358.0 189.1 L362.4 186.3 L366.9 183.2 L371.3 180.0 L375.8 176.6 L380.2 173.0 L384.7 169.4 L389.1 165.6 L393.6 161.8 L398.0 158.0" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- Lagging current i(t) -->
+  <path d="M78.0 188.3 L82.4 186.7 L86.9 184.8 L91.3 182.7 L95.8 180.5 L100.2 178.1 L104.7 175.5 L109.1 172.8 L113.6 170.0 L118.0 167.1 L122.4 164.1 L126.9 161.1 L131.3 158.0 L135.8 154.9 L140.2 151.9 L144.7 148.9 L149.1 146.0 L153.6 143.2 L158.0 140.5 L162.4 137.9 L166.9 135.5 L171.3 133.3 L175.8 131.2 L180.2 129.3 L184.7 127.7 L189.1 126.3 L193.6 125.1 L198.0 124.2 L202.4 123.5 L206.9 123.1 L211.3 123.0 L215.8 123.1 L220.2 123.5 L224.7 124.2 L229.1 125.1 L233.6 126.3 L238.0 127.7 L242.4 129.3 L246.9 131.2 L251.3 133.3 L255.8 135.5 L260.2 137.9 L264.7 140.5 L269.1 143.2 L273.6 146.0 L278.0 148.9 L282.4 151.9 L286.9 154.9 L291.3 158.0 L295.8 161.1 L300.2 164.1 L304.7 167.1 L309.1 170.0 L313.6 172.8 L318.0 175.5 L322.4 178.1 L326.9 180.5 L331.3 182.7 L335.8 184.8 L340.2 186.7 L344.7 188.3 L349.1 189.7 L353.6 190.9 L358.0 191.8 L362.4 192.5 L366.9 192.9 L371.3 193.0 L375.8 192.9 L380.2 192.5 L384.7 191.8 L389.1 190.9 L393.6 189.7 L398.0 188.3" fill="none" stroke="var(--k-sig)" stroke-width="1.8" stroke-dasharray="4 3" stroke-linecap="round"/>
+  <!-- Double-frequency power p(t) -->
+  <path d="M78.0 158.0 L82.4 162.9 L86.9 167.0 L91.3 170.4 L95.8 172.9 L100.2 174.5 L104.7 175.0 L109.1 174.5 L113.6 172.9 L118.0 170.4 L122.4 167.0 L126.9 162.9 L131.3 158.0 L135.8 152.6 L140.2 146.9 L144.7 141.0 L149.1 135.1 L153.6 129.4 L158.0 124.0 L162.4 119.1 L166.9 115.0 L171.3 111.6 L175.8 109.1 L180.2 107.5 L184.7 107.0 L189.1 107.5 L193.6 109.1 L198.0 111.6 L202.4 115.0 L206.9 119.1 L211.3 124.0 L215.8 129.4 L220.2 135.1 L224.7 141.0 L229.1 146.9 L233.6 152.6 L238.0 158.0 L242.4 162.9 L246.9 167.0 L251.3 170.4 L255.8 172.9 L260.2 174.5 L264.7 175.0 L269.1 174.5 L273.6 172.9 L278.0 170.4 L282.4 167.0 L286.9 162.9 L291.3 158.0 L295.8 152.6 L300.2 146.9 L304.7 141.0 L309.1 135.1 L313.6 129.4 L318.0 124.0 L322.4 119.1 L326.9 115.0 L331.3 111.6 L335.8 109.1 L340.2 107.5 L344.7 107.0 L349.1 107.5 L353.6 109.1 L358.0 111.6 L362.4 115.0 L366.9 119.1 L371.3 124.0 L375.8 129.4 L380.2 135.1 L384.7 141.0 L389.1 146.9 L393.6 152.6 L398.0 158.0" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- 2f period bracket across two p(t) peaks -->
+  <path d="M184.7 102 V94 H344.7 V102" fill="none" stroke="var(--rule)" stroke-width="1.3"/>
+  <text x="264.7" y="91" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--accent-ink)">T/2 (2f)</text>
+  <text x="104.7" y="191" text-anchor="middle" font-family="var(--mono)" font-size="9" font-weight="600" fill="var(--k-pwr)">p &lt; 0</text>
+  <!-- Right card: Trace legend & average formula -->
+  <rect x="444" y="62" width="156" height="168" rx="16" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="1.6"/>
+  <text x="522" y="82" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">WAVEFORM KEY</text>
+  <line x1="458" y1="93" x2="586" y2="93" stroke="var(--rule)"/>
+  <line x1="458" y1="112" x2="480" y2="112" stroke="var(--ink)" stroke-width="1.8"/>
+  <text x="486" y="116" font-family="var(--mono)" font-size="10.5" fill="var(--ink)">v(t) at f</text>
+  <line x1="458" y1="134" x2="480" y2="134" stroke="var(--k-sig)" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <text x="486" y="138" font-family="var(--mono)" font-size="10.5" fill="var(--k-sig)">i(t) lags θ</text>
+  <line x1="458" y1="156" x2="480" y2="156" stroke="var(--accent)" stroke-width="2.6"/>
+  <text x="486" y="160" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">p(t) at 2f</text>
+  <line x1="458" y1="178" x2="480" y2="178" stroke="var(--accent-ink)" stroke-width="1.7" stroke-dasharray="4 3"/>
+  <text x="486" y="182" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">avg P &gt; 0</text>
+  <line x1="458" y1="194" x2="586" y2="194" stroke="var(--rule)"/>
+  <text x="522" y="212" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-pwr)">p &lt; 0 returns energy</text>
+  <text x="320" y="258" text-anchor="middle" font-family="var(--serif)" font-size="18" fill="var(--ink)">Multiplying v(t) and i(t) creates a 2f power wave centered above zero at P.</text>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" role="img" aria-label="Black-Box Solver badge">
+  <circle cx="36" cy="36" r="34" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.6"/>
+  <circle cx="36" cy="36" r="28" fill="none" stroke="var(--accent)" stroke-width="1.4"/>
+  <!-- Two-terminal box emblem -->
+  <rect x="20" y="22" width="24" height="24" rx="5" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/>
+  <line x1="44" y1="28" x2="52" y2="28" stroke="var(--ink)" stroke-width="1.8"/>
+  <line x1="44" y1="40" x2="52" y2="40" stroke="var(--ink)" stroke-width="1.8"/>
+  <circle cx="54" cy="28" r="2.6" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="1.8"/>
+  <circle cx="54" cy="40" r="2.6" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="1.8"/>
+  <line x1="27" y1="31" x2="37" y2="31" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+  <line x1="27" y1="37" x2="37" y2="37" stroke="var(--k-pwr)" stroke-width="2" stroke-linecap="round"/>
+  <text x="36" y="63" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-size="7" font-weight="600" letter-spacing="0.8">EQUIV</text>
+</svg>

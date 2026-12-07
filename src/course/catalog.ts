@@ -2,6 +2,7 @@ import type { Rng } from "../lib/rng";
 import { electricChapter } from "./chapters/em-fields";
 import { faradayChapter } from "./chapters/em-faraday";
 import { magneticChapter } from "./chapters/em-magnetic";
+import { equivalentsChapter } from "./chapters/equivalents";
 import { kirchhoffChapter } from "./chapters/kirchhoff";
 import { linearSystemsChapter } from "./chapters/linear-systems";
 import { emPreviewUnlocks } from "./preview";
@@ -1354,12 +1355,7 @@ export const CHAPTERS: Chapter[] = [
   },
   kirchhoffChapter,
   linearSystemsChapter,
-  outlineChapter(7, "equivalents", "Thévenin and Norton", "thevenin", "Intro DC circuits, equivalent circuits", ["Thévenin voltage", "Thévenin resistance", "Norton current", "Source transformation"], "Replace everything the load sees with one source and one resistor.", [
-    ["Voltage with the load removed", "Voc is the Thévenin voltage.", "Find it with the divider and KVL tools you already have."],
-    ["Resistance with sources off", "Voltage sources become shorts, current sources become opens.", "Rth from the load's point of view."],
-    ["Norton, the current twin", "IN = Vth/Rth, same R.", "When a current-source picture is the easier one."],
-    ["Boss: a black box", "Measure two load points and rebuild the equivalent.", "Predict a third load without re-solving the inside."],
-  ]),
+  equivalentsChapter,
   {
     id: "storage",
     number: 8,

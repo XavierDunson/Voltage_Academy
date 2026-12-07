@@ -37,7 +37,11 @@ export type ArtName =
   | "two-loops"
   | "solve-pair"
   | "row-matrix"
-  | "two-sources";
+  | "two-sources"
+  | "eq-original"
+  | "eq-voc"
+  | "eq-rth"
+  | "eq-blackbox";
 
 export type EmViz = "charges" | "potential" | "wire" | "generator";
 
@@ -58,9 +62,12 @@ export interface SchematicSpec {
     | "strip"
     | "two-nodes"
     | "two-loops"
-    | "two-sources";
+    | "two-sources"
+    | "thevenin-div"
+    | "current-src";
   volts: number;
   volts2?: number;
+  amps?: number;
   resistors: { label: string; ohms: number }[];
   branches?: SchematicBranch[];
   note?: string;

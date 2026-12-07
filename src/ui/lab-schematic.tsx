@@ -23,7 +23,9 @@ export function isLabSchematic(kind: SchematicSpec["kind"]): boolean {
     kind === "strip" ||
     kind === "two-nodes" ||
     kind === "two-loops" ||
-    kind === "two-sources"
+    kind === "two-sources" ||
+    kind === "thevenin-div" ||
+    kind === "current-src"
   );
 }
 
@@ -51,6 +53,8 @@ export function LabSchematic({ spec }: { spec: SchematicSpec }) {
         {spec.kind === "two-nodes" ? <TwoNodes spec={spec} /> : null}
         {spec.kind === "two-loops" ? <TwoLoops spec={spec} marker={marker} markerSig={markerSig} /> : null}
         {spec.kind === "two-sources" ? <TwoSources spec={spec} marker={marker} /> : null}
+        {spec.kind === "thevenin-div" ? <TheveninDiv spec={spec} /> : null}
+        {spec.kind === "current-src" ? <CurrentSrc spec={spec} /> : null}
       </svg>
     </figure>
   );
@@ -339,6 +343,71 @@ function TwoSources({ spec, marker }: { spec: SchematicSpec; marker: string }) {
         {rightLabel}
       </text>
       <Ground x={320} y={192} />
+    </g>
+  );
+}
+
+function TheveninDiv({ spec }: { spec: SchematicSpec }) {
+  const [r1, r2, r3, rl] = spec.resistors;
+  return (
+    <g>
+      <path d="M96 58 V106 M96 140 V192 H444" fill="none" stroke={INK} strokeWidth="2" />
+      <CellV x={96} y={118} label={formatQty(spec.volts, "V")} />
+      <path d="M96 58 H144" fill="none" stroke={INK} strokeWidth="2" />
+      {r1 ? <Zig x={144} y={58} label={`${r1.label} ${formatQty(r1.ohms, "Ω")}`} /> : null}
+      <path d="M208 58 H274 H324" fill="none" stroke={INK} strokeWidth="2" />
+      <circle cx="274" cy="58" r="4.5" fill={INK} />
+      <path d="M274 58 V94 M274 158 V192" fill="none" stroke={INK} strokeWidth="2" />
+      {r2 ? <ZigV x={274} y={94} label={`${r2.label} ${formatQty(r2.ohms, "Ω")}`} align="left" /> : null}
+      {r3 ? <Zig x={324} y={58} label={`${r3.label} ${formatQty(r3.ohms, "Ω")}`} /> : null}
+      <path d="M388 58 H444" fill="none" stroke={INK} strokeWidth="2" />
+      <circle cx="450" cy="58" r="5.5" fill={PAPER} stroke={ACCENT} strokeWidth="2.2" />
+      <circle cx="450" cy="192" r="5.5" fill={PAPER} stroke={ACCENT} strokeWidth="2.2" />
+      <text x="450" y="42" textAnchor="middle" fill={ACCENT_INK} fontSize="13" fontFamily={MONO}>
+        a
+      </text>
+      <text x="450" y="212" textAnchor="middle" fill={ACCENT_INK} fontSize="13" fontFamily={MONO}>
+        b
+      </text>
+      {rl ? (
+        <g>
+          <path d="M456 58 H536 V94 M536 158 V192 H456" fill="none" stroke={ACCENT} strokeWidth="2" strokeDasharray="5 4" />
+          <ZigV x={536} y={94} label={`${rl.label} ${formatQty(rl.ohms, "Ω")}`} align="right" accent />
+        </g>
+      ) : null}
+      <Ground x={274} y={192} />
+    </g>
+  );
+}
+
+function CurrentSrc({ spec }: { spec: SchematicSpec }) {
+  const [r1, r2, r3] = spec.resistors;
+  return (
+    <g>
+      <path d="M104 58 V100 M104 148 V192 H524" fill="none" stroke={INK} strokeWidth="2" />
+      <circle cx="104" cy="124" r="24" fill={PAPER} stroke={SIG} strokeWidth="2.2" />
+      <path d="M104 138 V110 M97 118 L104 108 L111 118" fill="none" stroke={SIG} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+      <text x="72" y="128" textAnchor="end" fill={SIG} fontSize="13" fontFamily={MONO}>
+        {formatQty(spec.amps ?? 0, "A")}
+      </text>
+      <path d="M104 58 H248 H312" fill="none" stroke={INK} strokeWidth="2" />
+      <circle cx="248" cy="58" r="4.5" fill={INK} />
+      <path d="M248 58 V94 M248 158 V192" fill="none" stroke={INK} strokeWidth="2" />
+      {r1 ? <ZigV x={248} y={94} label={`${r1.label} ${formatQty(r1.ohms, "Ω")}`} align="left" /> : null}
+      {r2 ? <Zig x={312} y={58} label={`${r2.label} ${formatQty(r2.ohms, "Ω")}`} /> : null}
+      <path d="M376 58 H448 H518" fill="none" stroke={INK} strokeWidth="2" />
+      <circle cx="448" cy="58" r="4.5" fill={INK} />
+      <path d="M448 58 V94 M448 158 V192" fill="none" stroke={INK} strokeWidth="2" />
+      {r3 ? <ZigV x={448} y={94} label={`${r3.label} ${formatQty(r3.ohms, "Ω")}`} align="left" /> : null}
+      <circle cx="524" cy="58" r="5.5" fill={PAPER} stroke={ACCENT} strokeWidth="2.2" />
+      <circle cx="524" cy="192" r="5.5" fill={PAPER} stroke={ACCENT} strokeWidth="2.2" />
+      <text x="540" y="62" fill={ACCENT_INK} fontSize="13" fontFamily={MONO}>
+        a
+      </text>
+      <text x="540" y="196" fill={ACCENT_INK} fontSize="13" fontFamily={MONO}>
+        b
+      </text>
+      <Ground x={248} y={192} />
     </g>
   );
 }

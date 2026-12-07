@@ -1,0 +1,88 @@
+<svg role="img" aria-label="Asymmetric p-plus to n step junction showing narrow xp, wide xn, space-charge balance NA xp equals ND xn, beside a semiconductor bar resistance test jig" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 136 H600 M40 202 H600 M120 24 V246 M240 24 V246 M360 24 V246 M480 24 V246"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">25</text>
+  </g>
+
+  <!-- Left card: Asymmetric p+ - n step junction & charge balance -->
+  <rect x="42" y="64" width="334" height="162" rx="16" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="1.6"/>
+  <text x="209" y="83" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">ASYMMETRIC p⁺−n STEP JUNCTION</text>
+
+  <!-- Step junction slab: p+ on left (x=60..162), junction at x=162, wide xn (x=162..314), n neutral (x=314..358) -->
+  <rect x="60" y="88" width="298" height="36" rx="8" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/>
+  <rect x="60" y="88" width="82" height="36" rx="8" fill="var(--k-pwr)" fill-opacity="0.12"/>
+  <rect x="142" y="88" width="172" height="36" fill="var(--accent)" fill-opacity="0.12"/>
+  <rect x="314" y="88" width="44" height="36" rx="8" fill="var(--k-sig)" fill-opacity="0.09"/>
+
+  <!-- Depletion edge lines & junction -->
+  <line x1="142" y1="88" x2="142" y2="202" stroke="var(--k-pwr)" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <line x1="162" y1="86" x2="162" y2="202" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <line x1="314" y1="88" x2="314" y2="202" stroke="var(--k-sig)" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+  <!-- Labels inside slab -->
+  <text x="101" y="104" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--k-pwr)">p⁺</text>
+  <text x="101" y="118" text-anchor="middle" font-family="var(--mono)" font-size="8.5" fill="var(--ink-3)">N_A ≫ N_D</text>
+  <text x="336" y="110" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--k-sig)">n</text>
+
+  <!-- Narrow xp fixed - ions -->
+  <g font-family="var(--mono)" font-size="10.5" font-weight="700" text-anchor="middle" fill="var(--k-pwr)">
+    <text x="152" y="102">−</text>
+    <text x="152" y="118">−</text>
+  </g>
+  <!-- Wide xn fixed + ions -->
+  <g font-family="var(--mono)" font-size="10.5" font-weight="700" text-anchor="middle" fill="var(--k-sig)">
+    <text x="182" y="110">+</text>
+    <text x="218" y="110">+</text>
+    <text x="254" y="110">+</text>
+    <text x="290" y="110">+</text>
+  </g>
+
+  <!-- Dimension arrows for narrow xp and wide xn -->
+  <line x1="142" y1="139" x2="162" y2="139" stroke="var(--k-pwr)" stroke-width="1.8"/>
+  <text x="134" y="142" text-anchor="end" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--k-pwr)">xₚ (narrow)</text>
+  <line x1="164" y1="139" x2="312" y2="139" stroke="var(--k-sig)" stroke-width="1.8"/>
+  <path d="M170 136 L163 139 L170 142 M306 136 L313 139 L306 142" fill="none" stroke="var(--k-sig)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="238" y="152" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--k-sig)">xₙ (wide)</text>
+
+  <!-- Equal space-charge area sketch -->
+  <line x1="60" y1="186" x2="358" y2="186" stroke="var(--rule)" stroke-width="1.2"/>
+  <rect x="142" y="186" width="20" height="17" fill="var(--k-pwr)" fill-opacity="0.22" stroke="var(--k-pwr)" stroke-width="1.3"/>
+  <rect x="162" y="177" width="152" height="9" fill="var(--k-sig)" fill-opacity="0.22" stroke="var(--k-sig)" stroke-width="1.3"/>
+  <text x="136" y="198" text-anchor="end" font-family="var(--mono)" font-size="9" fill="var(--k-pwr)">−qN_A xₚ</text>
+  <text x="238" y="172" text-anchor="middle" font-family="var(--mono)" font-size="9" fill="var(--k-sig)">+qN_D xₙ</text>
+
+  <text x="209" y="218" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">N_A · xₚ = N_D · xₙ  (charge balance)</text>
+
+  <!-- Right card: Bar resistance test jig -->
+  <rect x="390" y="64" width="208" height="162" rx="16" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="494" y="83" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink-3)">BAR TEST JIG</text>
+
+  <!-- Silicon bar under test -->
+  <rect x="434" y="120" width="120" height="32" rx="3" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/>
+  <rect x="427" y="118" width="7" height="36" rx="1.5" fill="var(--ink)"/>
+  <rect x="554" y="118" width="7" height="36" rx="1.5" fill="var(--ink)"/>
+
+  <!-- Current drive loop below -->
+  <path d="M408 136 H427 M561 136 H578" fill="none" stroke="var(--k-sig)" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M417 132 L424 136 L417 140" fill="none" stroke="var(--k-sig)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="406" y="139" text-anchor="end" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-sig)">I</text>
+  <text x="581" y="139" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--ink-3)">A</text>
+
+  <!-- Voltmeter probe across bar -->
+  <path d="M454 120 V102 H482 M506 102 H534 V120" fill="none" stroke="var(--k-pwr)" stroke-width="1.5"/>
+  <circle cx="494" cy="102" r="10" fill="var(--paper-hi)" stroke="var(--k-pwr)" stroke-width="1.6"/>
+  <text x="494" y="105.5" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-pwr)">V</text>
+
+  <!-- Length dimension -->
+  <line x1="434" y1="164" x2="554" y2="164" stroke="var(--rule)" stroke-width="1.4"/>
+  <text x="494" y="176" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">length L · area A</text>
+
+  <text x="494" y="196" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--ink)">ρ = 1 / [q(nμₙ + pμₚ)]</text>
+  <text x="494" y="215" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">R = ρ · L / A = V / I</text>
+
+  <text x="320" y="258" text-anchor="middle" font-family="var(--serif)" font-size="13" fill="var(--ink)">Heavy p⁺ doping pins the depletion edge tight on p⁺ while charge balance stretches xₙ.</text>
+</svg>

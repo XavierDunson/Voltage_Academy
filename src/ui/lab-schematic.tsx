@@ -7,6 +7,7 @@ import { AreaCurveSchematic } from "./schematics/accumulation-schematic";
 import { BitGridSchematic } from "./schematics/bits-numbers-schematic";
 import { DesignSpecSchematic } from "./schematics/design-spec-schematic";
 import { OpAmpSchematic } from "./schematics/op-amps-schematic";
+import { PnJunctionSchematic } from "./schematics/pn-junction-schematic";
 import { SlopeWaveSchematic } from "./schematics/rates-schematic";
 import { RlcResponseSchematic } from "./schematics/rlc-second-order-schematic";
 import { SuperpositionMixSchematic } from "./schematics/superposition-schematic";
@@ -46,7 +47,8 @@ export function isLabSchematic(kind: SchematicSpec["kind"]): boolean {
     kind === "power-triangle" ||
     kind === "bit-grid" ||
     kind === "rlc-response" ||
-    kind === "design-spec"
+    kind === "design-spec" ||
+    kind === "pn-junction"
   );
 }
 
@@ -62,6 +64,13 @@ export function LabSchematic({ spec }: { spec: SchematicSpec }) {
   const marker = `arr-${raw}`;
   const markerSig = `arr-sig-${raw}`;
   const clipId = `scope-clip-${raw}`;
+  if (spec.kind === "pn-junction" && spec.pnJunction) {
+    return (
+      <figure className="schematic k5-schematic">
+        <PnJunctionSchematic spec={spec.pnJunction} />
+      </figure>
+    );
+  }
   const height = spec.kind === "scope" ? 276 : 230;
   return (
     <figure className="schematic k5-schematic">

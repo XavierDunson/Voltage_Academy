@@ -14,6 +14,7 @@ import { LINEAR_SYSTEMS_BOSS_BONUS, LINEAR_SYSTEMS_FOOTER } from "../../course/c
 import { OP_AMPS_BOSS_BONUS, OP_AMPS_FOOTER } from "../../course/chapters/op-amps";
 import { RATES_BOSS_BONUS, RATES_FOOTER } from "../../course/chapters/rates";
 import { RLC_BOSS_BONUS, RLC_FOOTER } from "../../course/chapters/rlc-second-order";
+import { SEMICONDUCTORS_BOSS_BONUS, SEMICONDUCTORS_FOOTER } from "../../course/chapters/semiconductors";
 import { STORAGE_BOSS_BONUS, STORAGE_FOOTER } from "../../course/chapters/storage";
 import { SUPERPOSITION_BOSS_BONUS, SUPERPOSITION_FOOTER } from "../../course/chapters/superposition";
 
@@ -54,6 +55,7 @@ const UNITS: Record<string, UnitId> = {
   "bits-numbers": "C",
   "rlc-second-order": "F",
   "design-mini-project": "F",
+  semiconductors: "G",
   efields: "I",
   bfields: "I",
   faraday: "I",
@@ -461,6 +463,36 @@ const PRESENTATION: Record<string, ChapterPresentation> = {
         links: [
           { to: "/learn/kirchhoff/voltage-divider", label: "voltage divider" },
           { to: "/learn/equivalents/rth-sources-off", label: "Thévenin resistance" },
+        ],
+      },
+    },
+  },
+  semiconductors: {
+    gateSolution: true,
+    bossBonus: SEMICONDUCTORS_BOSS_BONUS,
+    footer: SEMICONDUCTORS_FOOTER,
+    badgeTitle: "Carrier Guide",
+    bossNote: "Doped ballast bar, built-in barrier, and depletion penetration all verified. Boss bonus added and Carrier Guide unlocked.",
+    asides: {
+      "doping-n-p-type": {
+        lead: "Uses scientific-notation powers of ten from:",
+        links: [
+          { to: "/learn/units/scientific", label: "scientific notation" },
+          { to: "/learn/semiconductors/crystals-covalent-bands", label: "intrinsic silicon carriers" },
+        ],
+      },
+      "drift-diffusion": {
+        lead: "Connects carrier drift directly to current and resistance from:",
+        links: [
+          { to: "/learn/ohm/charge", label: "current as charge per second" },
+          { to: "/learn/ohm/ohms-law", label: "Ohm's law" },
+        ],
+      },
+      "pn-junction-equilibrium": {
+        lead: "Uses natural logs and mass-action carrier densities from:",
+        links: [
+          { to: "/learn/accumulation/exp-and-ln", label: "e^x and natural log ln" },
+          { to: "/learn/semiconductors/doping-n-p-type", label: "mass-action doping" },
         ],
       },
     },

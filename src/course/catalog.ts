@@ -10,6 +10,7 @@ import { kirchhoffChapter } from "./chapters/kirchhoff";
 import { linearSystemsChapter } from "./chapters/linear-systems";
 import { ratesChapter } from "./chapters/rates";
 import { storageChapter } from "./chapters/storage";
+import { superpositionChapter } from "./chapters/superposition";
 import { emPreviewUnlocks } from "./preview";
 import type { Chapter, Lesson } from "./types";
 
@@ -1536,6 +1537,7 @@ export const CHAPTERS: Chapter[] = [
   flipFlopsFsmChapter,
   ratesChapter,
   accumulationChapter,
+  superpositionChapter,
   electricChapter,
   magneticChapter,
   faradayChapter,

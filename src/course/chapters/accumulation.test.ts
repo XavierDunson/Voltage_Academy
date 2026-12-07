@@ -67,7 +67,7 @@ describe("chapter 17 metadata, placement, and tone", () => {
     expect(ids.filter((id) => id === "accumulation")).toEqual(["accumulation"]);
     expect(ids.indexOf("accumulation")).toBeGreaterThan(ids.indexOf("flip-flops-fsm"));
     if (ids.includes("rates")) expect(ids.indexOf("accumulation")).toBe(ids.indexOf("rates") + 1);
-    expect(ids.indexOf("efields")).toBe(ids.indexOf("accumulation") + 1);
+    expect(ids.indexOf("efields")).toBeGreaterThan(ids.indexOf("accumulation"));
     expect(accumulationChapter.number).toBe(17);
     expect(accumulationChapter.title).toBe("Accumulation, e and ln");
     expect(accumulationChapter.badge).toBe("Area Builder");

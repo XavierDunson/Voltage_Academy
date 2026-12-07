@@ -1,0 +1,101 @@
+<svg role="img" aria-label="Full two-source circuit with V1 and V2 splitting into two sub-circuits: V1 on with V2 shorted, plus V2 on with V1 shorted" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M160 24 V256 M320 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">18</text>
+  </g>
+  <!-- Left card: Full two-source circuit -->
+  <rect x="32" y="70" width="216" height="154" rx="16" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="140" y="89" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink-3)">FULL CIRCUIT</text>
+  <path d="M74 112 V130 M74 162 V194 H206 V162 M206 130 V112 H188 M74 112 H92 M124 112 H156" fill="none" stroke="var(--ink)" stroke-width="1.9" stroke-linecap="round"/>
+  <!-- V1 battery -->
+  <g stroke="var(--k-pwr)" fill="none">
+    <line x1="64" y1="130" x2="84" y2="130" stroke-width="2.4"/>
+    <line x1="69" y1="140" x2="79" y2="140" stroke-width="1.6"/>
+    <line x1="64" y1="150" x2="84" y2="150" stroke-width="2.4"/>
+    <line x1="69" y1="160" x2="79" y2="160" stroke-width="1.6"/>
+  </g>
+  <text x="58" y="149" text-anchor="end" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--k-pwr)">V1</text>
+  <!-- V2 battery -->
+  <g stroke="var(--k-pwr)" fill="none">
+    <line x1="196" y1="130" x2="216" y2="130" stroke-width="2.4"/>
+    <line x1="201" y1="140" x2="211" y2="140" stroke-width="1.6"/>
+    <line x1="196" y1="150" x2="216" y2="150" stroke-width="2.4"/>
+    <line x1="201" y1="160" x2="211" y2="160" stroke-width="1.6"/>
+  </g>
+  <text x="222" y="149" text-anchor="start" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--k-pwr)">V2</text>
+  <!-- R1, Rm, R2 -->
+  <path d="M92 112 h4 l3 -6 6 12 6 -12 6 12 3 -6 h4" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="108" y="132" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">R1</text>
+  <path d="M156 112 h4 l3 -6 6 12 6 -12 6 12 3 -6 h4" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="172" y="132" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">R2</text>
+  <path d="M140 112 V134 M140 166 V194" fill="none" stroke="var(--ink)" stroke-width="1.9"/>
+  <path d="M140 134 v4 l6 3 -12 6 12 6 -12 6 6 3 v4" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="140" cy="112" r="4.2" fill="var(--accent)"/>
+  <text x="150" y="154" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">Rm</text>
+  <!-- Ground -->
+  <g stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round">
+    <line x1="140" y1="194" x2="140" y2="203"/>
+    <line x1="132" y1="203" x2="148" y2="203"/>
+    <line x1="135" y1="207" x2="145" y2="207"/>
+  </g>
+  <!-- Split arrows -->
+  <path d="M254 136 C272 136 274 86 292 86" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M284 81 L294 86 L284 91" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M254 156 C272 156 274 196 292 196" fill="none" stroke="var(--k-sig)" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M284 191 L294 196 L284 201" fill="none" stroke="var(--k-sig)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Top sub-circuit: V1 on, V2 shorted -->
+  <rect x="298" y="42" width="306" height="84" rx="14" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="1.6"/>
+  <text x="312" y="58" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">1. V1 ON, V2 SHORTED</text>
+  <text x="590" y="58" text-anchor="end" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">→ I'</text>
+  <path d="M346 80 V89 M346 107 V116 H548 M346 80 H372 M408 80 H482 M518 80 H548" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round"/>
+  <g stroke="var(--k-pwr)" fill="none">
+    <line x1="337" y1="89" x2="355" y2="89" stroke-width="2.2"/>
+    <line x1="341" y1="95" x2="351" y2="95" stroke-width="1.5"/>
+    <line x1="337" y1="101" x2="355" y2="101" stroke-width="2.2"/>
+    <line x1="341" y1="107" x2="351" y2="107" stroke-width="1.5"/>
+  </g>
+  <text x="329" y="102" text-anchor="end" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-pwr)">V1</text>
+  <path d="M372 80 h4 l3.5 -6 7 12 7 -12 7 12 3.5 -6 h4" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linejoin="round"/>
+  <text x="390" y="101" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">R1</text>
+  <path d="M448 80 V86 M448 110 V116" fill="none" stroke="var(--ink)" stroke-width="1.8"/>
+  <path d="M448 86 v2 l5 2.5 -10 5 10 5 -10 5 5 2.5 v2" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="448" cy="80" r="3.8" fill="var(--accent)"/>
+  <text x="458" y="101" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">Rm</text>
+  <path d="M482 80 h4 l3.5 -6 7 12 7 -12 7 12 3.5 -6 h4" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linejoin="round"/>
+  <text x="500" y="101" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">R2</text>
+  <!-- V2 shorted wire -->
+  <line x1="548" y1="80" x2="548" y2="116" stroke="var(--accent)" stroke-width="2.8" stroke-linecap="round"/>
+  <text x="558" y="102" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--accent-ink)">short</text>
+  <!-- Plus separator -->
+  <circle cx="451" cy="139" r="10" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.4"/>
+  <text x="451" y="143" text-anchor="middle" font-family="var(--mono)" font-size="13" font-weight="600" fill="var(--ink)">+</text>
+  <text x="468" y="143" font-family="var(--mono)" font-size="10.5" fill="var(--ink-3)">total = I' + I''</text>
+  <!-- Bottom sub-circuit: V2 on, V1 shorted -->
+  <rect x="298" y="152" width="306" height="84" rx="14" fill="var(--paper-hi)" stroke="var(--k-sig)" stroke-width="1.6"/>
+  <text x="312" y="168" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--k-sig)">2. V2 ON, V1 SHORTED</text>
+  <text x="590" y="168" text-anchor="end" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--k-sig)">→ I''</text>
+  <path d="M346 226 H548 V217 M548 199 V190 H518 M346 190 H372 M408 190 H482" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- V1 shorted wire -->
+  <line x1="346" y1="190" x2="346" y2="226" stroke="var(--k-sig)" stroke-width="2.8" stroke-linecap="round"/>
+  <text x="336" y="212" text-anchor="end" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-sig)">short</text>
+  <path d="M372 190 h4 l3.5 -6 7 12 7 -12 7 12 3.5 -6 h4" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linejoin="round"/>
+  <text x="390" y="211" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">R1</text>
+  <path d="M448 190 V196 M448 220 V226" fill="none" stroke="var(--ink)" stroke-width="1.8"/>
+  <path d="M448 196 v2 l5 2.5 -10 5 10 5 -10 5 5 2.5 v2" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="448" cy="190" r="3.8" fill="var(--k-sig)"/>
+  <text x="458" y="211" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">Rm</text>
+  <path d="M482 190 h4 l3.5 -6 7 12 7 -12 7 12 3.5 -6 h4" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linejoin="round"/>
+  <text x="500" y="211" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">R2</text>
+  <g stroke="var(--k-pwr)" fill="none">
+    <line x1="539" y1="199" x2="557" y2="199" stroke-width="2.2"/>
+    <line x1="543" y1="205" x2="553" y2="205" stroke-width="1.5"/>
+    <line x1="539" y1="211" x2="557" y2="211" stroke-width="2.2"/>
+    <line x1="543" y1="217" x2="553" y2="217" stroke-width="1.5"/>
+  </g>
+  <text x="565" y="212" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-pwr)">V2</text>
+  <text x="320" y="260" text-anchor="middle" font-family="var(--serif)" font-size="18" fill="var(--ink)">Turn on one independent source at a time, then add the responses.</text>
+</svg>

@@ -1,4 +1,5 @@
 import type { Rng } from "../lib/rng";
+import { acChapter } from "./chapters/ac";
 import { electricChapter } from "./chapters/em-fields";
 import { faradayChapter } from "./chapters/em-faraday";
 import { magneticChapter } from "./chapters/em-magnetic";

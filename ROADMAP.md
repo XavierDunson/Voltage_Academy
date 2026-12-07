@@ -144,14 +144,15 @@ Solid arrows show active boss gates enforced by `isLessonOpen` in `src/course/ca
 
 ### 9. `ac` — Sine waves and the unit circle
 - **Unit:** E (AC circuits)
-- **Status:** partial (2 playable `earlyAccess` lessons, 3 outline lessons)
-- **Unlocked by:** Open now (`earlyAccess` and `outline` lessons stay unlocked; no boss yet)
+- **Status:** playable
+- **Unlocked by:** `unit-circle` and `sine-wave` are `earlyAccess` (open at start); remaining lessons unlock after `equivalents/boss-black-box`
+- **Boss:** `ac/boss-scope`
 - **Lessons:**
   - `unit-circle` — *The circle your sine wave comes from* (`play`, `earlyAccess`, tool: `unit`): Drag the point and practice exact special-angle values.
   - `sine-wave` — *From the circle to a wall outlet* (`play`, `earlyAccess`, tool: `sine`): Amplitude, period, frequency, phase, and why RMS isn't the average.
-  - `outline-1` — *Phase as a head start* (`outline`): Two sines of the same frequency, one shifted; lead and lag on the circle.
-  - `outline-2` — *Average, peak, and peak-to-peak* (`outline`): Why the average of a household sine is zero and that isn't a problem; peak-to-peak is twice the amplitude.
-  - `outline-3` — *Boss: read a scope* (`outline`): A plotted sine with axis scales; report amplitude, frequency, phase, and RMS.
+  - `phase-shift` — *Phase as a head start*: Two sines of the same frequency, one shifted; lead and lag on the circle, phase angle in degrees, and time shift Δt = (|Δφ|/360°) T.
+  - `average-peak` — *Average, peak, and peak-to-peak*: Why the full-cycle average of a sine is zero while v²/R heats on both half-cycles; peak-to-peak = 2A and RMS = A/√2.
+  - `boss-scope` — *Boss: read a scope* (`boss`): Read amplitude, peak-to-peak, frequency, signed phase, and RMS straight off an oscilloscope grid; Scope Reader badge.
 
 ### 10. `phasors` — Phasors and impedance
 - **Unit:** E (AC circuits)

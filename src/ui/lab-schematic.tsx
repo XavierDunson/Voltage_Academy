@@ -1,6 +1,6 @@
 import { useId } from "react";
-import type { SchematicSpec } from "../course/types";
-import { formatQty } from "../lib/format";
+import type { SchematicSpec, ScopeSpec } from "../course/types";
+import { formatNum, formatQty } from "../lib/format";
 
 const INK = "var(--ink)";
 const ACCENT = "var(--accent)";
@@ -35,9 +35,11 @@ export function LabSchematic({ spec }: { spec: SchematicSpec }) {
   const raw = useId().replace(/:/g, "");
   const marker = `arr-${raw}`;
   const markerSig = `arr-sig-${raw}`;
+  const clipId = `scope-clip-${raw}`;
+  const height = spec.kind === "scope" ? 276 : 230;
   return (
     <figure className="schematic k5-schematic">
-      <svg viewBox="0 0 640 230" role="img" aria-label={spec.note ?? "Circuit diagram"}>
+      <svg viewBox={`0 0 640 ${height}`} role="img" aria-label={spec.note ?? "Circuit diagram"}>
         <defs>
           <marker id={marker} markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
             <path d="M0 0 L7 3 L0 6 Z" fill={ACCENT} />
@@ -46,7 +48,7 @@ export function LabSchematic({ spec }: { spec: SchematicSpec }) {
             <path d="M0 0 L7 3 L0 6 Z" fill={SIG} />
           </marker>
         </defs>
-        <rect width="640" height="230" rx="18" fill={PAPER} />
+        <rect width="640" height={height} rx="18" fill={PAPER} />
         {spec.kind === "junction" ? <Junction spec={spec} marker={marker} /> : null}
         {spec.kind === "loop" ? <Loop spec={spec} marker={marker} /> : null}
         {spec.kind === "vsplit" ? <VSplit spec={spec} /> : null}

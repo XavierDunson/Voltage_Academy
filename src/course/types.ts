@@ -1,4 +1,5 @@
 import type { Rng } from "../lib/rng";
+import type { AreaCurveSpec } from "../ui/schematics/accumulation-schematic";
 import type { SlopeWaveSpec } from "../ui/schematics/rates-schematic";
 
 export type ArtName =
@@ -59,7 +60,12 @@ export type ArtName =
   | "rates-power"
   | "rates-trig"
   | "rates-cap-ind"
-  | "rates-boss";
+  | "rates-boss"
+  | "acc-area"
+  | "acc-ftc"
+  | "acc-exp-ln"
+  | "acc-energy"
+  | "acc-boss";
 
 export type EmViz = "charges" | "potential" | "wire" | "generator";
 
@@ -105,7 +111,8 @@ export interface SchematicSpec {
     | "rc-loop"
     | "rl-loop"
     | "scope"
-    | "slope-wave";
+    | "slope-wave"
+    | "area-curve";
   volts: number;
   volts2?: number;
   amps?: number;
@@ -115,6 +122,7 @@ export interface SchematicSpec {
   branches?: SchematicBranch[];
   scope?: ScopeSpec;
   slopeWave?: SlopeWaveSpec;
+  areaCurve?: AreaCurveSpec;
   note?: string;
 }
 

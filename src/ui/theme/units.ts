@@ -1,4 +1,5 @@
 import { AC_BOSS_BONUS, AC_FOOTER } from "../../course/chapters/ac";
+import { ACCUMULATION_BOSS_BONUS, ACCUMULATION_FOOTER } from "../../course/chapters/accumulation";
 import { EQUIVALENTS_BOSS_BONUS, EQUIVALENTS_FOOTER } from "../../course/chapters/equivalents";
 import { FLIP_FLOPS_BOSS_BONUS, FLIP_FLOPS_FOOTER } from "../../course/chapters/flip-flops-fsm";
 import { KIRCHHOFF_BOSS_BONUS, KIRCHHOFF_FOOTER } from "../../course/chapters/kirchhoff";
@@ -35,6 +36,7 @@ const UNITS: Record<string, UnitId> = {
   preview: "D",
   "flip-flops-fsm": "C",
   rates: "D",
+  accumulation: "D",
   efields: "I",
   bfields: "I",
   faraday: "I",
@@ -201,6 +203,26 @@ const PRESENTATION: Record<string, ChapterPresentation> = {
       "cap-ind-rates": {
         lead: "Turns the rate laws introduced conceptually in:",
         links: [{ to: "/learn/storage/capacitor-charge", label: "charge and current in a capacitor" }],
+      },
+    },
+  },
+  accumulation: {
+    gateSolution: true,
+    bossBonus: ACCUMULATION_BOSS_BONUS,
+    footer: ACCUMULATION_FOOTER,
+    badgeTitle: "Area Builder",
+    bossNote: "Pulse-charging budget, capacitor energy, and decay timing solved. Boss bonus added and Area Builder unlocked.",
+    asides: {
+      "area-is-total": {
+        lead: "Builds on current and capacitor basics from:",
+        links: [
+          { to: "/learn/ohm/charge", label: "current as charge per second" },
+          { to: "/learn/storage/capacitor-charge", label: "what a capacitor stores" },
+        ],
+      },
+      "exp-and-ln": {
+        lead: "Extends the RC exponential curves from:",
+        links: [{ to: "/learn/storage/discharge-and-time", label: "discharge and solving for time" }],
       },
     },
   },

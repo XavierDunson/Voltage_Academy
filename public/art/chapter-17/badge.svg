@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" role="img" aria-label="Area Builder badge">
+  <circle cx="36" cy="36" r="34" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.6"/>
+  <circle cx="36" cy="36" r="28" fill="none" stroke="var(--accent)" stroke-width="1.4"/>
+  <!-- Shaded area under rate curve with thin vertical slices -->
+  <path d="M19 44 L19 35 C25 22 33 20 39 27 C43 32 47 32 53 26 L53 44 Z" fill="var(--accent)" fill-opacity="0.22"/>
+  <line x1="27" y1="25" x2="27" y2="44" stroke="var(--accent)" stroke-opacity="0.55" stroke-width="1"/>
+  <line x1="36" y1="24" x2="36" y2="44" stroke="var(--accent)" stroke-opacity="0.55" stroke-width="1"/>
+  <line x1="45" y1="31" x2="45" y2="44" stroke="var(--accent)" stroke-opacity="0.55" stroke-width="1"/>
+  <path d="M19 35 C25 22 33 20 39 27 C43 32 47 32 53 26" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="17" y1="44" x2="55" y2="44" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="19" y1="46" x2="19" y2="20" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="36" y="59" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-size="8" font-weight="600" letter-spacing="0.6">∫dt</text>
+</svg>

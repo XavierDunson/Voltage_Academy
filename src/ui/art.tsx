@@ -1,6 +1,7 @@
 import { CHAPTERS } from "../course/catalog";
 import type { ArtName } from "../course/types";
 import { AcArt, AcBadge, isAcArt, type AcArtName } from "./ac-art";
+import { AccumulationArt, AccumulationBadge, isAccumulationArt, type AccumulationArtName } from "./accumulation-art";
 import { EmBadge, emLabel, emScene, isEmArt, type EmArtName } from "./em-art";
 import { isEquivalentsArt, EquivalentsArt, EquivalentsBadge, type EquivalentsArtName } from "./equivalents-art";
 import { isFlipFlopsFsmArt, FlipFlopsFsmArt, FlipFlopsFsmBadge, type FlipFlopsFsmArtName } from "./flip-flops-fsm-art";
@@ -11,7 +12,15 @@ import { isStorageArt, StorageArt, StorageBadge, type StorageArtName } from "./s
 
 type ClassicArt = Exclude<
   ArtName,
-  KirchhoffArtName | EmArtName | LinearSystemsArtName | EquivalentsArtName | StorageArtName | AcArtName | FlipFlopsFsmArtName | RatesArtName
+  | KirchhoffArtName
+  | EmArtName
+  | LinearSystemsArtName
+  | EquivalentsArtName
+  | StorageArtName
+  | AcArtName
+  | FlipFlopsFsmArtName
+  | RatesArtName
+  | AccumulationArtName
 >;
 
 export function Logo({ size = 28 }: { size?: number }) {
@@ -66,6 +75,7 @@ export function Art({ name }: { name: ArtName }) {
   if (isAcArt(name)) return <AcArt name={name} />;
   if (isFlipFlopsFsmArt(name)) return <FlipFlopsFsmArt name={name} />;
   if (isRatesArt(name)) return <RatesArt name={name} />;
+  if (isAccumulationArt(name)) return <AccumulationArt name={name} />;
   if (isEmArt(name)) {
     return (
       <div className="art-frame" data-unit="I" data-art={name}>
@@ -352,6 +362,7 @@ export function Badge({ id, earned = true }: { id: string; earned?: boolean }) {
   if (id === "ac") return <AcBadge earned={earned} />;
   if (id === "flip-flops-fsm") return <FlipFlopsFsmBadge earned={earned} />;
   if (id === "rates") return <RatesBadge earned={earned} />;
+  if (id === "accumulation") return <AccumulationBadge earned={earned} />;
   if (id === "efields" || id === "bfields" || id === "faraday") return <EmBadge id={id} />;
   const chapter = CHAPTERS.find((item) => item.id === id);
   const numeral = String(chapter?.number ?? "").padStart(2, "0");

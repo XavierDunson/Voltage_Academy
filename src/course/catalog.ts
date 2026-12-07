@@ -5,6 +5,7 @@ import { acSteadyStateChapter } from "./chapters/ac-steady-state";
 import { accumulationChapter } from "./chapters/accumulation";
 import { bitsNumbersChapter } from "./chapters/bits-numbers";
 import { designMiniProjectChapter } from "./chapters/design-mini-project";
+import { diodesChapter } from "./chapters/diodes";
 import { electricChapter } from "./chapters/em-fields";
 import { faradayChapter } from "./chapters/em-faraday";
 import { magneticChapter } from "./chapters/em-magnetic";
@@ -1552,6 +1553,7 @@ export const CHAPTERS: Chapter[] = [
   rlcSecondOrderChapter,
   designMiniProjectChapter,
   semiconductorsChapter,
+  diodesChapter,
   electricChapter,
   magneticChapter,
   faradayChapter,

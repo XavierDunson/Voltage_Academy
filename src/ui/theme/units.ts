@@ -7,6 +7,7 @@ import {
   DESIGN_MINI_PROJECT_BOSS_BONUS,
   DESIGN_MINI_PROJECT_FOOTER,
 } from "../../course/chapters/design-mini-project";
+import { DIODES_BOSS_BONUS, DIODES_FOOTER } from "../../course/chapters/diodes";
 import { EQUIVALENTS_BOSS_BONUS, EQUIVALENTS_FOOTER } from "../../course/chapters/equivalents";
 import { FLIP_FLOPS_BOSS_BONUS, FLIP_FLOPS_FOOTER } from "../../course/chapters/flip-flops-fsm";
 import { KIRCHHOFF_BOSS_BONUS, KIRCHHOFF_FOOTER } from "../../course/chapters/kirchhoff";
@@ -56,6 +57,7 @@ const UNITS: Record<string, UnitId> = {
   "rlc-second-order": "F",
   "design-mini-project": "F",
   semiconductors: "G",
+  diodes: "G",
   efields: "I",
   bfields: "I",
   faraday: "I",
@@ -493,6 +495,43 @@ const PRESENTATION: Record<string, ChapterPresentation> = {
         links: [
           { to: "/learn/accumulation/exp-and-ln", label: "e^x and natural log ln" },
           { to: "/learn/semiconductors/doping-n-p-type", label: "mass-action doping" },
+        ],
+      },
+    },
+  },
+  diodes: {
+    gateSolution: true,
+    bossBonus: DIODES_BOSS_BONUS,
+    footer: DIODES_FOOTER,
+    badgeTitle: "Rectifier Pro",
+    bossNote: "Bridge peak, ripple valley, and worst-case Zener regulation verified. Boss bonus added and Rectifier Pro unlocked.",
+    asides: {
+      "ideal-and-const-drop": {
+        lead: "Built directly on the pn-junction barrier and Ohm's law from:",
+        links: [
+          { to: "/learn/semiconductors/pn-junction-equilibrium", label: "p-n junction built-in barrier" },
+          { to: "/learn/ohm/ohms-law", label: "Ohm's law" },
+        ],
+      },
+      "shockley-load-line": {
+        lead: "Uses thermal voltage and natural logarithms from:",
+        links: [
+          { to: "/learn/accumulation/exp-and-ln", label: "e^x and natural log ln" },
+          { to: "/learn/kirchhoff/kvl", label: "walking one loop with KVL" },
+        ],
+      },
+      "half-full-rectifiers": {
+        lead: "Applies sinusoidal peak values and capacitor discharge from:",
+        links: [
+          { to: "/learn/ac/average-peak", label: "average, peak, and RMS" },
+          { to: "/learn/storage/capacitor-charge", label: "capacitors & Q = CV" },
+        ],
+      },
+      "clippers-clampers-zener": {
+        lead: "Reuses Thévenin voltage dividers and KCL from:",
+        links: [
+          { to: "/learn/equivalents/voc-open-circuit", label: "Thévenin open-circuit voltage" },
+          { to: "/learn/kirchhoff/kcl", label: "KCL at one junction" },
         ],
       },
     },

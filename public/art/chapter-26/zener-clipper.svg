@@ -1,0 +1,88 @@
+<svg role="img" aria-label="Zener breakdown I-V curve at minus Vz knee beside a shunt Zener voltage regulator and a diode clipper clamping output rails" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M160 24 V256 M320 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">26</text>
+  </g>
+
+  <!-- Card 1: Zener breakdown I-V curve (-Vz knee) -->
+  <rect x="34" y="62" width="182" height="166" rx="16" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="1.6"/>
+  <text x="125" y="80" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">ZENER I–V KNEE</text>
+
+  <!-- Axes -->
+  <line x1="48" y1="140" x2="202" y2="140" stroke="var(--ink)" stroke-opacity="0.55" stroke-width="1.4"/>
+  <line x1="136" y1="94" x2="136" y2="192" stroke="var(--ink)" stroke-opacity="0.55" stroke-width="1.4"/>
+  <text x="200" y="152" text-anchor="end" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">V</text>
+  <text x="143" y="100" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">I</text>
+
+  <!-- Forward conduction -->
+  <path d="M136 140 H158 Q165 138 172 96" fill="none" stroke="var(--k-sig)" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="174" y="131" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--k-sig)">+0.7 V</text>
+
+  <!-- Reverse breakdown (-Vz knee) -->
+  <path d="M136 140 H80 Q74 142 70 190" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="80" cy="140" r="3.8" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="2.1"/>
+  <text x="80" y="128" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--accent-ink)">−Vz</text>
+  <text x="108" y="178" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--accent-ink)">Iz knee</text>
+  <text x="125" y="214" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">holds Vz in reverse</text>
+
+  <!-- Card 2: Shunt Zener regulator -->
+  <rect x="229" y="62" width="182" height="166" rx="16" fill="var(--paper-hi)" stroke="var(--rule)" stroke-width="1.5"/>
+  <text x="320" y="80" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--k-sig)">SHUNT REGULATOR</text>
+
+  <!-- Rails -->
+  <path d="M254 114 H268 M300 114 H378 M254 180 H378" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="254" cy="114" r="3.2" fill="var(--k-pwr)"/>
+  <text x="249" y="106" text-anchor="start" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--k-pwr)">Vin</text>
+
+  <!-- Series Rs -->
+  <path d="M268 114 h4 l3 -6 6 12 6 -12 6 12 3 -6 h4" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linejoin="round"/>
+  <text x="284" y="102" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--ink)">Rs</text>
+
+  <!-- Zener shunt (pointing up, cathode wings on top) -->
+  <circle cx="328" cy="114" r="3.4" fill="var(--accent)"/>
+  <line x1="328" y1="114" x2="328" y2="180" stroke="var(--accent)" stroke-width="1.8"/>
+  <polygon points="319,156 337,156 328,136" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.9" stroke-linejoin="round"/>
+  <path d="M316 132 L320 136 H336 L340 140" fill="none" stroke="var(--accent)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="311" y="152" text-anchor="end" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--accent-ink)">Dz</text>
+
+  <!-- Ground under Zener -->
+  <path d="M320 180 H336 M323 184 H333 M326 188 H330" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Load RL -->
+  <line x1="378" y1="114" x2="378" y2="128" stroke="var(--ink)" stroke-width="1.7"/>
+  <path d="M378 128 v4 l5 3 -10 5 10 5 -10 5 5 3 v4" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linejoin="round"/>
+  <line x1="378" y1="157" x2="378" y2="180" stroke="var(--ink)" stroke-width="1.7"/>
+  <text x="387" y="148" text-anchor="start" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--ink)">RL</text>
+  <text x="358" y="104" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--accent-ink)">Vo = Vz</text>
+
+  <text x="320" y="214" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">Iz absorbs supply excess</text>
+
+  <!-- Card 3: Diode clipper clamping rails -->
+  <rect x="424" y="62" width="182" height="166" rx="16" fill="var(--paper-hi)" stroke="var(--rule)" stroke-width="1.5"/>
+  <text x="515" y="80" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--k-pwr)">DIODE CLIPPER</text>
+
+  <!-- Zero axis -->
+  <line x1="442" y1="142" x2="590" y2="142" stroke="var(--ink)" stroke-opacity="0.45" stroke-width="1.3"/>
+  <!-- Clamp rails -->
+  <line x1="442" y1="114" x2="590" y2="114" stroke="var(--k-pwr)" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <text x="444" y="109" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--k-pwr)">+Vclamp</text>
+  <line x1="442" y1="170" x2="590" y2="170" stroke="var(--k-sig)" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <text x="588" y="182" text-anchor="end" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--k-sig)">−Vclamp</text>
+
+  <!-- Unclipped dashed sine -->
+  <path d="M446 142 C464 88, 496 88, 514 142 C532 196, 564 196, 582 142" fill="none" stroke="var(--rule)" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <!-- Clipped waveform -->
+  <path d="M446 142 L462 114 H498 L514 142 L530 170 H566 L582 142" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="462" cy="114" r="3" fill="var(--k-ctl)"/>
+  <circle cx="498" cy="114" r="3" fill="var(--k-ctl)"/>
+  <circle cx="530" cy="170" r="3" fill="var(--k-ctl)"/>
+  <circle cx="566" cy="170" r="3" fill="var(--k-ctl)"/>
+
+  <text x="515" y="214" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">shaves peaks at clamp rails</text>
+
+  <text x="320" y="258" text-anchor="middle" font-family="var(--serif)" font-size="18" fill="var(--ink)">Zener breakdown holds a steady rail, while clippers trim peaks cleanly.</text>
+</svg>

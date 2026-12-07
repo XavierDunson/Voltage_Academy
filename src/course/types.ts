@@ -4,6 +4,7 @@ import type { AcNetSpec } from "../ui/schematics/ac-steady-state-schematic";
 import type { AreaCurveSpec } from "../ui/schematics/accumulation-schematic";
 import type { BitGridSpec } from "../ui/schematics/bits-numbers-schematic";
 import type { DesignSpecSpec } from "../ui/schematics/design-spec-schematic";
+import type { DiodeCircuitSpec } from "../ui/schematics/diode-circuit-schematic";
 import type { OpAmpSpec } from "../ui/schematics/op-amps-schematic";
 import type { PnJunctionSpec } from "../ui/schematics/pn-junction-schematic";
 import type { SlopeWaveSpec } from "../ui/schematics/rates-schematic";
@@ -113,7 +114,12 @@ export type ArtName =
   | "semi-doping"
   | "semi-drift"
   | "semi-junction"
-  | "semi-boss";
+  | "semi-boss"
+  | "diode-drop"
+  | "diode-shockley"
+  | "diode-rectifier"
+  | "diode-zener"
+  | "diode-boss";
 
 export type EmViz = "charges" | "potential" | "wire" | "generator";
 
@@ -168,7 +174,8 @@ export interface SchematicSpec {
     | "bit-grid"
     | "rlc-response"
     | "design-spec"
-    | "pn-junction";
+    | "pn-junction"
+    | "diode-circuit";
   volts: number;
   volts2?: number;
   amps?: number;
@@ -187,6 +194,7 @@ export interface SchematicSpec {
   rlcResponse?: RlcResponseSpec;
   designSpec?: DesignSpecSpec;
   pnJunction?: PnJunctionSpec;
+  diodeCircuit?: DiodeCircuitSpec;
   note?: string;
 }
 

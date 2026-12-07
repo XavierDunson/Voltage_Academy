@@ -7,6 +7,7 @@ import { AreaCurveSchematic } from "./schematics/accumulation-schematic";
 import { BitGridSchematic } from "./schematics/bits-numbers-schematic";
 import { OpAmpSchematic } from "./schematics/op-amps-schematic";
 import { SlopeWaveSchematic } from "./schematics/rates-schematic";
+import { RlcResponseSchematic } from "./schematics/rlc-second-order-schematic";
 import { SuperpositionMixSchematic } from "./schematics/superposition-schematic";
 
 const INK = "var(--ink)";
@@ -42,7 +43,8 @@ export function isLabSchematic(kind: SchematicSpec["kind"]): boolean {
     kind === "opamp" ||
     kind === "ac-net" ||
     kind === "power-triangle" ||
-    kind === "bit-grid"
+    kind === "bit-grid" ||
+    kind === "rlc-response"
   );
 }
 
@@ -88,6 +90,9 @@ export function LabSchematic({ spec }: { spec: SchematicSpec }) {
           <PowerTriangleSchematic spec={spec.powerTriangle} />
         ) : null}
         {spec.kind === "bit-grid" && spec.bitGrid ? <BitGridSchematic spec={spec.bitGrid} /> : null}
+        {spec.kind === "rlc-response" && spec.rlcResponse ? (
+          <RlcResponseSchematic spec={spec.rlcResponse} />
+        ) : null}
       </svg>
     </figure>
   );

@@ -16,7 +16,7 @@ The repo-root `ROADMAP.md` is a separate running note of the path. For chapter 9
 
 ## How `main` differs from the plan
 
-`CHAPTERS` order on `main`: 1 Math warm-up, 2 Charge voltage Ohm, 3 Power, 4 Series/parallel, 5 Kirchhoff, 6 Linear systems, 7 Thévenin and Norton, 8 Capacitors and the exponential, 9 Sine waves (mounted playable), 10 Phasors (partial), 11 Calculus preview (outline), 15 Flip-flops and state machines (built on branch `antigravity/ch15-flip-flops-fsm`), 16 Rates of change (built on branch `antigravity/ch16-rates`), 17 Accumulation, e and ln (built on branch `antigravity/ch17-accumulation`), 18 Superposition and source transforms (built on branch `antigravity/ch18-superposition`), 19 Operational amplifiers (built on branch `antigravity/ch19-op-amps`), 20 AC steady-state analysis (built on branch `antigravity/ch20-ac-steady-state`), 21 AC power (built on branch `antigravity/ch21-ac-power`), 22 Bits and number systems (built on branch `antigravity/ch22-bits-numbers`), then 35 Electric fields, 36 Magnetic fields, 37 Changing fields.
+`CHAPTERS` order on `main`: 1 Math warm-up, 2 Charge voltage Ohm, 3 Power, 4 Series/parallel, 5 Kirchhoff, 6 Linear systems, 7 Thévenin and Norton, 8 Capacitors and the exponential, 9 Sine waves (mounted playable), 10 Phasors (partial), 11 Calculus preview (outline), 15 Flip-flops and state machines (built on branch `antigravity/ch15-flip-flops-fsm`), 16 Rates of change (built on branch `antigravity/ch16-rates`), 17 Accumulation, e and ln (built on branch `antigravity/ch17-accumulation`), 18 Superposition and source transforms (built on branch `antigravity/ch18-superposition`), 19 Operational amplifiers (built on branch `antigravity/ch19-op-amps`), 20 AC steady-state analysis (built on branch `antigravity/ch20-ac-steady-state`), 21 AC power (built on branch `antigravity/ch21-ac-power`), 22 Bits and number systems (built on branch `antigravity/ch22-bits-numbers`), 23 Second-order RLC circuits (built on branch `antigravity/ch23-rlc-second-order`), then 35 Electric fields, 36 Magnetic fields, 37 Changing fields.
 
 Against [ROADMAP.md](ROADMAP.md):
 
@@ -26,7 +26,7 @@ Against [ROADMAP.md](ROADMAP.md):
 - Plan chapter 6 (dependent sources) is not on `main`. It is open PR #7. Main's chapter 6 is linear systems, which is the math the plan puts inside nodal and mesh analysis (plan chapter 7), not that chapter itself.
 - Plan chapter 8 (superposition and source transformations) is built on branch `antigravity/ch18-superposition` as shown chapter 18 `superposition`, extending the source-transformation overview in main chapter 7 with full linearity/scaling, two-voltage superposition, mixed-source zeroing, source transformations in both directions, and the power non-superposition trap.
 - Plan chapter 9 (Thévenin, Norton, maximum power) is main chapter 7, without a maximum-power lesson.
-- Plan chapter 18 (capacitors and inductors) and the first-order half of plan chapter 22 are one chapter on `main`: chapter 8. Second-order RLC is not started.
+- Plan chapter 18 (capacitors and inductors) and the first-order half of plan chapter 22 are one chapter on `main`: chapter 8. Second-order RLC is built on branch `antigravity/ch23-rlc-second-order` as shown chapter 23 `rlc-second-order`.
 - Plan chapters 35–37 use the same numbers on `main`.
 - Main chapter 11, "Calculus preview and devices", is not in the plan. The plan spreads that survey across later chapters.
 
@@ -56,7 +56,7 @@ Against [ROADMAP.md](ROADMAP.md):
 | 20 | Impedance & AC Steady-State Analysis | Built on branch `antigravity/ch20-ac-steady-state` as chapter 20 `ac-steady-state` (Unit E, 5 playable lessons + `AcNetSchematic` + boss). Outline also sits in main chapter 10 / open PR #13. |
 | 21 | AC Power | Built on branch `antigravity/ch21-ac-power` as chapter 21 `ac-power` (Unit E, 5 playable lessons + `PowerTriangleSchematic` + boss). RMS appears in the main chapter 9 sine lessons. |
 | 22 | First-Order Circuits: RC & RL Transients | Not its own chapter. RC and RL step responses are inside main chapter 8. |
-| 23 | Second-Order Circuits: RLC | Not started. |
+| 23 | Second-Order Circuits: RLC | Built on branch `antigravity/ch23-rlc-second-order` as chapter 23 `rlc-second-order` (Unit F, 5 playable lessons + `RlcResponseSchematic` + boss). |
 | 24 | Model It: A Design Mini-Project | Not started. |
 | 25 | Semiconductors 101 | Not started. |
 | 26 | Diodes & Diode Circuits | Not started. PR #14's preview includes a diode lesson. |
@@ -95,6 +95,7 @@ Against [ROADMAP.md](ROADMAP.md):
 | 20 | `ac-steady-state` | AC steady-state analysis | Built on `antigravity/ch20-ac-steady-state`. Playable (5 lessons + `AcNetSchematic` + boss). |
 | 21 | `ac-power` | AC power | Built on `antigravity/ch21-ac-power`. Playable (5 lessons + `PowerTriangleSchematic` + boss). |
 | 22 | `bits-numbers` | Bits and number systems | Built on `antigravity/ch22-bits-numbers`. Playable (5 lessons + `BitGridSchematic` + boss). |
+| 23 | `rlc-second-order` | Second-order circuits: RLC | Built on `antigravity/ch23-rlc-second-order`. Playable (5 lessons + `RlcResponseSchematic` + boss). |
 | 35 | `efields` | Electric fields and potential | Live on main. Merged PR #3. Playable. |
 | 36 | `bfields` | Magnetic fields | Live on main. Merged PR #3. Playable. |
 | 37 | `faraday` | Changing fields | Live on main. Merged PR #3. Playable. |

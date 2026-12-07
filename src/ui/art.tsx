@@ -17,6 +17,12 @@ import { isKirchhoffArt, KirchhoffArt, KirchhoffBadge, type KirchhoffArtName } f
 import { isLinearSystemsArt, LinearSystemsArt, LinearSystemsBadge, type LinearSystemsArtName } from "./linear-systems-art";
 import { isOpAmpsArt, OpAmpsArt, OpAmpsBadge, type OpAmpsArtName } from "./op-amps-art";
 import { isRatesArt, RatesArt, RatesBadge, type RatesArtName } from "./rates-art";
+import {
+  isRlcSecondOrderArt,
+  RlcSecondOrderArt,
+  RlcSecondOrderBadge,
+  type RlcSecondOrderArtName,
+} from "./rlc-second-order-art";
 import { isStorageArt, StorageArt, StorageBadge, type StorageArtName } from "./storage-art";
 import {
   isSuperpositionArt,
@@ -41,6 +47,7 @@ type ClassicArt = Exclude<
   | AcSteadyStateArtName
   | AcPowerArtName
   | BitsNumbersArtName
+  | RlcSecondOrderArtName
 >;
 
 export function Logo({ size = 28 }: { size?: number }) {
@@ -101,6 +108,7 @@ export function Art({ name }: { name: ArtName }) {
   if (isAcSteadyStateArt(name)) return <AcSteadyStateArt name={name} />;
   if (isAcPowerArt(name)) return <AcPowerArt name={name} />;
   if (isBitsNumbersArt(name)) return <BitsNumbersArt name={name} />;
+  if (isRlcSecondOrderArt(name)) return <RlcSecondOrderArt name={name} />;
   if (isEmArt(name)) {
     return (
       <div className="art-frame" data-unit="I" data-art={name}>
@@ -393,6 +401,7 @@ export function Badge({ id, earned = true }: { id: string; earned?: boolean }) {
   if (id === "ac-steady-state") return <AcSteadyStateBadge earned={earned} />;
   if (id === "ac-power") return <AcPowerBadge earned={earned} />;
   if (id === "bits-numbers") return <BitsNumbersBadge earned={earned} />;
+  if (id === "rlc-second-order") return <RlcSecondOrderBadge earned={earned} />;
   if (id === "efields" || id === "bfields" || id === "faraday") return <EmBadge id={id} />;
   const chapter = CHAPTERS.find((item) => item.id === id);
   const numeral = String(chapter?.number ?? "").padStart(2, "0");

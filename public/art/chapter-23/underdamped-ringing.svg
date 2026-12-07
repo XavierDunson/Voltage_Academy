@@ -1,0 +1,51 @@
+<svg role="img" aria-label="Underdamped step response ringing with damped period Td equals two pi over omega d inside decaying upper and lower exponential envelopes plus and minus e to the minus alpha t with first peak overshoot marked above steady state" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M160 24 V256 M320 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">23</text>
+  </g>
+  <!-- Left card: Underdamped wave with +-e^(-alpha*t) envelope, Td, and overshoot -->
+  <rect x="42" y="64" width="388" height="162" rx="16" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="236" y="82" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink-3)">RINGING INSIDE DECAY ENVELOPE</text>
+  <!-- Axes -->
+  <path d="M84 196 H406 M84 196 V94" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="76" y="156" text-anchor="end" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-pwr)">Vss</text>
+  <text x="76" y="200" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">0</text>
+  <text x="412" y="200" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">t</text>
+  <!-- Steady-state target dashed line -->
+  <line x1="84" y1="152" x2="402" y2="152" stroke="var(--k-pwr)" stroke-opacity="0.7" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <!-- Upper & Lower +-e^(-alpha t) envelopes -->
+  <path d="M84.0 107.4 L87.6 108.8 L91.1 110.2 L94.7 111.5 L98.3 112.8 L101.8 114.0 L105.4 115.2 L109.0 116.3 L112.5 117.4 L116.1 118.5 L119.7 119.6 L123.2 120.6 L126.8 121.6 L130.4 122.5 L134.0 123.5 L137.5 124.3 L141.1 125.2 L144.7 126.1 L148.2 126.9 L151.8 127.7 L155.4 128.4 L158.9 129.2 L162.5 129.9 L166.1 130.6 L169.6 131.2 L173.2 131.9 L176.8 132.5 L180.3 133.1 L183.9 133.7 L187.5 134.3 L191.0 134.8 L194.6 135.4 L198.2 135.9 L201.8 136.4 L205.3 136.9 L208.9 137.4 L212.5 137.8 L216.0 138.3 L219.6 138.7 L223.2 139.1 L226.7 139.5 L230.3 139.9 L233.9 140.3 L237.4 140.7 L241.0 141.0 L244.6 141.4 L248.1 141.7 L251.7 142.0 L255.3 142.3 L258.8 142.6 L262.4 142.9 L266.0 143.2 L269.5 143.5 L273.1 143.7 L276.7 144.0 L280.2 144.3 L283.8 144.5 L287.4 144.7 L291.0 145.0 L294.5 145.2 L298.1 145.4 L301.7 145.6 L305.2 145.8 L308.8 146.0 L312.4 146.2 L315.9 146.4 L319.5 146.5 L323.1 146.7 L326.6 146.9 L330.2 147.0 L333.8 147.2 L337.3 147.3 L340.9 147.5 L344.5 147.6 L348.0 147.8 L351.6 147.9 L355.2 148.0 L358.8 148.2 L362.3 148.3 L365.9 148.4 L369.5 148.5 L373.0 148.6 L376.6 148.7 L380.2 148.8 L383.7 148.9 L387.3 149.0 L390.9 149.1 L394.4 149.2 L398.0 149.3" fill="none" stroke="var(--k-sig)" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <path d="M84.0 196.6 L87.6 195.2 L91.1 193.8 L94.7 192.5 L98.3 191.2 L101.8 190.0 L105.4 188.8 L109.0 187.7 L112.5 186.6 L116.1 185.5 L119.7 184.4 L123.2 183.4 L126.8 182.4 L130.4 181.5 L134.0 180.5 L137.5 179.7 L141.1 178.8 L144.7 177.9 L148.2 177.1 L151.8 176.3 L155.4 175.6 L158.9 174.8 L162.5 174.1 L166.1 173.4 L169.6 172.8 L173.2 172.1 L176.8 171.5 L180.3 170.9 L183.9 170.3 L187.5 169.7 L191.0 169.2 L194.6 168.6 L198.2 168.1 L201.8 167.6 L205.3 167.1 L208.9 166.6 L212.5 166.2 L216.0 165.7 L219.6 165.3 L223.2 164.9 L226.7 164.5 L230.3 164.1 L233.9 163.7 L237.4 163.3 L241.0 163.0 L244.6 162.6 L248.1 162.3 L251.7 162.0 L255.3 161.7 L258.8 161.4 L262.4 161.1 L266.0 160.8 L269.5 160.5 L273.1 160.3 L276.7 160.0 L280.2 159.7 L283.8 159.5 L287.4 159.3 L291.0 159.0 L294.5 158.8 L298.1 158.6 L301.7 158.4 L305.2 158.2 L308.8 158.0 L312.4 157.8 L315.9 157.6 L319.5 157.5 L323.1 157.3 L326.6 157.1 L330.2 157.0 L333.8 156.8 L337.3 156.7 L340.9 156.5 L344.5 156.4 L348.0 156.2 L351.6 156.1 L355.2 156.0 L358.8 155.8 L362.3 155.7 L365.9 155.6 L369.5 155.5 L373.0 155.4 L376.6 155.3 L380.2 155.2 L383.7 155.1 L387.3 155.0 L390.9 154.9 L394.4 154.8 L398.0 154.7" fill="none" stroke="var(--k-sig)" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <!-- Underdamped ringing sinusoid -->
+  <path d="M84.0 196.0 L87.6 195.2 L91.1 192.7 L94.7 188.9 L98.3 183.8 L101.8 177.9 L105.4 171.4 L109.0 164.5 L112.5 157.5 L116.1 150.8 L119.7 144.5 L123.2 139.0 L126.8 134.2 L130.4 130.4 L134.0 127.7 L137.5 126.1 L141.1 125.6 L144.7 126.1 L148.2 127.5 L151.8 129.9 L155.4 132.9 L158.9 136.4 L162.5 140.4 L166.1 144.5 L169.6 148.7 L173.2 152.7 L176.8 156.5 L180.3 159.8 L183.9 162.7 L187.5 165.0 L191.0 166.6 L194.6 167.6 L198.2 167.9 L201.8 167.6 L205.3 166.7 L208.9 165.3 L212.5 163.5 L216.0 161.4 L219.6 159.0 L223.2 156.5 L226.7 154.0 L230.3 151.6 L233.9 149.3 L237.4 147.3 L241.0 145.6 L244.6 144.2 L248.1 143.2 L251.7 142.6 L255.3 142.4 L258.8 142.6 L262.4 143.2 L266.0 144.0 L269.5 145.1 L273.1 146.4 L276.7 147.8 L280.2 149.3 L283.8 150.8 L287.4 152.3 L291.0 153.6 L294.5 154.8 L298.1 155.9 L301.7 156.7 L305.2 157.3 L308.8 157.6 L312.4 157.7 L315.9 157.6 L319.5 157.3 L323.1 156.8 L326.6 156.2 L330.2 155.4 L333.8 154.5 L337.3 153.6 L340.9 152.7 L344.5 151.8 L348.0 151.0 L351.6 150.3 L355.2 149.7 L358.8 149.2 L362.3 148.8 L365.9 148.6 L369.5 148.6 L373.0 148.6 L376.6 148.8 L380.2 149.1 L383.7 149.5 L387.3 150.0 L390.9 150.5 L394.4 151.0 L398.0 151.6" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Peak-to-peak period Td = 2*pi/omega_d -->
+  <line x1="141.1" y1="108" x2="141.1" y2="125.6" stroke="var(--rule)" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <line x1="255.3" y1="108" x2="255.3" y2="142.4" stroke="var(--rule)" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <path d="M143 114 H253 M149 111 L142 114 L149 117 M247 111 L254 114 L247 117" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="206" y="108" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--accent-ink)">Td = 2π/ωd</text>
+  <!-- Overshoot bracket & peak markers -->
+  <line x1="141.1" y1="125.6" x2="141.1" y2="152" stroke="var(--k-pwr)" stroke-width="1.8"/>
+  <circle cx="141.1" cy="125.6" r="4.2" fill="var(--paper-hi)" stroke="var(--k-pwr)" stroke-width="2.2"/>
+  <circle cx="255.3" cy="142.4" r="3.6" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="2"/>
+  <text x="116" y="100" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--k-pwr)">overshoot</text>
+  <text x="141" y="211" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">tp</text>
+  <text x="255" y="211" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">tp+Td</text>
+  <!-- Envelope labels -->
+  <text x="332" y="136" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--k-sig)">+e^(−αt)</text>
+  <text x="332" y="176" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--k-sig)">−e^(−αt)</text>
+  <!-- Right card: Ringing anatomy -->
+  <rect x="444" y="64" width="156" height="162" rx="16" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="1.6"/>
+  <text x="522" y="84" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">RINGING SPECS</text>
+  <line x1="458" y1="95" x2="586" y2="95" stroke="var(--rule)"/>
+  <text x="458" y="114" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--ink)">ωd = √(ω₀²−α²)</text>
+  <text x="458" y="128" font-family="var(--mono)" font-size="9" fill="var(--ink-3)">damped ring freq</text>
+  <text x="458" y="148" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--accent-ink)">Td = 2π / ωd</text>
+  <text x="458" y="162" font-family="var(--mono)" font-size="9" fill="var(--ink-3)">peak-to-peak period</text>
+  <text x="458" y="182" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-sig)">env: ±e^(−αt)</text>
+  <text x="458" y="204" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-pwr)">tp = π / ωd</text>
+  <text x="320" y="258" text-anchor="middle" font-family="var(--serif)" font-size="18" fill="var(--ink)">Underdamped waves ring at period Td = 2π/ωd inside a ±e^(−αt) envelope.</text>
+</svg>

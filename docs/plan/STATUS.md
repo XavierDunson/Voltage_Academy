@@ -16,7 +16,7 @@ The repo-root `ROADMAP.md` is a separate running note of the path. For chapter 9
 
 ## How `main` differs from the plan
 
-`CHAPTERS` order on `main`: 1 Math warm-up, 2 Charge voltage Ohm, 3 Power, 4 Series/parallel, 5 Kirchhoff, 6 Linear systems, 7 Thévenin and Norton, 8 Capacitors and the exponential, 9 Sine waves (mounted playable), 10 Phasors (partial), 11 Calculus preview (outline), 15 Flip-flops and state machines (built on branch `antigravity/ch15-flip-flops-fsm`), 16 Rates of change (built on branch `antigravity/ch16-rates`), 17 Accumulation, e and ln (built on branch `antigravity/ch17-accumulation`), 18 Superposition and source transforms (built on branch `antigravity/ch18-superposition`), 19 Operational amplifiers (built on branch `antigravity/ch19-op-amps`), 20 AC steady-state analysis (built on branch `antigravity/ch20-ac-steady-state`), 21 AC power (built on branch `antigravity/ch21-ac-power`), then 35 Electric fields, 36 Magnetic fields, 37 Changing fields.
+`CHAPTERS` order on `main`: 1 Math warm-up, 2 Charge voltage Ohm, 3 Power, 4 Series/parallel, 5 Kirchhoff, 6 Linear systems, 7 Thévenin and Norton, 8 Capacitors and the exponential, 9 Sine waves (mounted playable), 10 Phasors (partial), 11 Calculus preview (outline), 15 Flip-flops and state machines (built on branch `antigravity/ch15-flip-flops-fsm`), 16 Rates of change (built on branch `antigravity/ch16-rates`), 17 Accumulation, e and ln (built on branch `antigravity/ch17-accumulation`), 18 Superposition and source transforms (built on branch `antigravity/ch18-superposition`), 19 Operational amplifiers (built on branch `antigravity/ch19-op-amps`), 20 AC steady-state analysis (built on branch `antigravity/ch20-ac-steady-state`), 21 AC power (built on branch `antigravity/ch21-ac-power`), 22 Bits and number systems (built on branch `antigravity/ch22-bits-numbers`), then 35 Electric fields, 36 Magnetic fields, 37 Changing fields.
 
 Against [ROADMAP.md](ROADMAP.md):
 
@@ -44,7 +44,7 @@ Against [ROADMAP.md](ROADMAP.md):
 | 8 | Superposition & Source Transformations | Built on branch `antigravity/ch18-superposition` as chapter 18 `superposition` (Unit B, 5 playable lessons + `SuperpositionMixSchematic` + boss). |
 | 9 | Thevenin, Norton & Maximum Power Transfer | Live on main as chapter 7 `equivalents` (merged PR #10, branch `antigravity/ch07-thevenin-norton`). No maximum-power lesson. |
 | 10 | Operational Amplifiers | Built on branch `antigravity/ch19-op-amps` as chapter 19 `op-amps` (Unit B, 5 playable lessons + `OpAmpSchematic` + boss). Main chapter 11 outline still mentions op-amps; open PR #14 builds that preview. |
-| 11 | Bits & Number Systems | Not started. |
+| 11 | Bits & Number Systems | Built on branch `antigravity/ch22-bits-numbers` as chapter 22 `bits-numbers` (Unit C, 5 playable lessons + `BitGridSchematic` + boss). |
 | 12 | Boolean Algebra & Gates | Not started. PR #14's preview includes a short digital-logic lesson, not this chapter. |
 | 13 | Karnaugh Maps & Combinational Design | Not started. |
 | 14 | Building Blocks & a Taste of HDL | Not started. |
@@ -94,6 +94,7 @@ Against [ROADMAP.md](ROADMAP.md):
 | 19 | `op-amps` | Operational amplifiers | Built on `antigravity/ch19-op-amps`. Playable (5 lessons + `OpAmpSchematic` + boss). |
 | 20 | `ac-steady-state` | AC steady-state analysis | Built on `antigravity/ch20-ac-steady-state`. Playable (5 lessons + `AcNetSchematic` + boss). |
 | 21 | `ac-power` | AC power | Built on `antigravity/ch21-ac-power`. Playable (5 lessons + `PowerTriangleSchematic` + boss). |
+| 22 | `bits-numbers` | Bits and number systems | Built on `antigravity/ch22-bits-numbers`. Playable (5 lessons + `BitGridSchematic` + boss). |
 | 35 | `efields` | Electric fields and potential | Live on main. Merged PR #3. Playable. |
 | 36 | `bfields` | Magnetic fields | Live on main. Merged PR #3. Playable. |
 | 37 | `faraday` | Changing fields | Live on main. Merged PR #3. Playable. |

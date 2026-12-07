@@ -1,0 +1,71 @@
+<svg role="img" aria-label="Eight-bit signed wheel showing plus 100 plus plus 80 crossing the plus 127 to minus 128 boundary to minus 76 with carry-out C equal 0 and signed overflow V equal 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M160 24 V256 M320 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">22</text>
+  </g>
+  <text x="72" y="46" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink-3)">SIGNED OVERFLOW · CROSSING +127 → −128</text>
+
+  <!-- Left card: 8-bit boundary wheel -->
+  <rect x="42" y="62" width="266" height="166" rx="16" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.5"/>
+  <!-- Outer wheel: right = positive 0..127, left = negative -128..-1 -->
+  <path d="M175 96 A46 46 0 1 1 175 188" fill="none" stroke="var(--accent)" stroke-width="2.2"/>
+  <path d="M175 188 A46 46 0 1 1 175 96" fill="none" stroke="var(--k-pwr)" stroke-width="2.2"/>
+  <!-- Seam at +127 | -128 -->
+  <line x1="175" y1="179" x2="175" y2="210" stroke="var(--k-pwr)" stroke-width="1.6" stroke-dasharray="3 3"/>
+
+  <!-- Step arcs inside wheel: 0 -> +100 (accent), +100 -> -76 across seam (k-pwr) -->
+  <path d="M175.0 108.0 A34 34 0 0 1 196.6 168.3" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M196.6 168.3 A34 34 0 0 1 142.5 151.9" fill="none" stroke="var(--k-pwr)" stroke-width="2.6" stroke-linecap="round"/>
+
+  <!-- Wheel dots & ticks -->
+  <circle cx="175.0" cy="96.0" r="3.4" fill="var(--ink)"/>
+  <circle cx="204.2" cy="177.6" r="4.2" fill="var(--accent)" stroke="var(--paper-hi)" stroke-width="1.4"/>
+  <circle cx="131.0" cy="155.4" r="4.5" fill="var(--k-pwr)" stroke="var(--paper-hi)" stroke-width="1.4"/>
+
+  <text x="175" y="139" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--ink-3)">8-BIT</text>
+  <text x="175" y="151" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">SIGNED</text>
+
+  <!-- Wheel labels -->
+  <text x="175" y="84" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--ink)">0</text>
+  <text x="230" y="124" text-anchor="start" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--accent-ink)">+100 arc</text>
+  <text x="215" y="187" text-anchor="start" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--accent-ink)">+100</text>
+  <text x="183" y="209" text-anchor="start" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--accent-ink)">+127</text>
+  <text x="167" y="209" text-anchor="end" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--k-pwr)">−128</text>
+  <text x="56" y="198" text-anchor="start" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--k-pwr)">+80 wraps</text>
+  <text x="122" y="156" text-anchor="end" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--k-pwr)">−76</text>
+  <text x="122" y="169" text-anchor="end" font-family="var(--mono)" font-size="9" fill="var(--ink-3)">(180u)</text>
+
+  <!-- Right card: Binary addition and C vs V flags -->
+  <rect x="322" y="62" width="276" height="166" rx="16" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="460" y="82" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink-3)">8-BIT ADDITION · +100 + (+80)</text>
+  <line x1="340" y1="90" x2="580" y2="90" stroke="var(--rule)"/>
+
+  <!-- Carry row aligned with bit 7 -->
+  <text x="364" y="104" text-anchor="end" font-family="var(--mono)" font-size="9" font-weight="600" fill="var(--k-sig)">C=0</text>
+  <text x="380" y="104" text-anchor="start" font-family="var(--mono)" font-size="9" font-weight="600" fill="var(--k-pwr)">c_in=1 →</text>
+
+  <!-- Operands aligned column-by-column -->
+  <text x="370" y="121" font-family="var(--mono)" font-size="12" fill="var(--ink)">0110 0100</text>
+  <text x="580" y="121" text-anchor="end" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">(+100)</text>
+  <text x="362" y="138" text-anchor="end" font-family="var(--mono)" font-size="12" fill="var(--ink)">+</text>
+  <text x="370" y="138" font-family="var(--mono)" font-size="12" fill="var(--ink)">0101 0000</text>
+  <text x="580" y="138" text-anchor="end" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">(+80)</text>
+  <line x1="352" y1="145" x2="580" y2="145" stroke="var(--ink)" stroke-width="1.3"/>
+  <text x="370" y="162" font-family="var(--mono)" font-size="12.5" font-weight="600" fill="var(--k-pwr)">1011 0100</text>
+  <text x="580" y="162" text-anchor="end" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-pwr)">(−76 / 180u)</text>
+
+  <!-- Carry vs Overflow flag badges -->
+  <rect x="338" y="176" width="114" height="38" rx="8" fill="var(--paper)" stroke="var(--k-sig)" stroke-width="1.4"/>
+  <text x="395" y="193" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--k-sig)">CARRY C = 0</text>
+  <text x="395" y="207" text-anchor="middle" font-family="var(--mono)" font-size="9" fill="var(--ink-3)">180 ≤ 255 ok</text>
+
+  <rect x="464" y="176" width="118" height="38" rx="8" fill="var(--paper)" stroke="var(--k-pwr)" stroke-width="1.8"/>
+  <text x="523" y="193" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--k-pwr)">OVERFLOW V = 1</text>
+  <text x="523" y="207" text-anchor="middle" font-family="var(--mono)" font-size="9" fill="var(--k-pwr)">+ + → − wrap</text>
+
+  <text x="320" y="256" text-anchor="middle" font-family="var(--serif)" font-size="18" fill="var(--ink)">Two positives can cross +127 into −128: V = 1 even when C = 0.</text>
+</svg>

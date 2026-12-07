@@ -2,6 +2,7 @@ import type { Rng } from "../lib/rng";
 import type { PowerTriangleSpec } from "../ui/schematics/ac-power-schematic";
 import type { AcNetSpec } from "../ui/schematics/ac-steady-state-schematic";
 import type { AreaCurveSpec } from "../ui/schematics/accumulation-schematic";
+import type { BitGridSpec } from "../ui/schematics/bits-numbers-schematic";
 import type { OpAmpSpec } from "../ui/schematics/op-amps-schematic";
 import type { SlopeWaveSpec } from "../ui/schematics/rates-schematic";
 import type { SuperpositionMixSpec } from "../ui/schematics/superposition-schematic";
@@ -89,7 +90,12 @@ export type ArtName =
   | "acp-complex"
   | "acp-triangle"
   | "acp-correction"
-  | "acp-boss";
+  | "acp-boss"
+  | "bits-binary"
+  | "bits-hex"
+  | "bits-twos"
+  | "bits-overflow"
+  | "bits-boss";
 
 export type EmViz = "charges" | "potential" | "wire" | "generator";
 
@@ -140,7 +146,8 @@ export interface SchematicSpec {
     | "superposition-mix"
     | "opamp"
     | "ac-net"
-    | "power-triangle";
+    | "power-triangle"
+    | "bit-grid";
   volts: number;
   volts2?: number;
   amps?: number;
@@ -155,6 +162,7 @@ export interface SchematicSpec {
   opAmp?: OpAmpSpec;
   acNet?: AcNetSpec;
   powerTriangle?: PowerTriangleSpec;
+  bitGrid?: BitGridSpec;
   note?: string;
 }
 

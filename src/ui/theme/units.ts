@@ -2,6 +2,7 @@ import { AC_BOSS_BONUS, AC_FOOTER } from "../../course/chapters/ac";
 import { AC_POWER_BOSS_BONUS, AC_POWER_FOOTER } from "../../course/chapters/ac-power";
 import { AC_STEADY_BOSS_BONUS, AC_STEADY_FOOTER } from "../../course/chapters/ac-steady-state";
 import { ACCUMULATION_BOSS_BONUS, ACCUMULATION_FOOTER } from "../../course/chapters/accumulation";
+import { BITS_BOSS_BONUS, BITS_FOOTER } from "../../course/chapters/bits-numbers";
 import { EQUIVALENTS_BOSS_BONUS, EQUIVALENTS_FOOTER } from "../../course/chapters/equivalents";
 import { FLIP_FLOPS_BOSS_BONUS, FLIP_FLOPS_FOOTER } from "../../course/chapters/flip-flops-fsm";
 import { KIRCHHOFF_BOSS_BONUS, KIRCHHOFF_FOOTER } from "../../course/chapters/kirchhoff";
@@ -45,6 +46,7 @@ const UNITS: Record<string, UnitId> = {
   "op-amps": "B",
   "ac-steady-state": "E",
   "ac-power": "E",
+  "bits-numbers": "C",
   efields: "I",
   bfields: "I",
   faraday: "I",
@@ -361,6 +363,33 @@ const PRESENTATION: Record<string, ChapterPresentation> = {
         links: [
           { to: "/learn/equivalents/voc-open-circuit", label: "Thévenin equivalents" },
           { to: "/learn/ac-power/power-factor-triangle", label: "power factor & triangle" },
+        ],
+      },
+    },
+  },
+  "bits-numbers": {
+    gateSolution: true,
+    bossBonus: BITS_BOSS_BONUS,
+    footer: BITS_FOOTER,
+    badgeTitle: "Bit Wrangler",
+    bossNote: "Both telemetry registers decoded across unsigned, signed two's complement, hex nibbles, and offset overflow. Boss bonus added and Bit Wrangler unlocked.",
+    asides: {
+      "hexadecimal-nibbles": {
+        lead: "Builds on unsigned binary weights and powers of two from:",
+        links: [{ to: "/learn/bits-numbers/binary-place-values", label: "binary place values" }],
+      },
+      "signed-twos-complement": {
+        lead: "Uses binary weights and nibble grouping from:",
+        links: [
+          { to: "/learn/bits-numbers/binary-place-values", label: "binary place values" },
+          { to: "/learn/bits-numbers/hexadecimal-nibbles", label: "hexadecimal nibbles" },
+        ],
+      },
+      "binary-arithmetic-overflow": {
+        lead: "Combines unsigned limits and signed MSB rules from:",
+        links: [
+          { to: "/learn/bits-numbers/binary-place-values", label: "n-bit unsigned limits" },
+          { to: "/learn/bits-numbers/signed-twos-complement", label: "two's complement" },
         ],
       },
     },

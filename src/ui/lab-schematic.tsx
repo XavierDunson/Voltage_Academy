@@ -4,6 +4,7 @@ import { formatNum, formatQty } from "../lib/format";
 import { PowerTriangleSchematic } from "./schematics/ac-power-schematic";
 import { AcNetSchematic } from "./schematics/ac-steady-state-schematic";
 import { AreaCurveSchematic } from "./schematics/accumulation-schematic";
+import { BitGridSchematic } from "./schematics/bits-numbers-schematic";
 import { OpAmpSchematic } from "./schematics/op-amps-schematic";
 import { SlopeWaveSchematic } from "./schematics/rates-schematic";
 import { SuperpositionMixSchematic } from "./schematics/superposition-schematic";
@@ -40,7 +41,8 @@ export function isLabSchematic(kind: SchematicSpec["kind"]): boolean {
     kind === "superposition-mix" ||
     kind === "opamp" ||
     kind === "ac-net" ||
-    kind === "power-triangle"
+    kind === "power-triangle" ||
+    kind === "bit-grid"
   );
 }
 
@@ -85,6 +87,7 @@ export function LabSchematic({ spec }: { spec: SchematicSpec }) {
         {spec.kind === "power-triangle" && spec.powerTriangle ? (
           <PowerTriangleSchematic spec={spec.powerTriangle} />
         ) : null}
+        {spec.kind === "bit-grid" && spec.bitGrid ? <BitGridSchematic spec={spec.bitGrid} /> : null}
       </svg>
     </figure>
   );

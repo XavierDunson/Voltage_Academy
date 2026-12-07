@@ -1,0 +1,75 @@
+<svg role="img" aria-label="Eight-bit telemetry packet register 10110101 split into two status flags, a six-bit signed payload equal to minus 11, and hex readout 0xB5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M160 24 V256 M320 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">22</text>
+  </g>
+  <text x="72" y="46" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink-3)">TELEMETRY PACKET REGISTER · FLAGS + PAYLOAD + HEX</text>
+
+  <!-- Top 8-bit packet register -->
+  <rect x="42" y="62" width="556" height="96" rx="16" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.5"/>
+  <!-- Field bracket labels -->
+  <text x="138" y="78" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--ink)">FLAGS [7:6]</text>
+  <path d="M86 84 V80 H190 V84" fill="none" stroke="var(--k-ctl)" stroke-width="1.6"/>
+  <text x="382" y="78" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--accent-ink)">6-BIT SIGNED PAYLOAD [5:0]</text>
+  <path d="M212 84 V80 H552 V84" fill="none" stroke="var(--accent)" stroke-width="1.6"/>
+
+  <!-- Field split (b6 | b5) and nibble split (b4 | b3) -->
+  <line x1="201" y1="86" x2="201" y2="148" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <line x1="326" y1="88" x2="326" y2="132" stroke="var(--k-sig)" stroke-width="1.2" stroke-dasharray="2 2"/>
+
+  <!-- Flag bits b7=1, b6=0 -->
+  <rect x="86" y="90" width="48" height="36" rx="8" fill="var(--paper)" stroke="var(--k-ctl)" stroke-width="1.8"/>
+  <text x="110" y="114" text-anchor="middle" font-family="var(--mono)" font-size="16" font-weight="600" fill="var(--ink)">1</text>
+  <text x="110" y="143" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">VALID</text>
+
+  <rect x="142" y="90" width="48" height="36" rx="8" fill="var(--paper)" stroke="var(--k-ctl)" stroke-width="1.4"/>
+  <text x="166" y="114" text-anchor="middle" font-family="var(--mono)" font-size="16" fill="var(--ink-3)">0</text>
+  <text x="166" y="143" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">FAULT</text>
+
+  <!-- 6-bit signed payload bits: 1 1 0 1 0 1 (-32 + 16 + 4 + 1 = -11) -->
+  <rect x="212" y="90" width="48" height="36" rx="8" fill="var(--accent-soft)" stroke="var(--k-pwr)" stroke-width="1.8"/>
+  <text x="236" y="114" text-anchor="middle" font-family="var(--mono)" font-size="16" font-weight="600" fill="var(--k-pwr)">1</text>
+  <text x="236" y="143" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-pwr)">−32</text>
+
+  <rect x="268" y="90" width="48" height="36" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>
+  <text x="292" y="114" text-anchor="middle" font-family="var(--mono)" font-size="16" font-weight="600" fill="var(--accent-ink)">1</text>
+  <text x="292" y="143" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--accent-ink)">16</text>
+
+  <rect x="336" y="90" width="48" height="36" rx="8" fill="var(--paper)" stroke="var(--rule)" stroke-width="1.4"/>
+  <text x="360" y="114" text-anchor="middle" font-family="var(--mono)" font-size="16" fill="var(--ink-3)">0</text>
+  <text x="360" y="143" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">8</text>
+
+  <rect x="392" y="90" width="48" height="36" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>
+  <text x="416" y="114" text-anchor="middle" font-family="var(--mono)" font-size="16" font-weight="600" fill="var(--accent-ink)">1</text>
+  <text x="416" y="143" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--accent-ink)">4</text>
+
+  <rect x="448" y="90" width="48" height="36" rx="8" fill="var(--paper)" stroke="var(--rule)" stroke-width="1.4"/>
+  <text x="472" y="114" text-anchor="middle" font-family="var(--mono)" font-size="16" fill="var(--ink-3)">0</text>
+  <text x="472" y="143" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">2</text>
+
+  <rect x="504" y="90" width="48" height="36" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>
+  <text x="528" y="114" text-anchor="middle" font-family="var(--mono)" font-size="16" font-weight="600" fill="var(--accent-ink)">1</text>
+  <text x="528" y="143" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--accent-ink)">1</text>
+
+  <!-- Bottom 3 readout cards -->
+  <rect x="42" y="168" width="156" height="60" rx="14" fill="var(--paper-hi)" stroke="var(--k-ctl)" stroke-width="1.5"/>
+  <text x="120" y="185" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--ink-3)">FLAGS [7:6]</text>
+  <text x="120" y="203" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">b7 VALID = 1</text>
+  <text x="120" y="219" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="var(--ink-3)">b6 FAULT = 0</text>
+
+  <rect x="212" y="168" width="222" height="60" rx="14" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="323" y="185" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--accent-ink)">SIGNED PAYLOAD [5:0]</text>
+  <text x="323" y="203" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="var(--ink)">110101₂ → −32 + 16 + 4 + 1</text>
+  <text x="323" y="220" text-anchor="middle" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--k-pwr)">payload = −11</text>
+
+  <rect x="448" y="168" width="150" height="60" rx="14" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="523" y="185" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--ink-3)">HEX READOUT</text>
+  <text x="523" y="202" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="var(--k-sig)">1011 | 0101</text>
+  <text x="523" y="221" text-anchor="middle" font-family="var(--mono)" font-size="14" font-weight="600" fill="var(--accent-ink)">0xB5</text>
+
+  <text x="320" y="256" text-anchor="middle" font-family="var(--serif)" font-size="18" fill="var(--ink)">Decode one packet byte into flags, signed payload, and hex.</text>
+</svg>

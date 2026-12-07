@@ -1,4 +1,11 @@
-/** Local progress. No account, no server. The browser keeps the record. */
+/** Course progress on this browser. A saved copy is AES-256-GCM ciphertext. No account and no network call. */
+
+import {
+  openProgressSeal,
+  PROGRESS_ENVELOPE_PREFIX,
+  PROGRESS_STORAGE_KEY,
+  type ProgressSeal,
+} from "./progress-seal";
 
 export interface SolvedStep {
   xp: number;
@@ -18,7 +25,7 @@ export interface Progress {
   introSeen: boolean;
 }
 
-const KEY = "voltage-academy-progress-v1";
+const KEY = PROGRESS_STORAGE_KEY;
 
 export function emptyProgress(): Progress {
   return {
@@ -36,6 +43,7 @@ export function emptyProgress(): Progress {
 }
 
 export interface Store {
+  ready: Promise<void>;
   get(): Progress;
   award(key: string, xp: number): { progress: Progress; gained: number; leveled: boolean };
   completeLesson(id: string, badge?: string): Progress;
@@ -44,17 +52,84 @@ export interface Store {
   seeIntro(): Progress;
   reset(): Progress;
   subscribe(listener: () => void): () => void;
+  whenIdle(): Promise<void>;
 }
 
-export function createStore(storage: Pick<Storage, "getItem" | "setItem" | "removeItem"> | null): Store {
-  let current = read(storage);
+type StorageLike = Pick<Storage, "getItem" | "setItem" | "removeItem">;
+
+export function createStore(storage: StorageLike | null, sealSource: Promise<ProgressSeal | null> | ProgressSeal | null = null): Store {
+  let current = emptyProgress();
+  let seal: ProgressSeal | null = null;
+  let epoch = 0;
+  let writeChain = Promise.resolve();
   const listeners = new Set<() => void>();
-  const write = (next: Progress) => {
-    current = next;
-    storage?.setItem(KEY, JSON.stringify(next));
+  const notify = () => {
     for (const listener of listeners) listener();
   };
+  const persist = async (snapshot: Progress, seen: number) => {
+    if (!storage || !seal || seen !== epoch) return;
+    const sealed = await seal.protect(JSON.stringify(snapshot));
+    if (!storage || seen !== epoch) return;
+    storage.setItem(KEY, sealed);
+  };
+  const write = (next: Progress) => {
+    current = next;
+    epoch += 1;
+    const seen = epoch;
+    const snapshot = next;
+    notify();
+    writeChain = writeChain.then(async () => {
+      await ready;
+      try {
+        await persist(snapshot, seen);
+      } catch {
+        // The in-memory record stays. A refused write must not stall the next one.
+      }
+    });
+  };
+  const ready = (async () => {
+    try {
+      seal = isThenable(sealSource) ? await sealSource : sealSource;
+      if (!storage) return;
+      const raw = storage.getItem(KEY);
+      if (raw === null || epoch !== 0) return;
+      if (seal && raw.startsWith(PROGRESS_ENVELOPE_PREFIX)) {
+        try {
+          const json = await seal.unprotect(raw);
+          if (epoch !== 0) return;
+          current = parseProgress(json);
+        } catch {
+          if (epoch !== 0) return;
+          current = emptyProgress();
+        }
+        return;
+      }
+      if (isProgressJson(raw)) {
+        if (epoch !== 0) return;
+        current = parseProgress(raw);
+        if (!seal) {
+          storage.removeItem(KEY);
+          return;
+        }
+        try {
+          const sealed = await seal.protect(JSON.stringify(current));
+          if (epoch !== 0) return;
+          storage.setItem(KEY, sealed);
+        } catch {
+          if (epoch === 0) storage.removeItem(KEY);
+        }
+        return;
+      }
+      if (!raw.startsWith(PROGRESS_ENVELOPE_PREFIX)) storage.removeItem(KEY);
+    } finally {
+      notify();
+    }
+  })().catch(() => {
+    seal = null;
+    notify();
+  });
   return {
+    ready,
     get: () => current,
     award(key, xp) {
       const before = levelFor(current.xp).level;
@@ -96,14 +171,23 @@ export function createStore(storage: Pick<Storage, "getItem" | "setItem" | "remo
       return next;
     },
     reset() {
-      const next = emptyProgress();
-      storage?.removeItem(KEY);
-      write(next);
-      return next;
+      current = emptyProgress();
+      epoch += 1;
+      const seen = epoch;
+      notify();
+      writeChain = writeChain.then(async () => {
+        await ready;
+        if (seen !== epoch || !storage) return;
+        storage.removeItem(KEY);
+      });
+      return current;
     },
     subscribe(listener) {
       listeners.add(listener);
       return () => listeners.delete(listener);
+    },
+    whenIdle() {
+      return writeChain;
     },
   };
 }
@@ -162,16 +246,28 @@ function touchStreak(progress: Progress, today = localDay()): Progress {
   return { ...progress, streak, bestStreak: Math.max(progress.bestStreak, streak), lastDay: today };
 }
 
-function read(storage: Pick<Storage, "getItem"> | null): Progress {
-  if (!storage) return emptyProgress();
+function parseProgress(raw: string): Progress {
+  const parsed = JSON.parse(raw) as Partial<Progress>;
+  return {
+    ...emptyProgress(),
+    ...parsed,
+    steps: parsed.steps ?? {},
+    lessons: parsed.lessons ?? [],
+    badges: parsed.badges ?? [],
+  };
+}
+
+function isProgressJson(raw: string): boolean {
   try {
-    const raw = storage.getItem(KEY);
-    if (!raw) return emptyProgress();
-    const parsed = JSON.parse(raw) as Partial<Progress>;
-    return { ...emptyProgress(), ...parsed, steps: parsed.steps ?? {}, lessons: parsed.lessons ?? [], badges: parsed.badges ?? [] };
+    const parsed = JSON.parse(raw) as unknown;
+    return typeof parsed === "object" && parsed !== null && !Array.isArray(parsed);
   } catch {
-    return emptyProgress();
+    return false;
   }
+}
+
+function isThenable(value: Promise<ProgressSeal | null> | ProgressSeal | null): value is Promise<ProgressSeal | null> {
+  return typeof (value as { then?: unknown } | null)?.then === "function";
 }
 
 const memory = new Map<string, string>();
@@ -194,4 +290,4 @@ function browserStorage(): Pick<Storage, "getItem" | "setItem" | "removeItem"> |
   }
 }
 
-export const progressStore = createStore(browserStorage());
+export const progressStore = createStore(browserStorage(), openProgressSeal());

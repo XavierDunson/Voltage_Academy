@@ -6,10 +6,16 @@ import "@fontsource/outfit/400.css";
 import "@fontsource/outfit/600.css";
 import "katex/dist/katex.min.css";
 import App from "./App";
+import { progressStore } from "./lib/progress";
 import "./styles.css";
 
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);
+async function start() {
+  await progressStore.ready;
+  createRoot(document.getElementById("root")!).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  );
+}
+
+void start();

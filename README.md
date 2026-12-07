@@ -4,6 +4,8 @@ A browser companion for a first electrical-engineering course, written for someo
 
 **Design rules:** every UI change must follow [DESIGN.md](DESIGN.md), the project's hard design ruleset.
 
+**Agents:** read [AGENTS.md](AGENTS.md) before changing the course or the app.
+
 Chapters 1–5 are playable: units, Ohm's law, power, series-parallel networks, and Kirchhoff's laws (KCL, KVL, and the voltage and current dividers those laws explain). Each has short readings, step-by-step problems, hints, and a boss. Later chapters are outlines, plus playable tools for the unit circle, polar form, De Moivre, and an RC charging curve. The electricity and magnetism chapters at the end of the path are playable too: electric fields and potential, magnetic fields, and changing fields (Faraday, Lenz, generators, transformers, and Maxwell's four laws as a story). They use draggable field pictures instead of the circuit bench. Progress, XP, levels, and the daily streak stay in `localStorage`.
 
 Those field chapters stay locked behind the earlier bosses. In a dev build, visit `/#/preview` (or open the app with `?preview=em`) to unlock them in this browser for review. That switch is not in the menu, and it is absent from production builds.

@@ -18,6 +18,7 @@ import { OP_AMPS_BOSS_BONUS, OP_AMPS_FOOTER } from "../../course/chapters/op-amp
 import { RATES_BOSS_BONUS, RATES_FOOTER } from "../../course/chapters/rates";
 import { RLC_BOSS_BONUS, RLC_FOOTER } from "../../course/chapters/rlc-second-order";
 import { SEMICONDUCTORS_BOSS_BONUS, SEMICONDUCTORS_FOOTER } from "../../course/chapters/semiconductors";
+import { SMALL_SIGNAL_BOSS_BONUS, SMALL_SIGNAL_FOOTER } from "../../course/chapters/small-signal";
 import { STORAGE_BOSS_BONUS, STORAGE_FOOTER } from "../../course/chapters/storage";
 import { SUPERPOSITION_BOSS_BONUS, SUPERPOSITION_FOOTER } from "../../course/chapters/superposition";
 
@@ -62,6 +63,7 @@ const UNITS: Record<string, UnitId> = {
   diodes: "G",
   bjts: "G",
   mosfets: "G",
+  "small-signal": "G",
   efields: "I",
   bfields: "I",
   faraday: "I",
@@ -597,6 +599,46 @@ const PRESENTATION: Record<string, ChapterPresentation> = {
         links: [
           { to: "/learn/mosfets/mosfet-cutoff-triode-sat", label: "cutoff vs. triode regions" },
           { to: "/learn/mosfets/mosfet-lowside-switch", label: "low-side switching" },
+        ],
+      },
+    },
+  },
+  "small-signal": {
+    gateSolution: true,
+    bossBonus: SMALL_SIGNAL_BOSS_BONUS,
+    footer: SMALL_SIGNAL_FOOTER,
+    badgeTitle: "Gain Architect",
+    bossNote: "Stage 1 hybrid-π extraction, Stage 2 MOSFET parameters, and all three cascade loading dividers verified. Boss bonus added and Gain Architect unlocked.",
+    asides: {
+      "bias-to-small-signal": {
+        lead: "Uses tangent slopes, superposition source-zeroing, and BJT Q-points from:",
+        links: [
+          { to: "/learn/rates/average-to-instant", label: "tangent slope at a point" },
+          { to: "/learn/superposition/linearity-scaling", label: "superposition and linearity" },
+          { to: "/learn/bjts/voltage-divider-bias", label: "BJT Q-point biasing" },
+        ],
+      },
+      "hybrid-pi-gm-ro": {
+        lead: "Extends BJT current gain and small-signal Q-point linearization from:",
+        links: [
+          { to: "/learn/bjts/bjt-currents-beta", label: "collector and base gain β" },
+          { to: "/learn/small-signal/bias-to-small-signal", label: "Q-point linearization and gm" },
+        ],
+      },
+      "common-emitter-source-gain": {
+        lead: "Combines parallel collector paths and AC source-zeroing from:",
+        links: [
+          { to: "/learn/networks/parallel", label: "parallel resistors" },
+          { to: "/learn/equivalents/rth-sources-off", label: "sources-off output resistance" },
+          { to: "/learn/small-signal/hybrid-pi-gm-ro", label: "hybrid-π gm, rπ, and r0" },
+        ],
+      },
+      "rin-rout-loading": {
+        lead: "Uses input/output voltage dividers and buffer isolation from:",
+        links: [
+          { to: "/learn/kirchhoff/voltage-divider", label: "voltage divider" },
+          { to: "/learn/op-amps/ideal-op-amp-rules", label: "high-Rin loading isolation" },
+          { to: "/learn/small-signal/common-emitter-source-gain", label: "CE and CS voltage gain" },
         ],
       },
     },

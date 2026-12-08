@@ -13,6 +13,7 @@ import { OpAmpSchematic } from "./schematics/op-amps-schematic";
 import { PnJunctionSchematic } from "./schematics/pn-junction-schematic";
 import { SlopeWaveSchematic } from "./schematics/rates-schematic";
 import { RlcResponseSchematic } from "./schematics/rlc-second-order-schematic";
+import { SmallSignalSchematic } from "./schematics/small-signal-schematic";
 import { SuperpositionMixSchematic } from "./schematics/superposition-schematic";
 
 const INK = "var(--ink)";
@@ -54,7 +55,8 @@ export function isLabSchematic(kind: SchematicSpec["kind"]): boolean {
     kind === "pn-junction" ||
     kind === "diode-circuit" ||
     kind === "bjt-circuit" ||
-    kind === "mosfet-circuit"
+    kind === "mosfet-circuit" ||
+    kind === "small-signal-pi"
   );
 }
 
@@ -95,6 +97,13 @@ export function LabSchematic({ spec }: { spec: SchematicSpec }) {
     return (
       <figure className="schematic k5-schematic">
         <MosfetCircuitSchematic spec={spec.mosfetCircuit} />
+      </figure>
+    );
+  }
+  if (spec.kind === "small-signal-pi" && spec.smallSignal) {
+    return (
+      <figure className="schematic k5-schematic">
+        <SmallSignalSchematic spec={spec.smallSignal} />
       </figure>
     );
   }

@@ -19,6 +19,7 @@ import { opAmpsChapter } from "./chapters/op-amps";
 import { ratesChapter } from "./chapters/rates";
 import { rlcSecondOrderChapter } from "./chapters/rlc-second-order";
 import { semiconductorsChapter } from "./chapters/semiconductors";
+import { smallSignalChapter } from "./chapters/small-signal";
 import { storageChapter } from "./chapters/storage";
 import { superpositionChapter } from "./chapters/superposition";
 import { emPreviewUnlocks } from "./preview";
@@ -1558,6 +1559,7 @@ export const CHAPTERS: Chapter[] = [
   diodesChapter,
   bjtsChapter,
   mosfetsChapter,
+  smallSignalChapter,
   electricChapter,
   magneticChapter,
   faradayChapter,

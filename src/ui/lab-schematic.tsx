@@ -8,6 +8,7 @@ import { BitGridSchematic } from "./schematics/bits-numbers-schematic";
 import { BjtCircuitSchematic } from "./schematics/bjt-circuit-schematic";
 import { DesignSpecSchematic } from "./schematics/design-spec-schematic";
 import { DiodeCircuitSchematic } from "./schematics/diode-circuit-schematic";
+import { MosfetCircuitSchematic } from "./schematics/mosfet-circuit-schematic";
 import { OpAmpSchematic } from "./schematics/op-amps-schematic";
 import { PnJunctionSchematic } from "./schematics/pn-junction-schematic";
 import { SlopeWaveSchematic } from "./schematics/rates-schematic";
@@ -52,7 +53,8 @@ export function isLabSchematic(kind: SchematicSpec["kind"]): boolean {
     kind === "design-spec" ||
     kind === "pn-junction" ||
     kind === "diode-circuit" ||
-    kind === "bjt-circuit"
+    kind === "bjt-circuit" ||
+    kind === "mosfet-circuit"
   );
 }
 
@@ -86,6 +88,13 @@ export function LabSchematic({ spec }: { spec: SchematicSpec }) {
     return (
       <figure className="schematic k5-schematic">
         <BjtCircuitSchematic spec={spec.bjtCircuit} />
+      </figure>
+    );
+  }
+  if (spec.kind === "mosfet-circuit" && spec.mosfetCircuit) {
+    return (
+      <figure className="schematic k5-schematic">
+        <MosfetCircuitSchematic spec={spec.mosfetCircuit} />
       </figure>
     );
   }

@@ -1,0 +1,96 @@
+<svg role="img" aria-label="Complementary CMOS inverter stacking PMOS pull-up and NMOS pull-down devices from VDD to ground beside the voltage transfer curve showing zero static current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M160 24 V256 M320 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">28</text>
+  </g>
+
+  <!-- Left card: Complementary CMOS Inverter Stack -->
+  <rect x="38" y="62" width="274" height="168" rx="16" fill="var(--paper-hi)" stroke="var(--rule)" stroke-width="1.4"/>
+  <text x="175" y="80" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">CMOS INVERTER STACK</text>
+
+  <!-- Top VDD rail -->
+  <line x1="170" y1="94" x2="206" y2="94" stroke="var(--k-pwr)" stroke-width="2" stroke-linecap="round"/>
+  <text x="214" y="98" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--k-pwr)">VDD</text>
+
+  <!-- PMOS pull-up (y=102..132) -->
+  <line x1="188" y1="94" x2="188" y2="104" stroke="var(--k-pwr)" stroke-width="1.8"/>
+  <line x1="158" y1="103" x2="158" y2="131" stroke="var(--k-pwr)" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="151" cy="117" r="3.6" fill="var(--paper-hi)" stroke="var(--k-pwr)" stroke-width="1.6"/>
+  <line x1="166" y1="102" x2="166" y2="109" stroke="var(--k-pwr)" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="166" y1="113" x2="166" y2="121" stroke="var(--k-pwr)" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="166" y1="125" x2="166" y2="132" stroke="var(--k-pwr)" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M166 105 H188" fill="none" stroke="var(--k-pwr)" stroke-width="1.8"/>
+  <path d="M166 117 H188" fill="none" stroke="var(--k-pwr)" stroke-width="1.4"/>
+  <polygon points="186,117 179,113.5 179,120.5" fill="var(--k-pwr)"/>
+  <path d="M166 129 H188 V145" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="200" y="119" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--k-pwr)">PMOS (pull-up)</text>
+
+  <!-- Shared output node Vout -->
+  <circle cx="188" cy="145" r="3.8" fill="var(--accent)"/>
+  <line x1="188" y1="145" x2="254" y2="145" stroke="var(--accent)" stroke-width="2"/>
+  <circle cx="254" cy="145" r="3.2" fill="var(--accent)"/>
+  <text x="260" y="149" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">Vout</text>
+
+  <!-- NMOS pull-down (y=158..188) -->
+  <line x1="188" y1="145" x2="188" y2="161" stroke="var(--ink)" stroke-width="1.8"/>
+  <line x1="158" y1="159" x2="158" y2="187" stroke="var(--k-sig)" stroke-width="2" stroke-linecap="round"/>
+  <line x1="166" y1="158" x2="166" y2="165" stroke="var(--k-sig)" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="166" y1="169" x2="166" y2="177" stroke="var(--k-sig)" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="166" y1="181" x2="166" y2="188" stroke="var(--k-sig)" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M166 161 H188" fill="none" stroke="var(--k-sig)" stroke-width="1.8"/>
+  <path d="M166 173 H188" fill="none" stroke="var(--k-sig)" stroke-width="1.4"/>
+  <polygon points="168,173 175,169.5 175,176.5" fill="var(--k-sig)"/>
+  <path d="M166 185 H188 V196" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="200" y="177" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--k-sig)">NMOS (pull-down)</text>
+
+  <!-- Ground symbol -->
+  <path d="M178 196 H198 M182 200 H194 M185 204 H191" stroke="var(--k-gnd)" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- Shared input Vin -->
+  <circle cx="88" cy="145" r="3.4" fill="var(--ink)"/>
+  <text x="80" y="149" text-anchor="end" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink)">Vin</text>
+  <line x1="88" y1="145" x2="118" y2="145" stroke="var(--ink)" stroke-width="1.8"/>
+  <circle cx="118" cy="145" r="3" fill="var(--ink)"/>
+  <path d="M147 117 H118 V173 H158" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/>
+
+  <text x="175" y="218" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--ok-ink)">one device OFF at rail → ID(static) ≈ 0</text>
+
+  <!-- Right card: Voltage Transfer Curve (VTC) -->
+  <rect x="328" y="62" width="274" height="168" rx="16" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="1.6"/>
+  <text x="465" y="80" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">VTC &amp; ZERO STATIC CURRENT</text>
+
+  <!-- Axes -->
+  <line x1="368" y1="98" x2="368" y2="192" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="364" y1="190" x2="564" y2="190" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="368" y="93" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--ink)">Vout</text>
+  <text x="588" y="194" text-anchor="end" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--ink)">Vin</text>
+
+  <!-- VDD guide -->
+  <line x1="368" y1="108" x2="550" y2="108" stroke="var(--rule)" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="362" y="112" text-anchor="end" font-family="var(--mono)" font-size="9" font-weight="600" fill="var(--k-pwr)">VDD</text>
+  <text x="546" y="202" text-anchor="middle" font-family="var(--mono)" font-size="9" font-weight="600" fill="var(--k-sig)">VDD</text>
+
+  <!-- Transition current spike IDD centered at VM -->
+  <path d="M420 190 C442 190 448 164 458 164 C468 164 474 190 496 190 Z" fill="var(--k-ctl)" fill-opacity="0.22"/>
+  <path d="M420 190 C442 190 448 164 458 164 C468 164 474 190 496 190" fill="none" stroke="var(--k-pwr)" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Sharp CMOS VTC curve -->
+  <path d="M368 108 H414 C440 108 446 130 458 148 C470 166 476 190 502 190 H546" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/>
+
+  <!-- Switching threshold VM -->
+  <line x1="458" y1="148" x2="458" y2="190" stroke="var(--ink-3)" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <circle cx="458" cy="148" r="4" fill="var(--k-ctl)" stroke="var(--paper-hi)" stroke-width="1.4"/>
+  <text x="458" y="202" text-anchor="middle" font-family="var(--mono)" font-size="9" font-weight="600" fill="var(--accent-ink)">VM</text>
+
+  <text x="412" y="124" text-anchor="middle" font-family="var(--mono)" font-size="9" font-weight="600" fill="var(--k-pwr)">PMOS ON</text>
+  <text x="524" y="180" text-anchor="middle" font-family="var(--mono)" font-size="9" font-weight="600" fill="var(--k-sig)">NMOS ON</text>
+  <text x="520" y="144" text-anchor="middle" font-family="var(--mono)" font-size="8.5" font-weight="600" fill="var(--k-pwr)">IDD pulse</text>
+
+  <text x="465" y="218" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">VTC flips sharply around VM ≈ VDD/2</text>
+
+  <text x="320" y="258" text-anchor="middle" font-family="var(--serif)" font-size="16.5" fill="var(--ink)">PMOS and NMOS alternate so static current stays zero.</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" role="img" aria-label="MOSFET Builder badge">
+  <circle cx="36" cy="36" r="34" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.6"/>
+  <circle cx="36" cy="36" r="28" fill="none" stroke="var(--accent)" stroke-width="1.4"/>
+  <!-- Insulated-gate enhancement NMOS glyph -->
+  <line x1="18" y1="38" x2="29" y2="38" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="18" cy="38" r="1.8" fill="var(--accent)"/>
+  <line x1="29" y1="22" x2="29" y2="41" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+  <!-- Three-segment enhancement channel (insulated gap from gate) -->
+  <line x1="34" y1="21" x2="34" y2="26" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+  <line x1="34" y1="29.5" x2="34" y2="34.5" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+  <line x1="34" y1="38" x2="34" y2="43" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+  <!-- Drain, body arrow, and source leads -->
+  <path d="M34 23.5 H46 V17" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="46" cy="17" r="1.8" fill="var(--k-pwr)"/>
+  <path d="M34 32 H46 V40.5" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="36,32 41,29.5 41,34.5" fill="var(--accent-ink)"/>
+  <path d="M34 40.5 H46 V47" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="36" y="59" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-size="7.5" font-weight="600" letter-spacing="0.8">FET</text>
+</svg>

@@ -13,6 +13,7 @@ import { EQUIVALENTS_BOSS_BONUS, EQUIVALENTS_FOOTER } from "../../course/chapter
 import { FLIP_FLOPS_BOSS_BONUS, FLIP_FLOPS_FOOTER } from "../../course/chapters/flip-flops-fsm";
 import { KIRCHHOFF_BOSS_BONUS, KIRCHHOFF_FOOTER } from "../../course/chapters/kirchhoff";
 import { LINEAR_SYSTEMS_BOSS_BONUS, LINEAR_SYSTEMS_FOOTER } from "../../course/chapters/linear-systems";
+import { MOSFETS_BOSS_BONUS, MOSFETS_FOOTER } from "../../course/chapters/mosfets";
 import { OP_AMPS_BOSS_BONUS, OP_AMPS_FOOTER } from "../../course/chapters/op-amps";
 import { RATES_BOSS_BONUS, RATES_FOOTER } from "../../course/chapters/rates";
 import { RLC_BOSS_BONUS, RLC_FOOTER } from "../../course/chapters/rlc-second-order";
@@ -60,6 +61,7 @@ const UNITS: Record<string, UnitId> = {
   semiconductors: "G",
   diodes: "G",
   bjts: "G",
+  mosfets: "G",
   efields: "I",
   bfields: "I",
   faraday: "I",
@@ -564,6 +566,37 @@ const PRESENTATION: Record<string, ChapterPresentation> = {
         links: [
           { to: "/learn/kirchhoff/voltage-divider", label: "voltage divider" },
           { to: "/learn/equivalents/voc-open-circuit", label: "Thévenin equivalents" },
+        ],
+      },
+    },
+  },
+  mosfets: {
+    gateSolution: true,
+    bossBonus: MOSFETS_BOSS_BONUS,
+    footer: MOSFETS_FOOTER,
+    badgeTitle: "Gate Driver",
+    bossNote: "CMOS gate stage, low-side power switch conduction loss, and active pre-driver saturation bias verified. Boss bonus added and Gate Driver unlocked.",
+    asides: {
+      "quadratic-ids-biasing": {
+        lead: "Builds on KVL loops and MOSFET operating regions from:",
+        links: [
+          { to: "/learn/kirchhoff/kvl", label: "walking one loop with KVL" },
+          { to: "/learn/mosfets/mosfet-cutoff-triode-sat", label: "cutoff, triode, and saturation" },
+        ],
+      },
+      "mosfet-lowside-switch": {
+        lead: "Applies series loop resistance, I²R heating, and low-side switching from:",
+        links: [
+          { to: "/learn/networks/series", label: "series, one current" },
+          { to: "/learn/power/three-forms", label: "P = I²R in a resistor" },
+          { to: "/learn/bjts/bjt-as-switch", label: "BJT low-side switches" },
+        ],
+      },
+      "cmos-inverter-link": {
+        lead: "Pairs NMOS and PMOS switching thresholds alongside:",
+        links: [
+          { to: "/learn/mosfets/mosfet-cutoff-triode-sat", label: "cutoff vs. triode regions" },
+          { to: "/learn/mosfets/mosfet-lowside-switch", label: "low-side switching" },
         ],
       },
     },

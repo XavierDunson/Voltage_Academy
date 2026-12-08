@@ -6,6 +6,7 @@ import type { BitGridSpec } from "../ui/schematics/bits-numbers-schematic";
 import type { BjtCircuitSpec } from "../ui/schematics/bjt-circuit-schematic";
 import type { DesignSpecSpec } from "../ui/schematics/design-spec-schematic";
 import type { DiodeCircuitSpec } from "../ui/schematics/diode-circuit-schematic";
+import type { MosfetCircuitSpec } from "../ui/schematics/mosfet-circuit-schematic";
 import type { OpAmpSpec } from "../ui/schematics/op-amps-schematic";
 import type { PnJunctionSpec } from "../ui/schematics/pn-junction-schematic";
 import type { SlopeWaveSpec } from "../ui/schematics/rates-schematic";
@@ -125,7 +126,12 @@ export type ArtName =
   | "bjt-regions"
   | "bjt-switch"
   | "bjt-bias"
-  | "bjt-boss";
+  | "bjt-boss"
+  | "mosfet-regions"
+  | "mosfet-bias"
+  | "mosfet-switch"
+  | "mosfet-cmos"
+  | "mosfet-boss";
 
 export type EmViz = "charges" | "potential" | "wire" | "generator";
 
@@ -182,7 +188,8 @@ export interface SchematicSpec {
     | "design-spec"
     | "pn-junction"
     | "diode-circuit"
-    | "bjt-circuit";
+    | "bjt-circuit"
+    | "mosfet-circuit";
   volts: number;
   volts2?: number;
   amps?: number;
@@ -203,6 +210,7 @@ export interface SchematicSpec {
   pnJunction?: PnJunctionSpec;
   diodeCircuit?: DiodeCircuitSpec;
   bjtCircuit?: BjtCircuitSpec;
+  mosfetCircuit?: MosfetCircuitSpec;
   note?: string;
 }
 

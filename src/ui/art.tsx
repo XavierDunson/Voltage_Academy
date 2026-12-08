@@ -38,6 +38,12 @@ import {
   SemiconductorsBadge,
   type SemiconductorsArtName,
 } from "./semiconductors-art";
+import {
+  isSmallSignalArt,
+  SmallSignalArt,
+  SmallSignalBadge,
+  type SmallSignalArtName,
+} from "./small-signal-art";
 import { isStorageArt, StorageArt, StorageBadge, type StorageArtName } from "./storage-art";
 import {
   isSuperpositionArt,
@@ -68,6 +74,7 @@ type ClassicArt = Exclude<
   | DiodesArtName
   | BjtArtName
   | MosfetArtName
+  | SmallSignalArtName
 >;
 
 export function Logo({ size = 28 }: { size?: number }) {
@@ -134,6 +141,7 @@ export function Art({ name }: { name: ArtName }) {
   if (isDiodesArt(name)) return <DiodesArt name={name} />;
   if (isBjtArt(name)) return <BjtArt name={name} />;
   if (isMosfetArt(name)) return <MosfetArt name={name} />;
+  if (isSmallSignalArt(name)) return <SmallSignalArt name={name} />;
   if (isEmArt(name)) {
     return (
       <div className="art-frame" data-unit="I" data-art={name}>
@@ -432,6 +440,7 @@ export function Badge({ id, earned = true }: { id: string; earned?: boolean }) {
   if (id === "diodes") return <DiodesBadge earned={earned} />;
   if (id === "bjts") return <BjtBadge earned={earned} />;
   if (id === "mosfets") return <MosfetBadge earned={earned} />;
+  if (id === "small-signal") return <SmallSignalBadge earned={earned} />;
   if (id === "efields" || id === "bfields" || id === "faraday") return <EmBadge id={id} />;
   const chapter = CHAPTERS.find((item) => item.id === id);
   const numeral = String(chapter?.number ?? "").padStart(2, "0");

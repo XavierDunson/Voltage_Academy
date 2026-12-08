@@ -1,0 +1,85 @@
+<svg role="img" aria-label="Hybrid-pi small-signal equivalent circuit with input resistance rpi, dependent current source gm times vpi, and output resistance ro alongside BJT and MOSFET transconductance formulas" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M160 24 V256 M320 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">29</text>
+  </g>
+
+  <!-- Left card: Hybrid-pi circuit -->
+  <rect x="36" y="62" width="356" height="168" rx="16" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="1.6"/>
+  <text x="214" y="80" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--accent-ink)">HYBRID-π SMALL-SIGNAL MODEL</text>
+
+  <!-- Input node B / G -->
+  <circle cx="72" cy="112" r="3.6" fill="var(--k-sig)"/>
+  <text x="64" y="116" text-anchor="end" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--k-sig)">B/G</text>
+  <line x1="72" y1="112" x2="140" y2="112" stroke="var(--ink)" stroke-width="1.9"/>
+
+  <!-- Input voltage polarity v_pi -->
+  <text x="114" y="128" text-anchor="end" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--k-sig)">+</text>
+  <text x="114" y="151" text-anchor="end" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--k-sig)">vπ</text>
+  <text x="114" y="175" text-anchor="end" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--k-sig)">−</text>
+
+  <!-- Input resistance r_pi across B-E -->
+  <circle cx="140" cy="112" r="3.5" fill="var(--k-sig)"/>
+  <line x1="140" y1="112" x2="140" y2="122" stroke="var(--k-sig)" stroke-width="1.9"/>
+  <path d="M140 122 v4 l7 4 -14 7 14 7 -14 7 14 7 -7 4 v12" fill="none" stroke="var(--k-sig)" stroke-width="2" stroke-linejoin="round"/>
+  <line x1="140" y1="174" x2="140" y2="184" stroke="var(--k-sig)" stroke-width="1.9"/>
+  <text x="155" y="145" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--k-sig)">rπ</text>
+  <text x="155" y="159" font-family="var(--mono)" font-size="8.5" fill="var(--ink-3)">(∞ FET)</text>
+
+  <!-- Output collector/drain rail -->
+  <line x1="252" y1="112" x2="360" y2="112" stroke="var(--ink)" stroke-width="1.9"/>
+  <circle cx="360" cy="112" r="3.6" fill="var(--k-pwr)"/>
+  <text x="368" y="116" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--k-pwr)">C/D</text>
+
+  <!-- Dependent current source gm * v_pi -->
+  <circle cx="252" cy="112" r="3.5" fill="var(--accent)"/>
+  <line x1="252" y1="112" x2="252" y2="125" stroke="var(--accent)" stroke-width="2"/>
+  <polygon points="252,125 272,148 252,171 232,148" fill="var(--paper)" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>
+  <line x1="252" y1="136" x2="252" y2="156" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+  <polygon points="248,154 256,154 252,161" fill="var(--accent)"/>
+  <line x1="252" y1="171" x2="252" y2="184" stroke="var(--accent)" stroke-width="2"/>
+  <text x="252" y="103" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--accent-ink)">gm·vπ</text>
+
+  <!-- Parallel output resistance ro -->
+  <circle cx="324" cy="112" r="3.2" fill="var(--ink)"/>
+  <line x1="324" y1="112" x2="324" y2="122" stroke="var(--ink)" stroke-width="1.9"/>
+  <path d="M324 122 v4 l7 4 -14 7 14 7 -14 7 14 7 -7 4 v12" fill="none" stroke="var(--ink)" stroke-width="1.9" stroke-linejoin="round"/>
+  <line x1="324" y1="174" x2="324" y2="184" stroke="var(--ink)" stroke-width="1.9"/>
+  <text x="339" y="151" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">ro</text>
+
+  <!-- Common E/S ground bus -->
+  <line x1="72" y1="184" x2="360" y2="184" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="72" cy="184" r="3" fill="var(--k-gnd)"/>
+  <text x="64" y="188" text-anchor="end" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink)">E/S</text>
+  <g stroke="var(--k-gnd)" stroke-width="1.8" stroke-linecap="round">
+    <line x1="214" y1="184" x2="214" y2="191"/>
+    <line x1="204" y1="191" x2="224" y2="191"/>
+    <line x1="208" y1="196" x2="220" y2="196"/>
+    <line x1="212" y1="201" x2="216" y2="201"/>
+  </g>
+
+  <text x="214" y="219" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">vπ (or vgs) across input controls gm·vπ</text>
+
+  <!-- Right card: Device Formulas -->
+  <rect x="404" y="62" width="200" height="168" rx="16" fill="var(--paper-hi)" stroke="var(--rule)" stroke-width="1.4"/>
+  <text x="504" y="80" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--ink-3)">BJT &amp; MOSFET PARAMS</text>
+  <line x1="418" y1="88" x2="590" y2="88" stroke="var(--rule)"/>
+
+  <text x="422" y="104" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--k-pwr)">BJT (active)</text>
+  <text x="422" y="120" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink)">gm = IC / VT</text>
+  <text x="422" y="135" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-sig)">rπ = β / gm</text>
+
+  <line x1="418" y1="144" x2="590" y2="144" stroke="var(--rule)"/>
+  <text x="422" y="160" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--k-sig)">MOSFET (saturation)</text>
+  <text x="422" y="176" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink)">gm = 2·ID / Vov</text>
+  <text x="422" y="191" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">rπ = ∞  (IG = 0)</text>
+
+  <line x1="418" y1="199" x2="590" y2="199" stroke="var(--rule)"/>
+  <text x="504" y="217" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--accent-ink)">ro = VA/IC = 1/(λ·ID)</text>
+
+  <text x="320" y="258" text-anchor="middle" font-family="var(--serif)" font-size="16.5" fill="var(--ink)">One small-signal skeleton models both BJTs and MOSFETs at Q.</text>
+</svg>

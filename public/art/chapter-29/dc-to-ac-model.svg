@@ -1,0 +1,116 @@
+<svg role="img" aria-label="Transistor Q-point tangent linearization showing small-signal slope gm turning delta v into delta i beside DC supply rails shorting to AC ground" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M160 24 V256 M320 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">29</text>
+  </g>
+
+  <!-- Left card: Q-point tangent linearization -->
+  <rect x="36" y="62" width="286" height="168" rx="16" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="1.6"/>
+  <text x="179" y="80" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--accent-ink)">TANGENT LINEARIZATION AT Q</text>
+
+  <!-- Axes -->
+  <line x1="102" y1="92" x2="102" y2="190" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="98" y1="186" x2="294" y2="186" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/>
+  <text x="95" y="99" text-anchor="end" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--ink)">IC/ID</text>
+  <text x="294" y="200" text-anchor="end" font-family="var(--mono)" font-size="9" fill="var(--ink-3)">VBE/VGS</text>
+
+  <!-- Small-signal wiggle projection bands -->
+  <rect x="178" y="96" width="28" height="90" fill="var(--k-sig)" fill-opacity="0.07"/>
+  <rect x="102" y="131" width="104" height="18" fill="var(--accent)" fill-opacity="0.09"/>
+  <line x1="102" y1="131" x2="206" y2="131" stroke="var(--accent)" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="102" y1="149" x2="178" y2="149" stroke="var(--accent)" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="178" y1="149" x2="178" y2="186" stroke="var(--k-sig)" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="206" y1="131" x2="206" y2="186" stroke="var(--k-sig)" stroke-width="1" stroke-dasharray="3 3"/>
+
+  <!-- DC Q-point crosshairs -->
+  <line x1="102" y1="140" x2="192" y2="140" stroke="var(--ink-3)" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <line x1="192" y1="140" x2="192" y2="186" stroke="var(--ink-3)" stroke-width="1.1" stroke-dasharray="4 3"/>
+
+  <!-- Nonlinear transistor transfer curve IC(VBE) / ID(VGS) -->
+  <path d="M108 171.7 L128 167.1 L148 161 L168 153 L192 140 L212 125.3 L232 105.8 L240 96.4" fill="none" stroke="var(--k-sig)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Tangent line at Q (slope = gm) -->
+  <line x1="136" y1="175.8" x2="258" y2="97.8" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
+  <text x="242" y="128" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--accent-ink)">slope = gm</text>
+
+  <!-- Q-point dot -->
+  <circle cx="192" cy="140" r="4.5" fill="var(--accent)" stroke="var(--paper-hi)" stroke-width="1.5"/>
+  <text x="183" y="131" text-anchor="end" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--accent-ink)">Q</text>
+
+  <!-- Input small-signal wiggle delta v and output wiggle delta i -->
+  <path d="M178 194 Q185 189 192 194 T206 194" fill="none" stroke="var(--k-sig)" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="192" y="205" text-anchor="middle" font-family="var(--mono)" font-size="9" font-weight="600" fill="var(--k-sig)">Δv</text>
+
+  <path d="M88 131 Q82 135.5 88 140 T88 149" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="79" y="144" text-anchor="end" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--accent-ink)">Δi</text>
+
+  <text x="179" y="220" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--accent-ink)">Δi = gm · Δv  (small Δv around Q)</text>
+
+  <!-- Right card: DC supplies -> AC ground -->
+  <rect x="334" y="62" width="270" height="168" rx="16" fill="var(--paper-hi)" stroke="var(--rule)" stroke-width="1.4"/>
+  <text x="469" y="80" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--ink-3)">DC SUPPLIES → AC GROUND</text>
+
+  <!-- Sub-circuit A: DC + AC bias -->
+  <text x="394" y="96" text-anchor="middle" font-family="var(--mono)" font-size="9" font-weight="600" fill="var(--k-pwr)">DC + AC</text>
+  <line x1="378" y1="106" x2="410" y2="106" stroke="var(--k-pwr)" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="394" cy="106" r="3.2" fill="var(--k-pwr)"/>
+  <text x="415" y="109" font-family="var(--mono)" font-size="9" font-weight="600" fill="var(--k-pwr)">VCC</text>
+
+  <path d="M394 106 v6 l5 3 -10 5 10 5 -10 5 5 3 v11" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linejoin="round"/>
+  <text x="406" y="128" font-family="var(--mono)" font-size="8.5" fill="var(--ink-3)">RC</text>
+
+  <circle cx="394" cy="144" r="3" fill="var(--ink)"/>
+  <line x1="394" y1="144" x2="418" y2="144" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="421" y="147" font-family="var(--mono)" font-size="8.5" fill="var(--ink)">VQ+Δv</text>
+
+  <!-- Simple transistor symbol in DC+AC -->
+  <circle cx="390" cy="166" r="12" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.4"/>
+  <line x1="384" y1="158" x2="384" y2="174" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+  <path d="M384 162 L394 155 V144" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+  <path d="M384 170 L394 177 V188" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+  <polygon points="393.5,176.6 388.5,175.8 391,172.2" fill="var(--ink)"/>
+  <line x1="352" y1="166" x2="384" y2="166" stroke="var(--k-sig)" stroke-width="1.6"/>
+  <text x="348" y="160" font-family="var(--mono)" font-size="8.5" font-weight="600" fill="var(--k-sig)">VQ+vin</text>
+  <g stroke="var(--k-gnd)" stroke-width="1.5" stroke-linecap="round">
+    <line x1="386" y1="188" x2="402" y2="188"/>
+    <line x1="389" y1="192" x2="399" y2="192"/>
+  </g>
+
+  <!-- Center transition arrow -->
+  <line x1="452" y1="144" x2="478" y2="144" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+  <polygon points="476,140 484,144 476,148" fill="var(--accent)"/>
+  <text x="467" y="135" text-anchor="middle" font-family="var(--mono)" font-size="8.5" font-weight="600" fill="var(--accent-ink)">ΔDC=0</text>
+
+  <!-- Sub-circuit B: AC Small-signal -->
+  <text x="542" y="96" text-anchor="middle" font-family="var(--mono)" font-size="9" font-weight="600" fill="var(--ok-ink)">AC ONLY</text>
+  <rect x="514" y="100" width="56" height="16" rx="5" fill="var(--accent-soft)" stroke="var(--ok-ink)" stroke-width="1.2"/>
+  <text x="542" y="111" text-anchor="middle" font-family="var(--mono)" font-size="8.5" font-weight="600" fill="var(--ok-ink)">AC GND</text>
+
+  <path d="M542 116 v4 l5 3 -10 5 10 5 -10 5 5 3 v7" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linejoin="round"/>
+  <text x="554" y="136" font-family="var(--mono)" font-size="8.5" fill="var(--ink-3)">RC</text>
+
+  <circle cx="542" cy="148" r="3.4" fill="var(--accent)"/>
+  <line x1="542" y1="148" x2="568" y2="148" stroke="var(--accent)" stroke-width="1.8"/>
+  <text x="572" y="151" font-family="var(--mono)" font-size="9" font-weight="600" fill="var(--accent-ink)">vout</text>
+
+  <!-- AC transistor symbol -->
+  <circle cx="538" cy="168" r="12" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.5"/>
+  <line x1="532" y1="160" x2="532" y2="176" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+  <path d="M532 164 L542 157 V148" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+  <path d="M532 172 L542 179 V188" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+  <polygon points="541.5,178.6 536.5,177.8 539,174.2" fill="var(--accent)"/>
+  <line x1="496" y1="168" x2="532" y2="168" stroke="var(--k-sig)" stroke-width="1.8"/>
+  <text x="502" y="162" font-family="var(--mono)" font-size="9" font-weight="600" fill="var(--k-sig)">vin</text>
+  <g stroke="var(--k-gnd)" stroke-width="1.5" stroke-linecap="round">
+    <line x1="534" y1="188" x2="550" y2="188"/>
+    <line x1="537" y1="192" x2="547" y2="192"/>
+  </g>
+
+  <text x="469" y="218" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">Constant DC rails become 0 V AC ground</text>
+
+  <text x="320" y="258" text-anchor="middle" font-family="var(--serif)" font-size="16.5" fill="var(--ink)">Linearize at Q with slope gm, then short DC supplies to AC ground.</text>
+</svg>

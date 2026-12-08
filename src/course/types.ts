@@ -11,6 +11,7 @@ import type { OpAmpSpec } from "../ui/schematics/op-amps-schematic";
 import type { PnJunctionSpec } from "../ui/schematics/pn-junction-schematic";
 import type { SlopeWaveSpec } from "../ui/schematics/rates-schematic";
 import type { RlcResponseSpec } from "../ui/schematics/rlc-second-order-schematic";
+import type { SmallSignalSpec } from "../ui/schematics/small-signal-schematic";
 import type { SuperpositionMixSpec } from "../ui/schematics/superposition-schematic";
 
 export type ArtName =
@@ -131,7 +132,12 @@ export type ArtName =
   | "mosfet-bias"
   | "mosfet-switch"
   | "mosfet-cmos"
-  | "mosfet-boss";
+  | "mosfet-boss"
+  | "ss-bias"
+  | "ss-hybrid-pi"
+  | "ss-gain"
+  | "ss-loading"
+  | "ss-boss";
 
 export type EmViz = "charges" | "potential" | "wire" | "generator";
 
@@ -189,7 +195,8 @@ export interface SchematicSpec {
     | "pn-junction"
     | "diode-circuit"
     | "bjt-circuit"
-    | "mosfet-circuit";
+    | "mosfet-circuit"
+    | "small-signal-pi";
   volts: number;
   volts2?: number;
   amps?: number;
@@ -211,6 +218,7 @@ export interface SchematicSpec {
   diodeCircuit?: DiodeCircuitSpec;
   bjtCircuit?: BjtCircuitSpec;
   mosfetCircuit?: MosfetCircuitSpec;
+  smallSignal?: SmallSignalSpec;
   note?: string;
 }
 

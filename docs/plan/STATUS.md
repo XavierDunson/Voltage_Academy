@@ -16,7 +16,7 @@ The repo-root `ROADMAP.md` is a separate running note of the path. For chapter 9
 
 ## How `main` differs from the plan
 
-`CHAPTERS` order on `main`: 1 Math warm-up, 2 Charge voltage Ohm, 3 Power, 4 Series/parallel, 5 Kirchhoff, 6 Linear systems, 7 Thévenin and Norton, 8 Capacitors and the exponential, 9 Sine waves (mounted playable), 10 Phasors (partial), 11 Calculus preview (outline), 15 Flip-flops and state machines (built on branch `antigravity/ch15-flip-flops-fsm`), 16 Rates of change (built on branch `antigravity/ch16-rates`), 17 Accumulation, e and ln (built on branch `antigravity/ch17-accumulation`), 18 Superposition and source transforms (built on branch `antigravity/ch18-superposition`), 19 Operational amplifiers (built on branch `antigravity/ch19-op-amps`), 20 AC steady-state analysis (built on branch `antigravity/ch20-ac-steady-state`), 21 AC power (built on branch `antigravity/ch21-ac-power`), 22 Bits and number systems (built on branch `antigravity/ch22-bits-numbers`), 23 Second-order RLC circuits (built on branch `antigravity/ch23-rlc-second-order`), 24 Model it: a design mini-project (built on branch `antigravity/ch24-design-mini-project`), 25 Semiconductors 101 (built on branch `antigravity/ch25-semiconductors`), 26 Diodes and diode circuits (built on branch `antigravity/ch26-diodes`), 27 BJTs: bipolar junction transistors (built on branch `antigravity/ch27-bjts`), 28 MOSFETs and CMOS logic (built on branch `antigravity/ch28-mosfets`), then 35 Electric fields, 36 Magnetic fields, 37 Changing fields.
+`CHAPTERS` order on `main`: 1 Math warm-up, 2 Charge voltage Ohm, 3 Power, 4 Series/parallel, 5 Kirchhoff, 6 Linear systems, 7 Thévenin and Norton, 8 Capacitors and the exponential, 9 Sine waves (mounted playable), 10 Phasors (partial), 11 Calculus preview (outline), 15 Flip-flops and state machines (built on branch `antigravity/ch15-flip-flops-fsm`), 16 Rates of change (built on branch `antigravity/ch16-rates`), 17 Accumulation, e and ln (built on branch `antigravity/ch17-accumulation`), 18 Superposition and source transforms (built on branch `antigravity/ch18-superposition`), 19 Operational amplifiers (built on branch `antigravity/ch19-op-amps`), 20 AC steady-state analysis (built on branch `antigravity/ch20-ac-steady-state`), 21 AC power (built on branch `antigravity/ch21-ac-power`), 22 Bits and number systems (built on branch `antigravity/ch22-bits-numbers`), 23 Second-order RLC circuits (built on branch `antigravity/ch23-rlc-second-order`), 24 Model it: a design mini-project (built on branch `antigravity/ch24-design-mini-project`), 25 Semiconductors 101 (built on branch `antigravity/ch25-semiconductors`), 26 Diodes and diode circuits (built on branch `antigravity/ch26-diodes`), 27 BJTs: bipolar junction transistors (built on branch `antigravity/ch27-bjts`), 28 MOSFETs and CMOS logic (built on branch `antigravity/ch28-mosfets`), 29 Small-signal amplifiers (built on branch `antigravity/ch29-small-signal`), then 35 Electric fields, 36 Magnetic fields, 37 Changing fields.
 
 Against [ROADMAP.md](ROADMAP.md):
 
@@ -62,7 +62,7 @@ Against [ROADMAP.md](ROADMAP.md):
 | 26 | Diodes & Diode Circuits | Built on branch `antigravity/ch26-diodes` as chapter 26 `diodes` (Unit G, 5 playable lessons + `DiodeCircuitSchematic` + boss). PR #14's preview also includes a diode lesson. |
 | 27 | BJTs | Built on branch `antigravity/ch27-bjts` as chapter 27 `bjts` (Unit G, 5 playable lessons + `BjtCircuitSchematic` + boss). PR #14's preview includes transistors as switches. |
 | 28 | MOSFETs | Built on branch `antigravity/ch28-mosfets` as chapter 28 `mosfets` (Unit G, 5 playable lessons + `MosfetCircuitSchematic` + boss). |
-| 29 | Small-Signal Amplifiers | Not started. |
+| 29 | Small-Signal Amplifiers | Built on branch `antigravity/ch29-small-signal` as chapter 29 `small-signal` (Unit G, 5 playable lessons + `SmallSignalSchematic` + boss). |
 | 30 | Signals & Fourier Series | Not started. |
 | 31 | The Fourier Transform | Not started. |
 | 32 | Laplace & Transfer Functions | Not started. |
@@ -101,6 +101,7 @@ Against [ROADMAP.md](ROADMAP.md):
 | 26 | `diodes` | Diodes and diode circuits | Built on `antigravity/ch26-diodes`. Playable (5 lessons + `DiodeCircuitSchematic` + boss). |
 | 27 | `bjts` | BJTs: bipolar junction transistors | Built on `antigravity/ch27-bjts`. Playable (5 lessons + `BjtCircuitSchematic` + boss). |
 | 28 | `mosfets` | MOSFETs and CMOS logic | Built on `antigravity/ch28-mosfets`. Playable (5 lessons + `MosfetCircuitSchematic` + boss). |
+| 29 | `small-signal` | Small-signal amplifiers | Built on `antigravity/ch29-small-signal`. Playable (5 lessons + `SmallSignalSchematic` + boss). |
 | 35 | `efields` | Electric fields and potential | Live on main. Merged PR #3. Playable. |
 | 36 | `bfields` | Magnetic fields | Live on main. Merged PR #3. Playable. |
 | 37 | `faraday` | Changing fields | Live on main. Merged PR #3. Playable. |

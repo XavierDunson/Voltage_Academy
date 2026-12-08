@@ -1,0 +1,102 @@
+<svg role="img" aria-label="Common-emitter and common-source AC equivalent with parallel ro, RC or RD, and RL producing an inverted 180-degree output wave with gain minus gm times ro parallel RC parallel RL" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M160 24 V256 M320 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">29</text>
+  </g>
+
+  <!-- Left card: CE / CS AC Equivalent -->
+  <rect x="36" y="62" width="356" height="168" rx="16" fill="var(--paper-hi)" stroke="var(--rule)" stroke-width="1.4"/>
+  <text x="214" y="80" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--ink-3)">CE / CS AC EQUIVALENT</text>
+
+  <!-- Ground bus -->
+  <line x1="66" y1="184" x2="352" y2="184" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+  <g stroke="var(--k-gnd)" stroke-width="1.8" stroke-linecap="round">
+    <line x1="224" y1="184" x2="224" y2="191"/>
+    <line x1="214" y1="191" x2="234" y2="191"/>
+    <line x1="218" y1="196" x2="230" y2="196"/>
+    <line x1="222" y1="201" x2="226" y2="201"/>
+  </g>
+
+  <!-- Input source vin and r_pi -->
+  <circle cx="66" cy="146" r="12" fill="var(--paper)" stroke="var(--k-sig)" stroke-width="1.8"/>
+  <path d="M58 146 Q62 139 66 146 T74 146" fill="none" stroke="var(--k-sig)" stroke-width="1.6" stroke-linecap="round"/>
+  <text x="49" y="150" text-anchor="end" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--k-sig)">vin</text>
+  <line x1="66" y1="134" x2="66" y2="108" stroke="var(--ink)" stroke-width="1.8"/>
+  <line x1="66" y1="158" x2="66" y2="184" stroke="var(--ink)" stroke-width="1.8"/>
+  <line x1="66" y1="108" x2="112" y2="108" stroke="var(--ink)" stroke-width="1.8"/>
+
+  <!-- r_pi -->
+  <circle cx="112" cy="108" r="3" fill="var(--k-sig)"/>
+  <line x1="112" y1="108" x2="112" y2="120" stroke="var(--k-sig)" stroke-width="1.7"/>
+  <path d="M112 120 v4 l6 3.5 -12 6.5 12 6.5 -12 6.5 12 6.5 -6 3.5 v27" fill="none" stroke="var(--k-sig)" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="124" y="148" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--k-sig)">rπ</text>
+  <text x="124" y="160" font-family="var(--mono)" font-size="8" fill="var(--ink-3)">(∞ CS)</text>
+
+  <!-- Dependent current source gm*vin -->
+  <line x1="190" y1="108" x2="190" y2="122" stroke="var(--accent)" stroke-width="2"/>
+  <polygon points="190,122 208,144 190,166 172,144" fill="var(--paper)" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>
+  <line x1="190" y1="133" x2="190" y2="152" stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round"/>
+  <polygon points="186,150 194,150 190,157" fill="var(--accent)"/>
+  <line x1="190" y1="166" x2="190" y2="184" stroke="var(--accent)" stroke-width="2"/>
+  <text x="180" y="99" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--accent-ink)">gm·vin</text>
+
+  <!-- Output node rail & pulling arrow -->
+  <line x1="190" y1="108" x2="374" y2="108" stroke="var(--ink)" stroke-width="1.9"/>
+  <line x1="244" y1="98" x2="222" y2="98" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round"/>
+  <polygon points="224,94.5 216,98 224,101.5" fill="var(--accent)"/>
+  <text x="234" y="92" text-anchor="middle" font-family="var(--mono)" font-size="8.5" font-weight="600" fill="var(--accent-ink)">ic</text>
+
+  <!-- Parallel ro -->
+  <circle cx="250" cy="108" r="3" fill="var(--ink)"/>
+  <line x1="250" y1="108" x2="250" y2="120" stroke="var(--ink-3)" stroke-width="1.7"/>
+  <path d="M250 120 v4 l6 3.5 -12 6.5 12 6.5 -12 6.5 12 6.5 -6 3.5 v27" fill="none" stroke="var(--ink-3)" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="262" y="148" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">ro</text>
+
+  <!-- Parallel RC / RD -->
+  <circle cx="300" cy="108" r="3" fill="var(--ink)"/>
+  <line x1="300" y1="108" x2="300" y2="120" stroke="var(--ink)" stroke-width="1.8"/>
+  <path d="M300 120 v4 l6 3.5 -12 6.5 12 6.5 -12 6.5 12 6.5 -6 3.5 v27" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="312" y="146" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--ink)">RC</text>
+  <text x="312" y="157" font-family="var(--mono)" font-size="8" fill="var(--ink-3)">/RD</text>
+
+  <!-- Parallel RL -->
+  <circle cx="352" cy="108" r="3.4" fill="var(--accent)"/>
+  <line x1="352" y1="108" x2="352" y2="120" stroke="var(--accent)" stroke-width="2"/>
+  <path d="M352 120 v4 l6 3.5 -12 6.5 12 6.5 -12 6.5 12 6.5 -6 3.5 v27" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="364" y="148" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--accent-ink)">RL</text>
+
+  <!-- vout dot -->
+  <circle cx="374" cy="108" r="3.5" fill="var(--accent)"/>
+  <text x="374" y="99" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--accent-ink)">vout</text>
+
+  <text x="214" y="219" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">ic pulls out of node ⇒ vout = −ic·(ro‖RC‖RL)</text>
+
+  <!-- Right card: 180-deg phase inversion + gain badge -->
+  <rect x="404" y="62" width="200" height="168" rx="16" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="1.6"/>
+  <text x="504" y="80" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--accent-ink)">180° PHASE INVERSION</text>
+
+  <!-- Dashed peak-to-trough phase guides -->
+  <line x1="474" y1="96" x2="474" y2="180" stroke="var(--rule)" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <line x1="522" y1="96" x2="522" y2="180" stroke="var(--rule)" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+  <!-- Top input wave vin -->
+  <line x1="446" y1="112" x2="554" y2="112" stroke="var(--rule)" stroke-width="1"/>
+  <path d="M450 112 Q462 96 474 112 T498 112 T522 112 T546 112" fill="none" stroke="var(--k-sig)" stroke-width="2" stroke-linecap="round"/>
+  <text x="438" y="116" text-anchor="end" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--k-sig)">vin</text>
+
+  <!-- Bottom inverted wave vout -->
+  <line x1="446" y1="158" x2="554" y2="158" stroke="var(--rule)" stroke-width="1"/>
+  <path d="M450 158 Q462 184 474 158 T498 158 T522 158 T546 158" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
+  <text x="438" y="162" text-anchor="end" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--accent-ink)">vout</text>
+  <text x="574" y="140" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--k-pwr)">180°</text>
+
+  <!-- Highlighted gain pill -->
+  <rect x="418" y="191" width="172" height="27" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3"/>
+  <text x="504" y="209" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">Av = −gm(ro ‖ RC ‖ RL)</text>
+
+  <text x="320" y="258" text-anchor="middle" font-family="var(--serif)" font-size="16.5" fill="var(--ink)">Downward gm·vπ current across ro ‖ RC ‖ RL inverts vout by 180°.</text>
+</svg>

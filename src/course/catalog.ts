@@ -4,6 +4,7 @@ import { acPowerChapter } from "./chapters/ac-power";
 import { acSteadyStateChapter } from "./chapters/ac-steady-state";
 import { accumulationChapter } from "./chapters/accumulation";
 import { bitsNumbersChapter } from "./chapters/bits-numbers";
+import { bjtsChapter } from "./chapters/bjts";
 import { designMiniProjectChapter } from "./chapters/design-mini-project";
 import { diodesChapter } from "./chapters/diodes";
 import { electricChapter } from "./chapters/em-fields";
@@ -1554,6 +1555,7 @@ export const CHAPTERS: Chapter[] = [
   designMiniProjectChapter,
   semiconductorsChapter,
   diodesChapter,
+  bjtsChapter,
   electricChapter,
   magneticChapter,
   faradayChapter,

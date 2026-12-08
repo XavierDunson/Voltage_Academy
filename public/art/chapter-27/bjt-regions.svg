@@ -1,0 +1,88 @@
+<svg role="img" aria-label="BJT output characteristic curves IC versus VCE showing shaded cutoff floor, saturation knee near 0.2 volts, active plateau, and DC load line intersecting at the Q-point" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M160 24 V256 M320 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">27</text>
+  </g>
+
+  <!-- Left card: IC vs VCE output characteristic family + load line -->
+  <rect x="36" y="62" width="376" height="166" rx="16" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="224" y="80" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink-3)">OUTPUT CURVES (IC vs VCE)</text>
+
+  <!-- Shaded operating zones -->
+  <rect x="86" y="98" width="38" height="90" fill="var(--k-pwr)" fill-opacity="0.11"/>
+  <rect x="124" y="98" width="250" height="90" fill="var(--accent)" fill-opacity="0.05"/>
+  <rect x="86" y="188" width="288" height="10" fill="var(--ink)" fill-opacity="0.08"/>
+
+  <!-- Saturation knee boundary VCE(sat) ~ 0.2 V -->
+  <line x1="124" y1="96" x2="124" y2="198" stroke="var(--k-pwr)" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <text x="105" y="109" text-anchor="middle" font-family="var(--mono)" font-size="9" font-weight="600" fill="var(--k-pwr)">SAT</text>
+  <text x="124" y="213" text-anchor="middle" font-family="var(--mono)" font-size="9" font-weight="600" fill="var(--k-pwr)">0.2 V</text>
+
+  <!-- Active & Cutoff zone labels -->
+  <text x="330" y="108" text-anchor="middle" font-family="var(--mono)" font-size="9" font-weight="600" fill="var(--accent-ink)">ACTIVE</text>
+  <text x="292" y="196" text-anchor="middle" font-family="var(--mono)" font-size="8.5" fill="var(--ink-3)">CUTOFF (IB = 0)</text>
+
+  <!-- Characteristic family for IB1..IB4 -->
+  <path d="M86 198 Q106 118 124 118 L368 113" fill="none" stroke="var(--k-sig)" stroke-width="1.9" stroke-linecap="round"/>
+  <text x="373" y="116" text-anchor="start" font-family="var(--mono)" font-size="9" font-weight="600" fill="var(--k-sig)">IB4</text>
+
+  <path d="M86 198 Q106 136 124 136 L368 131" fill="none" stroke="var(--k-sig)" stroke-width="1.9" stroke-linecap="round"/>
+  <text x="373" y="134" text-anchor="start" font-family="var(--mono)" font-size="9" font-weight="600" fill="var(--k-sig)">IB3</text>
+
+  <path d="M86 198 Q106 155 124 155 L368 150" fill="none" stroke="var(--k-sig)" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="373" y="153" text-anchor="start" font-family="var(--mono)" font-size="9" font-weight="600" fill="var(--k-sig)">IB2</text>
+
+  <path d="M86 198 Q106 174 124 174 L368 170" fill="none" stroke="var(--k-sig)" stroke-width="1.9" stroke-linecap="round"/>
+  <text x="373" y="173" text-anchor="start" font-family="var(--mono)" font-size="9" font-weight="600" fill="var(--k-sig)">IB1</text>
+
+  <!-- Axes -->
+  <path d="M86 198 H378 M86 198 V94" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round"/>
+  <text x="79" y="94" text-anchor="end" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--ink-3)">IC</text>
+  <text x="383" y="202" text-anchor="start" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--ink-3)">VCE</text>
+  <text x="80" y="201" text-anchor="end" font-family="var(--mono)" font-size="9" fill="var(--ink-3)">0</text>
+
+  <!-- DC Load line from (86,108) to (362,198), intersecting IB2 at Q(224, 153) -->
+  <line x1="86" y1="108" x2="362" y2="198" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="86" cy="108" r="3.2" fill="var(--accent)"/>
+  <text x="80" y="112" text-anchor="end" font-family="var(--mono)" font-size="9" font-weight="600" fill="var(--accent-ink)">VCC/RC</text>
+  <circle cx="362" cy="198" r="3.2" fill="var(--accent)"/>
+  <text x="362" y="213" text-anchor="middle" font-family="var(--mono)" font-size="9" font-weight="600" fill="var(--accent-ink)">VCC</text>
+
+  <!-- Q-point projections and glowing dot -->
+  <line x1="86" y1="153" x2="224" y2="153" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <line x1="224" y1="153" x2="224" y2="198" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <text x="80" y="156" text-anchor="end" font-family="var(--mono)" font-size="9" font-weight="600" fill="var(--accent-ink)">ICQ</text>
+  <text x="224" y="213" text-anchor="middle" font-family="var(--mono)" font-size="9" font-weight="600" fill="var(--accent-ink)">VCEQ</text>
+
+  <circle cx="224" cy="153" r="8.5" fill="var(--accent)" fill-opacity="0.22"/>
+  <circle cx="224" cy="153" r="4.8" fill="var(--accent)" stroke="var(--paper-hi)" stroke-width="1.8"/>
+  <text x="235" y="144" text-anchor="start" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--accent-ink)">Q-point</text>
+
+  <!-- Right card: Three operating regions summary -->
+  <rect x="426" y="62" width="180" height="166" rx="16" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="1.6"/>
+  <text x="516" y="80" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">OPERATING REGIONS</text>
+  <line x1="440" y1="89" x2="592" y2="89" stroke="var(--rule)"/>
+
+  <circle cx="446" cy="105" r="3.6" fill="var(--ink-3)"/>
+  <text x="456" y="108" text-anchor="start" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--ink)">CUTOFF (OFF)</text>
+  <text x="456" y="121" text-anchor="start" font-family="var(--mono)" font-size="9" fill="var(--ink-3)">IB = 0 · VCE ≈ VCC</text>
+
+  <line x1="440" y1="129" x2="592" y2="129" stroke="var(--rule-soft)"/>
+  <circle cx="446" cy="143" r="3.6" fill="var(--accent)"/>
+  <text x="456" y="146" text-anchor="start" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--accent-ink)">ACTIVE (AMP)</text>
+  <text x="456" y="159" text-anchor="start" font-family="var(--mono)" font-size="9" fill="var(--ink)">IC = β·IB · VCE &gt; 0.2 V</text>
+
+  <line x1="440" y1="167" x2="592" y2="167" stroke="var(--rule-soft)"/>
+  <circle cx="446" cy="181" r="3.6" fill="var(--k-pwr)"/>
+  <text x="456" y="184" text-anchor="start" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-pwr)">SATURATION (ON)</text>
+  <text x="456" y="197" text-anchor="start" font-family="var(--mono)" font-size="9" fill="var(--ink-3)">VCE(sat) ≈ 0.2 V</text>
+
+  <line x1="440" y1="205" x2="592" y2="205" stroke="var(--rule)"/>
+  <text x="516" y="219" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--accent-ink)">IC = (VCC − VCE)/RC</text>
+
+  <text x="320" y="258" text-anchor="middle" font-family="var(--serif)" font-size="18" fill="var(--ink)">The load line sets where the BJT sits across cutoff, active, and saturation.</text>
+</svg>

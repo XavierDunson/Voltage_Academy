@@ -10,6 +10,7 @@ import {
 } from "./ac-steady-state-art";
 import { AccumulationArt, AccumulationBadge, isAccumulationArt, type AccumulationArtName } from "./accumulation-art";
 import { BitsNumbersArt, BitsNumbersBadge, isBitsNumbersArt, type BitsNumbersArtName } from "./bits-numbers-art";
+import { BjtArt, BjtBadge, isBjtArt, type BjtArtName } from "./bjt-art";
 import {
   DesignProjectArt,
   DesignProjectBadge,
@@ -64,6 +65,7 @@ type ClassicArt = Exclude<
   | DesignProjectArtName
   | SemiconductorsArtName
   | DiodesArtName
+  | BjtArtName
 >;
 
 export function Logo({ size = 28 }: { size?: number }) {
@@ -128,6 +130,7 @@ export function Art({ name }: { name: ArtName }) {
   if (isDesignProjectArt(name)) return <DesignProjectArt name={name} />;
   if (isSemiconductorsArt(name)) return <SemiconductorsArt name={name} />;
   if (isDiodesArt(name)) return <DiodesArt name={name} />;
+  if (isBjtArt(name)) return <BjtArt name={name} />;
   if (isEmArt(name)) {
     return (
       <div className="art-frame" data-unit="I" data-art={name}>
@@ -424,6 +427,7 @@ export function Badge({ id, earned = true }: { id: string; earned?: boolean }) {
   if (id === "design-mini-project") return <DesignProjectBadge earned={earned} />;
   if (id === "semiconductors") return <SemiconductorsBadge earned={earned} />;
   if (id === "diodes") return <DiodesBadge earned={earned} />;
+  if (id === "bjts") return <BjtBadge earned={earned} />;
   if (id === "efields" || id === "bfields" || id === "faraday") return <EmBadge id={id} />;
   const chapter = CHAPTERS.find((item) => item.id === id);
   const numeral = String(chapter?.number ?? "").padStart(2, "0");

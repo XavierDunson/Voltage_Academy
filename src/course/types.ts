@@ -3,6 +3,7 @@ import type { PowerTriangleSpec } from "../ui/schematics/ac-power-schematic";
 import type { AcNetSpec } from "../ui/schematics/ac-steady-state-schematic";
 import type { AreaCurveSpec } from "../ui/schematics/accumulation-schematic";
 import type { BitGridSpec } from "../ui/schematics/bits-numbers-schematic";
+import type { BjtCircuitSpec } from "../ui/schematics/bjt-circuit-schematic";
 import type { DesignSpecSpec } from "../ui/schematics/design-spec-schematic";
 import type { DiodeCircuitSpec } from "../ui/schematics/diode-circuit-schematic";
 import type { OpAmpSpec } from "../ui/schematics/op-amps-schematic";
@@ -119,7 +120,12 @@ export type ArtName =
   | "diode-shockley"
   | "diode-rectifier"
   | "diode-zener"
-  | "diode-boss";
+  | "diode-boss"
+  | "bjt-currents"
+  | "bjt-regions"
+  | "bjt-switch"
+  | "bjt-bias"
+  | "bjt-boss";
 
 export type EmViz = "charges" | "potential" | "wire" | "generator";
 
@@ -175,7 +181,8 @@ export interface SchematicSpec {
     | "rlc-response"
     | "design-spec"
     | "pn-junction"
-    | "diode-circuit";
+    | "diode-circuit"
+    | "bjt-circuit";
   volts: number;
   volts2?: number;
   amps?: number;
@@ -195,6 +202,7 @@ export interface SchematicSpec {
   designSpec?: DesignSpecSpec;
   pnJunction?: PnJunctionSpec;
   diodeCircuit?: DiodeCircuitSpec;
+  bjtCircuit?: BjtCircuitSpec;
   note?: string;
 }
 

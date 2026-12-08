@@ -1,0 +1,98 @@
+<svg role="img" aria-label="Cascaded two-stage BJT driver combining a low-side Q1 logic switch with a stabilized Q2 active output driver beside four operating verification checks" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M160 24 V256 M320 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">27</text>
+  </g>
+
+  <!-- Left card: Two-stage cascaded switch + stabilized driver -->
+  <rect x="34" y="62" width="374" height="166" rx="16" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="50" y="80" text-anchor="start" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink-3)">2-STAGE BJT DRIVER</text>
+
+  <!-- +VCC and GND rails -->
+  <line x1="176" y1="88" x2="344" y2="88" stroke="var(--k-pwr)" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="344" cy="88" r="3.4" fill="var(--k-pwr)"/>
+  <text x="353" y="92" text-anchor="start" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-pwr)">+VCC</text>
+
+  <line x1="176" y1="192" x2="344" y2="192" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+  <g stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round">
+    <line x1="248" y1="192" x2="248" y2="198"/>
+    <line x1="239" y1="198" x2="257" y2="198"/>
+    <line x1="243" y1="203" x2="253" y2="203"/>
+    <line x1="246" y1="207" x2="250" y2="207"/>
+  </g>
+
+  <!-- Stage 1: Logic drive -> RB1 -> Q1 switch -->
+  <rect x="46" y="128" width="44" height="30" rx="7" fill="var(--paper)" stroke="var(--k-sig)" stroke-width="1.5"/>
+  <text x="68" y="147" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--k-sig)">VIN</text>
+  <line x1="90" y1="143" x2="104" y2="143" stroke="var(--ink)" stroke-width="1.8"/>
+  <path d="M104 143 h4 l4 -7 7 14 7 -14 7 14 4 -7 h5" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="123" y="129" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--ink)">RB1</text>
+  <line x1="142" y1="143" x2="176" y2="143" stroke="var(--ink)" stroke-width="1.8"/>
+
+  <!-- Stage 1 RC1 -->
+  <line x1="192" y1="88" x2="192" y2="93" stroke="var(--ink)" stroke-width="1.8"/>
+  <path d="M192 93 v3 l6 3 -12 5 12 5 -12 5 6 3 v9" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linejoin="round"/>
+  <text x="176" y="110" text-anchor="end" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--ink)">RC1</text>
+
+  <!-- Q1 NPN -->
+  <circle cx="184" cy="143" r="16" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/>
+  <line x1="176" y1="133" x2="176" y2="153" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M176 138 L192 128 V126" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M176 148 L192 158 V192" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round"/>
+  <polygon points="191,157.4 183.8,156.6 187.4,151" fill="var(--k-sig)"/>
+  <text x="164" y="170" text-anchor="end" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--k-sig)">Q1</text>
+
+  <!-- Inter-stage coupling tap from Vc1 -> RB2 -> Q2 -->
+  <circle cx="192" cy="126" r="3.6" fill="var(--accent)"/>
+  <text x="206" y="118" text-anchor="start" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--accent-ink)">Vc1</text>
+  <path d="M192 126 H222 V143 H232" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M232 143 h4 l4 -7 7 14 7 -14 7 14 4 -7 h5" fill="none" stroke="var(--accent)" stroke-width="1.9" stroke-linejoin="round"/>
+  <text x="251" y="129" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--accent-ink)">RB2</text>
+  <line x1="270" y1="143" x2="294" y2="143" stroke="var(--accent)" stroke-width="2"/>
+
+  <!-- Stage 2: Load RL, Q2 driver, RE stabilization -->
+  <line x1="310" y1="88" x2="310" y2="93" stroke="var(--accent)" stroke-width="2"/>
+  <path d="M310 93 v3 l6 3 -12 5 12 5 -12 5 6 3 v9" fill="none" stroke="var(--accent)" stroke-width="1.9" stroke-linejoin="round"/>
+  <text x="324" y="110" text-anchor="start" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--accent-ink)">RL</text>
+
+  <!-- Q2 NPN -->
+  <circle cx="302" cy="143" r="16" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/>
+  <line x1="294" y1="133" x2="294" y2="153" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M294 138 L310 128 V126" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M294 148 L310 158 V162" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round"/>
+  <polygon points="309,157.4 301.8,156.6 305.4,151" fill="var(--accent)"/>
+  <text x="282" y="170" text-anchor="end" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--accent-ink)">Q2</text>
+
+  <!-- Output tap Vout -->
+  <circle cx="310" cy="126" r="3.6" fill="var(--accent)"/>
+  <line x1="310" y1="126" x2="364" y2="126" stroke="var(--accent)" stroke-width="2"/>
+  <circle cx="364" cy="126" r="3.4" fill="var(--accent)"/>
+  <text x="372" y="130" text-anchor="start" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--accent-ink)">Vout</text>
+
+  <!-- Emitter resistor RE -->
+  <path d="M310 162 v2 l6 2.5 -12 4.5 12 4.5 -12 4.5 6 2.5 v9.5" fill="none" stroke="var(--k-ana)" stroke-width="1.9" stroke-linejoin="round"/>
+  <text x="325" y="179" text-anchor="start" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--ok-ink)">RE</text>
+
+  <!-- Stage labels along bottom -->
+  <text x="120" y="218" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--k-sig)">Q1: switch stage</text>
+  <text x="326" y="218" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--accent-ink)">Q2: active driver</text>
+
+  <!-- Right card: Operating checks checklist -->
+  <rect x="422" y="62" width="184" height="166" rx="16" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="1.6"/>
+  <text x="514" y="80" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">OPERATING CHECKS</text>
+  <line x1="436" y1="90" x2="592" y2="90" stroke="var(--rule)"/>
+
+  <text x="436" y="111" text-anchor="start" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--k-sig)">1. Q1: IB1 &gt; IC1 / β</text>
+  <text x="436" y="132" text-anchor="start" font-family="var(--mono)" font-size="9.5" fill="var(--ink)">2. Vc1 drives Q2 base</text>
+  <text x="436" y="153" text-anchor="start" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--ok-ink)">3. Q2: IE ≈ (VB2−0.7)/RE</text>
+  <text x="436" y="174" text-anchor="start" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--accent-ink)">4. VCE2 &gt; 0.2 V (active)</text>
+
+  <rect x="434" y="190" width="160" height="24" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4"/>
+  <text x="514" y="206" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--accent-ink)">IC2 &amp; rails verified</text>
+
+  <text x="320" y="258" text-anchor="middle" font-family="var(--serif)" font-size="18" fill="var(--ink)">Drive Stage 1 as a crisp switch, then verify Stage 2 holds its Q-point.</text>
+</svg>

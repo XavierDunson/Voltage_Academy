@@ -14,6 +14,7 @@ import { equivalentsChapter } from "./chapters/equivalents";
 import { flipFlopsFsmChapter } from "./chapters/flip-flops-fsm";
 import { kirchhoffChapter } from "./chapters/kirchhoff";
 import { linearSystemsChapter } from "./chapters/linear-systems";
+import { mosfetsChapter } from "./chapters/mosfets";
 import { opAmpsChapter } from "./chapters/op-amps";
 import { ratesChapter } from "./chapters/rates";
 import { rlcSecondOrderChapter } from "./chapters/rlc-second-order";
@@ -1556,6 +1557,7 @@ export const CHAPTERS: Chapter[] = [
   semiconductorsChapter,
   diodesChapter,
   bjtsChapter,
+  mosfetsChapter,
   electricChapter,
   magneticChapter,
   faradayChapter,

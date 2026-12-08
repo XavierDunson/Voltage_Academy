@@ -1,0 +1,84 @@
+<svg role="img" aria-label="Logic-level low-side NMOS power switch driven at 3.3 or 5 volts sinking load current through a small RDS on channel drop compared against a bipolar transistor switch" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M160 24 V256 M320 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">28</text>
+  </g>
+
+  <!-- Left card: Low-side NMOS power switch -->
+  <rect x="38" y="62" width="302" height="168" rx="16" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="1.6"/>
+  <text x="189" y="80" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">LOW-SIDE LOGIC SWITCH</text>
+
+  <!-- Top VDD supply + Load -->
+  <circle cx="246" cy="94" r="3.4" fill="var(--k-pwr)"/>
+  <text x="256" y="98" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--k-pwr)">VDD</text>
+  <line x1="246" y1="94" x2="246" y2="105" stroke="var(--ink)" stroke-width="1.8"/>
+  <rect x="224" y="105" width="44" height="26" rx="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/>
+  <text x="246" y="122" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--ink)">LOAD</text>
+
+  <!-- Load current IL sinking into Drain -->
+  <line x1="246" y1="131" x2="246" y2="152" stroke="var(--accent)" stroke-width="2.2"/>
+  <line x1="278" y1="133" x2="278" y2="148" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/>
+  <polygon points="274,146 282,146 278,153" fill="var(--accent)"/>
+  <text x="286" y="145" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--accent-ink)">IL</text>
+
+  <!-- Logic gate drive input -->
+  <rect x="52" y="156" width="70" height="30" rx="8" fill="var(--paper)" stroke="var(--k-sig)" stroke-width="1.6"/>
+  <text x="87" y="170" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--k-sig)">LOGIC</text>
+  <text x="87" y="181" text-anchor="middle" font-family="var(--mono)" font-size="9" fill="var(--ink-3)">3.3 / 5 V</text>
+
+  <line x1="122" y1="171" x2="144" y2="171" stroke="var(--k-sig)" stroke-width="1.8"/>
+  <path d="M144 171 h5 l3 -5 5 10 5 -10 5 10 3 -5 h14" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="159" y="161" text-anchor="middle" font-family="var(--mono)" font-size="9" fill="var(--ink-3)">RG</text>
+  <text x="160" y="187" text-anchor="middle" font-family="var(--mono)" font-size="9" font-weight="600" fill="var(--ok-ink)">IG ≈ 0</text>
+
+  <!-- Enhancement NMOS power device -->
+  <line x1="212" y1="147" x2="212" y2="177" stroke="var(--k-sig)" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="184" y1="171" x2="212" y2="171" stroke="var(--k-sig)" stroke-width="1.8"/>
+  <line x1="220" y1="146" x2="220" y2="154" stroke="var(--accent-ink)" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="220" y1="158" x2="220" y2="166" stroke="var(--accent-ink)" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="220" y1="170" x2="220" y2="178" stroke="var(--accent-ink)" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M220 150 H246 V146" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M220 162 H246 V174" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="222,162 229,158.5 229,165.5" fill="var(--accent-ink)"/>
+  <path d="M220 174 H246 V195" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M236 195 H256 M240 199 H252 M243 203 H249" stroke="var(--k-gnd)" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- RDS(on) annotation -->
+  <rect x="260" y="160" width="70" height="24" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2"/>
+  <text x="295" y="176" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--accent-ink)">RDS(on)</text>
+
+  <text x="189" y="218" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--accent-ink)">Deep triode: VDS(on) = IL · RDS(on)</text>
+
+  <!-- Right card: MOSFET vs BJT switch contrast -->
+  <rect x="356" y="62" width="246" height="168" rx="16" fill="var(--paper-hi)" stroke="var(--rule)" stroke-width="1.4"/>
+  <text x="479" y="80" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--k-sig)">MOSFET VS BJT SWITCH</text>
+
+  <line x1="370" y1="88" x2="588" y2="88" stroke="var(--rule)"/>
+  <text x="372" y="104" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--accent-ink)">NMOS</text>
+  <text x="424" y="104" font-family="var(--mono)" font-size="9.5" fill="var(--ink)">IG=0 · ohmic I·RDS(on)</text>
+  <text x="372" y="121" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--k-sig)">BJT</text>
+  <text x="424" y="121" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">needs IB · VCE(sat) knee</text>
+  <line x1="370" y1="129" x2="588" y2="129" stroke="var(--rule)"/>
+
+  <!-- Mini I vs Von contrast curves -->
+  <line x1="392" y1="138" x2="392" y2="198" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="388" y1="196" x2="562" y2="196" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round"/>
+  <text x="386" y="144" text-anchor="end" font-family="var(--mono)" font-size="9" font-weight="600" fill="var(--ink)">I</text>
+  <text x="588" y="199" text-anchor="end" font-family="var(--mono)" font-size="9" fill="var(--ink-3)">Von</text>
+
+  <!-- Ohmic MOSFET line through origin -->
+  <line x1="392" y1="196" x2="454" y2="142" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="462" y="146" font-family="var(--mono)" font-size="9" font-weight="600" fill="var(--accent-ink)">1/RDS(on)</text>
+
+  <!-- BJT saturation knee curve -->
+  <path d="M392 196 Q436 196 454 176 L516 148" fill="none" stroke="var(--k-sig)" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round"/>
+  <text x="514" y="172" font-family="var(--mono)" font-size="9" font-weight="600" fill="var(--k-sig)">VCE(sat)</text>
+
+  <text x="479" y="218" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ok-ink)">voltage gate saves drive current</text>
+
+  <text x="320" y="258" text-anchor="middle" font-family="var(--serif)" font-size="16.5" fill="var(--ink)">Logic gate drive makes the NMOS a milliohm switch.</text>
+</svg>

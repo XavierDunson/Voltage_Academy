@@ -1,0 +1,107 @@
+<svg role="img" aria-label="Fixed-gate common-source NMOS biasing circuit beside its quadratic transfer parabola ID equals one half kn times VGS minus Vth squared and drain load line" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" rx="22" fill="var(--paper)"/>
+  <g stroke="var(--ink)" stroke-opacity="0.07" fill="none">
+    <path d="M40 70 H600 M40 140 H600 M40 210 H600 M160 24 V256 M320 24 V256 M480 24 V256"/>
+  </g>
+  <g>
+    <circle cx="46" cy="42" r="14" fill="var(--paper-hi)" stroke="var(--ink)"/>
+    <text x="46" y="46" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">28</text>
+  </g>
+
+  <!-- Left card: Common-source DC bias schematic -->
+  <rect x="38" y="62" width="256" height="168" rx="16" fill="var(--paper-hi)" stroke="var(--rule)" stroke-width="1.4"/>
+  <text x="166" y="80" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">COMMON-SOURCE DC BIAS</text>
+
+  <!-- Top VDD rail -->
+  <line x1="94" y1="95" x2="220" y2="95" stroke="var(--k-pwr)" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="220" cy="95" r="3.4" fill="var(--k-pwr)"/>
+  <text x="230" y="99" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--k-pwr)">VDD</text>
+
+  <!-- Gate divider RG1 / RG2 -->
+  <path d="M94 95 v8 l7 4 -14 7 14 7 -14 7 7 4 v14" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="80" y="122" text-anchor="end" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">RG1</text>
+
+  <circle cx="94" cy="146" r="3.2" fill="var(--k-sig)"/>
+  <path d="M94 146 v8 l7 4 -14 7 14 7 -14 7 7 4 v12" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="80" y="172" text-anchor="end" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">RG2</text>
+
+  <!-- Drain resistor RD -->
+  <path d="M220 95 v6 l7 4 -14 7 14 7 -14 7 7 4 v14" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="234" y="122" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--ink)">RD</text>
+
+  <!-- Drain current arrow -->
+  <line x1="204" y1="112" x2="204" y2="132" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/>
+  <polygon points="200,130 208,130 204,137" fill="var(--accent)"/>
+  <text x="197" y="126" text-anchor="end" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--accent-ink)">ID</text>
+
+  <!-- Drain node & VDS label -->
+  <circle cx="220" cy="145" r="3.6" fill="var(--accent)"/>
+  <text x="231" y="149" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--accent-ink)">VDS</text>
+
+  <!-- Gate lead & VGS label -->
+  <path d="M94 146 H166 V174" fill="none" stroke="var(--k-sig)" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="130" y="139" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--k-sig)">VGS</text>
+  <text x="132" y="160" text-anchor="middle" font-family="var(--mono)" font-size="9" fill="var(--ink-3)">IG = 0</text>
+
+  <!-- Enhancement NMOS symbol (x_gate=186, x_ch=194, x_d/s=220) -->
+  <line x1="186" y1="148" x2="186" y2="178" stroke="var(--k-sig)" stroke-width="2" stroke-linecap="round"/>
+  <line x1="166" y1="174" x2="186" y2="174" stroke="var(--k-sig)" stroke-width="1.8"/>
+  <!-- 3-dash enhancement channel -->
+  <line x1="194" y1="147" x2="194" y2="155" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="194" y1="159" x2="194" y2="167" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="194" y1="171" x2="194" y2="179" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Drain, Body, Source ties -->
+  <path d="M194 151 H220 V145" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M194 163 H220 V175" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="196,163 203,159.5 203,166.5" fill="var(--accent-ink)"/>
+  <path d="M194 175 H220 V195" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/>
+
+  <!-- Ground bus -->
+  <line x1="86" y1="195" x2="232" y2="195" stroke="var(--k-gnd)" stroke-width="1.5"/>
+  <path d="M150 195 v4 M140 199 H160 M144 203 H156 M148 207 H152" stroke="var(--k-gnd)" stroke-width="1.5" stroke-linecap="round"/>
+
+  <text x="166" y="221" text-anchor="middle" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--accent-ink)">VDS = VDD − ID·RD</text>
+
+  <!-- Right card: Quadratic transfer parabola & load line -->
+  <rect x="308" y="62" width="294" height="168" rx="16" fill="var(--paper-hi)" stroke="var(--accent)" stroke-width="1.6"/>
+  <text x="455" y="80" text-anchor="middle" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">TRANSFER PARABOLA &amp; LOAD LINE</text>
+
+  <!-- Sub-plot A: ID vs VGS -->
+  <line x1="334" y1="98" x2="334" y2="192" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="330" y1="190" x2="444" y2="190" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="328" y="102" text-anchor="end" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--ink)">ID</text>
+  <text x="444" y="202" text-anchor="end" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">VGS</text>
+
+  <!-- Quadratic curve ID = 1/2 kn (VGS - Vth)^2 -->
+  <line x1="334" y1="190" x2="364" y2="190" stroke="var(--ink-3)" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M364 190 L374 187.7 L384 180.7 L394 169.0 L404 152.7 L414 131.7 L424 106" fill="none" stroke="var(--k-sig)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="364" y="202" text-anchor="middle" font-family="var(--mono)" font-size="9" fill="var(--ink-3)">Vth</text>
+  <text x="386" y="99" text-anchor="middle" font-family="var(--mono)" font-size="9" font-weight="600" fill="var(--k-sig)">½kn(VGS−Vth)²</text>
+
+  <!-- Sub-plot B: ID vs VDS + Load Line -->
+  <line x1="468" y1="98" x2="468" y2="192" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="464" y1="190" x2="574" y2="190" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="462" y="102" text-anchor="end" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--ink)">ID</text>
+  <text x="594" y="194" text-anchor="end" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">VDS</text>
+
+  <!-- Saturation curve at VGSQ -->
+  <path d="M468 190 L479 161.5 L490 152 L572 150" fill="none" stroke="var(--ink-2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Load line VDD/RD to VDD -->
+  <line x1="468" y1="114" x2="564" y2="190" stroke="var(--k-pwr)" stroke-width="2" stroke-linecap="round"/>
+  <text x="474" y="111" font-family="var(--mono)" font-size="8.5" font-weight="600" fill="var(--k-pwr)">VDD/RD</text>
+  <text x="564" y="202" text-anchor="middle" font-family="var(--mono)" font-size="9" font-weight="600" fill="var(--k-pwr)">VDD</text>
+
+  <!-- Shared Q-point projection across both plots -->
+  <line x1="404" y1="152" x2="516" y2="152" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <line x1="404" y1="152" x2="404" y2="190" stroke="var(--k-sig)" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <line x1="516" y1="152" x2="516" y2="190" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <circle cx="404" cy="152" r="3.6" fill="var(--k-sig)" stroke="var(--paper-hi)" stroke-width="1.2"/>
+  <circle cx="516" cy="152" r="4.2" fill="var(--accent)" stroke="var(--paper-hi)" stroke-width="1.4"/>
+  <text x="524" y="143" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--accent-ink)">Q</text>
+  <text x="404" y="202" text-anchor="middle" font-family="var(--mono)" font-size="9" font-weight="600" fill="var(--k-sig)">VGSQ</text>
+  <text x="516" y="202" text-anchor="middle" font-family="var(--mono)" font-size="9" font-weight="600" fill="var(--accent-ink)">VDSQ</text>
+
+  <text x="455" y="220" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)">1) VGS sets ID   2) load line sets VDS</text>
+
+  <text x="320" y="258" text-anchor="middle" font-family="var(--serif)" font-size="16.5" fill="var(--ink)">Gate voltage sets ID; the drain load line fixes VDS at Q.</text>
+</svg>
